@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TEST ödeme sayfası | Simülasyon sağlayıcı</title>
+  <meta name="description" content="Geliştirme ortamındaki TEST ödeme simülasyonu. Gerçek ödeme alınmaz, kart bilgisi istenmez.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1F5E8C">
+  <link rel="icon" href="assets/images/favicon.png" type="image/png" sizes="512x512">
+
+  <!-- Bu sayfa ödeme kuruluşunun "barındırılan ödeme sayfası"nı taklit eder (P09).
+       Gerçek entegrasyonda bu sayfa kuruluşun alan adında açılır, kart bilgisi ve 3D Secure orada girilir;
+       BendeVar sunucusu kart bilgisini hiç görmez. Burada kart alanı YOK: yalnız TEST sonucu seçilir.
+       Sağlayıcı kapalıysa (üretim ya da PAYMENT_PROVIDER=none) API 404 döner ve sayfa bunu söyler. -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/v2.css">
+  <link rel="stylesheet" href="css/odeme-test.css">
+
+  <script src="js/bv-api.js" defer></script>
+  <script src="js/odeme-test.js" defer></script>
+</head>
+<body class="sim">
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+  <header class="sim__bant">
+    <p><strong>TEST</strong> Simülasyon ödeme sağlayıcısı · gerçek ödeme alınmaz · kart bilgisi istenmez</p>
+  </header>
+
+  <main id="icerik" class="sim__ana">
+    <div class="sim__kart">
+      <h1 class="sim__baslik">Ödeme (TEST)</h1>
+      <p class="sim__durum" data-yukleniyor role="status">Ödeme bilgisi yükleniyor…</p>
+      <div class="sim__bos" data-hata hidden>
+        <h2>Bu ödeme oturumu açılamıyor</h2>
+        <p data-hata-metin>Bağlantı geçersiz ya da oturumun süresi dolmuş.</p>
+        <p><a href="hesap.html#kiralamalar">Kiralamalarına dön</a></p>
+      </div>
+      <noscript><p>Bu TEST sayfası JavaScript ile çalışır.</p></noscript>
+
+      <div data-oturum hidden>
+        <dl class="sim__ozet">
+          <div><dt>Mağaza</dt><dd data-alan="merchant"></dd></div>
+          <div><dt>Ürün</dt><dd data-alan="itemTitle"></dd></div>
+          <div data-satir="charge"><dt>Çekilecek tutar</dt><dd data-alan="charge"></dd></div>
+          <div data-satir="preauth"><dt>Bloke (ön provizyon)</dt><dd data-alan="preauth"></dd></div>
+          <div><dt>Oturum sonu</dt><dd data-alan="expiresAt"></dd></div>
+        </dl>
+
+        <form class="sim__form" data-form novalidate>
+          <fieldset>
+            <legend>Bir TEST sonucu seç</legend>
+            <p class="sim__ipucu" id="sim-ipucu">Gerçek bir ödeme sayfasında burada kart bilgisi ve 3D Secure adımı olurdu. Bu simülasyonda yalnız sonucu seçersin; sonuç mağazaya imzalı bir bildirimle de iletilir.</p>
+            <div class="sim__secenekler" data-senaryolar></div>
+          </fieldset>
+          <p class="sim__durum sim__durum--hata" data-form-hata role="alert"></p>
+          <button class="sim__dugme" type="submit" data-gonder>Sonucu gönder ve mağazaya dön</button>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

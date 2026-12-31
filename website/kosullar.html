@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kullanım Koşulları | BendeVar</title>
+  <meta name="description" content="BendeVar'ı kullanırken geçerli kurallar: üyelik, kiralama, teslim, iade, hasar ve yasaklı ürünler.">
+  <!-- Paylaşım (P13). og:url ve og:image tam adres ister: gerçek alan adı belli olunca eklenecek. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BendeVar">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Kullanım Koşulları | BendeVar">
+  <meta property="og:description" content="BendeVar'ı kullanırken geçerli kurallar: üyelik, kiralama, teslim, iade, hasar ve yasaklı ürünler.">
+  <meta name="theme-color" content="#08783B">
+  <link rel="icon" href="assets/images/favicon.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png">
+
+  <!-- Fontlar: Plus Jakarta Sans + Inter yerel dosyalardan (css/v2.css › 1). Dış font isteği yok. -->
+
+  <!-- JS çalışıyorsa <html>'e "js" sınıfı: mobil menü ilk çizimden itibaren kapalı başlar (kayma olmaz).
+       JS yoksa bu sınıf eklenmez ve menü bağlantıları her zaman görünür kalır. -->
+  <script>document.documentElement.classList.add("js");</script>
+
+  <!-- Sıra önemli: önce tokenlar (değişkenler), sonra onları kullanan stiller -->
+  <script src="js/tema.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/v2.css">
+  <link rel="stylesheet" href="css/v2-sayfa.css">
+  <link rel="stylesheet" href="css/v2-rehber.css">
+  <link rel="stylesheet" href="css/v2-etkilesim.css">
+  <link rel="stylesheet" href="css/v2-tema.css">
+  <link rel="stylesheet" href="css/v2-kapi.css">
+
+  <script src="js/cerez.js" defer></script>
+  <script src="js/script.js" defer></script>
+  <script src="js/v2.js" defer></script>
+  <script src="js/etkilesim.js" defer></script>
+  <script src="js/oturum.js" defer></script>
+  <script src="js/kapi.js" defer></script>
+  <script src="js/bv-api.js" defer></script>
+  <script src="js/yasal.js" defer></script>
+</head>
+<body>
+  <!-- ===== ORTAK HEADER (v2 · P02) — kanonik kaynak: docs/v2/design-system-v2.md › Header.
+       Sayfalar arasında tek fark aria-current (ve ana sayfadaki data-uzerinde). ===== -->
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+  <header class="v2-baslik" data-site-header data-v2-baslik>
+    <div class="v2-baslik__ic">
+      <a class="v2-marka" href="index.html" aria-label="BendeVar ana sayfa">
+        <img src="assets/images/logo-header.webp" alt="" width="40" height="40">
+        <span>BendeVar</span>
+      </a>
+      <nav class="v2-nav" aria-label="Ana menü">
+        <ul class="v2-nav__liste">
+          <li><a href="urunler.html">Keşfet</a></li>
+          <li><a href="nasil-calisir.html">Nasıl çalışır</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="v2-baslik__araclar">
+        <button class="v2-arac v2-arac--konum" type="button" popovertarget="v2-konum-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.8" r="2.3" fill="currentColor"/></svg><span class="v2-gizli">Konum: </span><span class="v2-arac__deger" data-konum-deger>Konum seç</span>
+        </button>
+        <a class="v2-arac v2-arac--asistan" href="asistan.html" data-asistan-ac><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 5.5h15v10.5H11l-4.5 3.5V16h-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 10.8l2.2 2.1 4.6-4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Asistan</span></a>
+        <button class="v2-arac v2-arac--tema" type="button" popovertarget="v2-tema-panel" aria-label="Görünüm" data-ipucu="Görünüm"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/></svg></button>
+        <a class="v2-arac v2-arac--giris" href="giris.html">Giriş yap</a>
+        <button class="v2-arac v2-arac--hesap" type="button" popovertarget="v2-hesap-panel" data-hesap-dugme>Hesabım</button>
+        <a class="v2-dugme v2-dugme--kucuk" href="kirala.html">Eşyanı kirala</a>
+        <button class="v2-arac v2-menu-dugme" type="button" aria-haspopup="dialog" aria-controls="v2-cekmece" data-cekmece-ac>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Menü</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konum: bu tarayıcıda saklanır (localStorage); arama yapılınca yalnız semt adı sunucuya gider -->
+  <div class="v2-panel" id="v2-konum-panel" popover aria-labelledby="v2-konum-baslik">
+    <h2 id="v2-konum-baslik">Hangi semttesin?</h2>
+    <p>Arama bu semtle başlar. Seçimin bu tarayıcıda saklanır; arama yaptığında yalnız semt adı sunucumuza gider.</p>
+    <form class="v2-konum-form" action="urunler.html" method="get" data-konum-form>
+      <label for="v2-konum-girdi">Semt ya da mahalle</label>
+      <input id="v2-konum-girdi" name="konum" type="text" autocomplete="address-level3" placeholder="Örneğin Paşabayır">
+      <div class="v2-konum-form__dugmeler">
+        <button class="v2-dugme v2-dugme--kucuk" type="submit">Kaydet</button>
+        <button class="v2-dugme v2-dugme--kucuk v2-dugme--ikincil" type="button" data-konum-temizle>Temizle</button>
+      </div>
+    </form>
+    <button class="v2-panel__kapat" type="button" popovertarget="v2-konum-panel" popovertargetaction="hide" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+
+  <!-- Hesap (P05): içerik oturuma göre js/v2.js'te güncellenir; JS yoksa bağlantılar yine çalışır -->
+  <div class="v2-panel" id="v2-hesap-panel" popover aria-labelledby="v2-hesap-baslik" data-hesap-panel>
+    <h2 id="v2-hesap-baslik" data-hesap-baslik>Hesabın</h2>
+    <p data-hesap-metin>Giriş yaparsan favorilerin, ilanların ve kiralamaların hesabında durur.</p>
+    <ul class="v2-hesap-liste">
+      <li data-hesap-girissiz><a href="giris.html" data-hesap-giris>Giriş yap</a></li>
+      <li data-hesap-girissiz><a href="kayit.html">Hesap aç</a></li>
+      <li data-hesap-girisli hidden><a href="hesap.html">Hesabım</a></li>
+      <li data-hesap-girisli hidden><a href="panel.html">Eşya sahibi paneli</a></li>
+      <li data-hesap-girisli hidden><a href="hesap.html#favoriler">Favorilerim</a></li>
+      <li data-hesap-girisli hidden><a href="hesap.html#kiralamalar">Taleplerim</a></li>
+      <li data-hesap-girisli hidden><button type="button" data-hesap-cikis>Çıkış yap</button></li>
+    </ul>
+    <p class="v2-hesap-durum" data-hesap-durum role="status"></p>
+    <button class="v2-panel__kapat" type="button" popovertarget="v2-hesap-panel" popovertargetaction="hide" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+
+  <!-- Mobil çekmece (<1024px): native <dialog>; odak içinde kalır, Escape ve dış tıklama kapatır -->
+  <dialog class="v2-cekmece" id="v2-cekmece" aria-label="Menü" data-cekmece>
+    <div class="v2-cekmece__ic">
+      <div class="v2-cekmece__ust">
+        <a class="v2-marka" href="index.html" aria-label="BendeVar ana sayfa"><img src="assets/images/logo-header.webp" alt="" width="40" height="40"><span>BendeVar</span></a>
+        <button class="v2-panel__kapat" type="button" data-cekmece-kapat aria-label="Menüyü kapat" autofocus><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <nav aria-label="Mobil menü">
+        <ul class="v2-cekmece__liste">
+          <li><a href="index.html">Ana sayfa</a></li>
+          <li><a href="urunler.html">Keşfet</a></li>
+          <li><a href="asistan.html" data-asistan-ac>Asistan</a></li>
+          <li><a href="nasil-calisir.html">Nasıl çalışır</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="v2-cekmece__alt">
+        <a class="v2-dugme" href="kirala.html">Eşyanı kirala</a>
+        <button class="v2-arac" type="button" data-cekmece-panel="v2-konum-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.8" r="2.3" fill="currentColor"/></svg><span class="v2-gizli">Konum: </span><span data-konum-deger>Konum seç</span></button>
+        <a class="v2-arac v2-arac--giris" href="giris.html">Giriş yap</a>
+        <button class="v2-arac v2-arac--hesap" type="button" data-cekmece-panel="v2-hesap-panel" data-hesap-dugme>Hesabım</button>
+      </div>
+    </div>
+  </dialog>
+  <!-- ===== /ORTAK HEADER ===== -->
+
+  <main id="icerik" class="v2-sayfa">
+    <!-- ===== Kullanım Koşulları — metnin tek kaynağı. Alt bilgi ve formlardaki data-yasal bağlantıları
+         [data-yasal-metin] içeriğini pencerede gösterir (js/yasal.js). ===== -->
+    <section class="v2-giris v2-giris--sade v2-yasal-giris" aria-labelledby="sayfa-basligi">
+      <div class="v2-izgara v2-giris__izgara">
+        <div class="v2-giris__metin">
+          <nav class="v2-yasal-sekme" aria-label="Yasal metinler">
+            <a href="kvkk.html">KVKK</a>
+            <a href="gizlilik.html">Gizlilik</a>
+            <a href="kosullar.html" aria-current="page">Koşullar</a>
+            <a href="cerezler.html">Çerezler</a>
+          </nav>
+          <h1 id="sayfa-basligi">Kullanım Koşulları</h1>
+        </div>
+      </div>
+    </section>
+
+    <div class="v2-izgara">
+      <div class="v2-rehber">
+        <nav class="v2-rehber__dizin" aria-labelledby="dizin-baslik">
+          <h2 id="dizin-baslik">Bu sayfada</h2>
+          <ol>
+            <li><a href="#b1">BENDEVAR'ın amacı ve çalışma sistemi</a></li>
+            <li><a href="#b2">Üyelik ve hesap oluşturma</a></li>
+            <li><a href="#b3">Doğru bilgi verme yükümlülüğü</a></li>
+            <li><a href="#b4">Eşya sahiplerinin sorumlulukları</a></li>
+            <li><a href="#b5">Kiracıların sorumlulukları</a></li>
+            <li><a href="#b6">Kiralama, teslim alma ve iade</a></li>
+            <li><a href="#b7">Hasar, eksik parça veya kayıp</a></li>
+            <li><a href="#b8">Kullanıcılar arasındaki anlaşmazlıklar</a></li>
+            <li><a href="#b9">Listelenmesine izin verilmeyen ürünler</a></li>
+            <li><a href="#b10">Hesabın askıya alınması veya kapatılması</a></li>
+            <li><a href="#b11">Platformun sorumluluk sınırları</a></li>
+            <li><a href="#b12">Kişisel veriler</a></li>
+            <li><a href="#b13">Koşulların güncellenmesi</a></li>
+            <li><a href="#b14">İletişim</a></li>
+          </ol>
+        </nav>
+        <article class="v2-yasal" data-yasal-metin data-surum="kosullar-2026-12-23-2">
+          <h2 id="b1">1. BENDEVAR'ın amacı ve çalışma sistemi</h2>
+          <p>BENDEVAR, kullanıcılarına eşya kiralama ve kiraya verme hizmeti sunan bir platformdur. Kullanılmayan eşyaların sahipleri ile bu eşyalara kısa süreli ihtiyaç duyan kişileri bir araya getirir. Eşyalar BENDEVAR'a ait değildir; kiralama, eşya sahibi ile kiracı arasında yapılır.</p>
+          <p>Hizmetin bugünkü kapsamı:</p>
+          <ul>
+            <li>Çevrim içi ödeme ve depozito hizmeti henüz aktif değildir. Ekranlardaki ödeme, depozito, komisyon ve iade işlemleri test amaçlıdır; gerçek para alınmaz, karttan çekim veya bloke yapılmaz.</li>
+            <li>Sigorta, garanti veya hasar güvencesi yoktur.</li>
+          </ul>
+          <h2 id="b2">2. Üyelik ve hesap oluşturma</h2>
+          <p>İlanlar üye olmadan incelenebilir. Kiralama talebi göndermek, ilan vermek ve mesajlaşmak için hesap açılması gerekir.</p>
+          <p>Hesap açmak için ad, e-posta adresi ve parola girilir, KVKK Aydınlatma Metni'nin okunduğu işaretlenir ve e-postaya gelen kod doğrulanır. Yalnız e-posta adresi doğrulanır; kimlik doğrulaması yapılmaz.</p>
+          <p>Hesap kişiseldir ve başkasına kullandırılmamalıdır. Parolanın gizli tutulması kullanıcının sorumluluğundadır.</p>
+          <h2 id="b3">3. Doğru bilgi verme yükümlülüğü</h2>
+          <p>Kullanıcılar hesap, ilan, kiralama ve destek işlemlerinde doğru ve güncel bilgi vermeyi, başkasının kimliğini, fotoğrafını veya bilgisini izinsiz kullanmamayı kabul eder.</p>
+          <h2 id="b4">4. Eşya sahiplerinin sorumlulukları</h2>
+          <ul>
+            <li>Yalnız kendisine ait olan veya kiraya vermeye yetkili olduğu eşyayı ilana koymak</li>
+            <li>Eşyanın durumunu, parçalarını, bilinen kusurlarını ve kullanım kurallarını ilanda doğru yazmak</li>
+            <li>Eşyayı temiz, çalışır ve güvenli durumda teslim etmek</li>
+            <li>Müsait günleri güncel tutmak, taleplere zamanında yanıt vermek ve onayladığı kiralamaya uymak</li>
+          </ul>
+          <h2 id="b5">5. Kiracıların sorumlulukları</h2>
+          <ul>
+            <li>Eşyayı ilandaki kurallara, kullanım talimatına ve amacına uygun kullanmak</li>
+            <li>Eşyayı başkasına devretmemek, onarmaya veya değiştirmeye çalışmamak</li>
+            <li>Bir sorun çıktığında eşya sahibine gecikmeden haber vermek</li>
+            <li>Eşyayı kararlaştırılan zamanda, bütün parçalarıyla ve aldığı durumda iade etmek</li>
+          </ul>
+          <h2 id="b6">6. Kiralama, teslim alma ve iade</h2>
+          <ol>
+            <li>Kiracı tarih seçer ve talep gönderir. Talep, eşya sahibi onaylamadan kiralamaya dönüşmez.</li>
+            <li>Onaydan sonra ödeme adımı test amaçlı olarak tamamlanır; gerçek tahsilat yapılmaz.</li>
+            <li>Taraflar teslimde eşyayı ve parçalarını birlikte kontrol eder, mevcut kusurları fotoğraflar ve teslimi site üzerinden onaylar.</li>
+            <li>İadede aynı kontrol birlikte tekrarlanır ve iade site üzerinden onaylanır.</li>
+          </ol>
+          <p>Yanıt ve iptal için geçerli süreler ilgili kiralama ekranında gösterilir. Teslim ve iade adımlarının ayrıntısı <a href="guven.html">Güven ve güvenlik</a> sayfasındadır.</p>
+          <h2 id="b7">7. Hasar, eksik parça veya kayıp</h2>
+          <ul>
+            <li>Eksik parça veya görünür hasar, iade sırasında taraflar ayrılmadan birlikte tespit edilmeli ve fotoğrafla sisteme kaydedilmelidir.</li>
+            <li>Taraflar önce kendi aralarında anlaşmaya çalışır. Anlaşamazlarsa destek talebi açıp fotoğraf ve açıklamalarını ekler; BENDEVAR ekibi iki tarafı da dinler.</li>
+            <li>Eşya kaybolursa veya çalınırsa karşı tarafa ve destek ekibine gecikmeden haber verilmelidir. Suç şüphesi varsa resmî makamlara başvurulmalıdır.</li>
+          </ul>
+          <p>Depozito hizmeti henüz aktif olmadığı için gerçek bir güvence sağlamaz; sitede görünen depozito ve kesinti işlemleri test amaçlıdır. BENDEVAR zararı karşılamaz ve ödeme garantisi vermez. Tarafların genel hükümlerden doğan hakları saklıdır.</p>
+          <h2 id="b8">8. Kullanıcılar arasındaki anlaşmazlıklar</h2>
+          <p>Kullanıcılar anlaşmazlıklarını <a href="destek.html">Destek</a> sayfasından veya <a href="iletisim.html#yaz">İletişim</a> formundan bildirebilir. Ekip, kiralama kayıtlarını ve sunulan bilgileri inceleyerek çözüme yardımcı olmaya çalışır. Ekibin değerlendirmesi mahkeme veya hakem kararı yerine geçmez; tarafların yasal yollara başvurma hakkı saklıdır.</p>
+          <h2 id="b9">9. Listelenmesine izin verilmeyen ürünler</h2>
+          <p>Aşağıdaki ürünler için ilan verilemez:</p>
+          <ul>
+            <li>Silah, mühimmat, havai fişek ve patlayıcılar</li>
+            <li>Dolu gaz tüpü, yakıt ve tehlikeli kimyasallar</li>
+            <li>İlaç, reçeteli ürün ve tıbbi cihazlar</li>
+            <li>Alkol, tütün ve elektronik sigara ürünleri</li>
+            <li>Kişisel hijyen ürünleri</li>
+            <li>Çalıntı, sahte veya sahibi belirsiz eşya; resmî belge, kimlik ve plaka</li>
+            <li>Canlı hayvan</li>
+            <li>Motorlu taşıtlar</li>
+            <li>Kiralanması veya bulundurulması kanunla yasaklanmış diğer ürünler</li>
+          </ul>
+          <p>Yeni ilanlar BendeVar ekibinin onayından sonra yayımlanır; ilan metinleri ayrıca otomatik kelime kontrolünden geçer. Bu kontroller her uygunsuz ilanı yakalamayabilir. Şüpheli bir ilanı ilan sayfasındaki "Bildir" bağlantısıyla bildirebilirsiniz.</p>
+          <h2 id="b10">10. Hesabın askıya alınması veya kapatılması</h2>
+          <p>Yanıltıcı ilan, yasaklı ürün, taciz, dolandırıcılık şüphesi, başkasının bilgilerini kullanma veya bu koşulların ciddi biçimde ihlali hâlinde ilan yayından kaldırılabilir veya hesap askıya alınabilir. Askıya alınan hesapla giriş yapılamaz.</p>
+          <p>Karara itiraz için İletişim formu kullanılabilir. İnceleme sonucunda hesap yeniden açılabilir.</p>
+          <p>Hesabını kapatmak isteyen kullanıcı talebini İletişim formundan iletebilir. Devam eden kiralamaların önce tamamlanması veya iptal edilmesi gerekir.</p>
+          <h2 id="b11">11. Platformun sorumluluk sınırları</h2>
+          <p>BENDEVAR; kullanıcıların kimliğini, ilanlardaki eşyanın durumunu, güvenliğini veya sahipliğini doğrulamaz. Teslim ve kullanım sırasında gerekli özeni göstermek taraflara aittir.</p>
+          <p>Hizmetin kesintisiz veya hatasız çalışacağı taahhüt edilmez; bakım veya teknik nedenlerle siteye geçici olarak erişilemeyebilir, kayıtlarda kayıp yaşanabilir. Yapay zekâ asistanının yanıtları bilgilendirme amaçlıdır ve hatalı olabilir.</p>
+          <p>Bu bölüm, kanunen sınırlandırılamayan veya kaldırılamayan sorumlulukları ve kullanıcıların yasal haklarını ortadan kaldırmaz.</p>
+          <h2 id="b12">12. Kişisel veriler</h2>
+          <p>Kişisel verilerin işlenmesi <a href="kvkk.html" data-yasal>KVKK Aydınlatma Metni</a>'nde, gizlilik uygulamaları <a href="gizlilik.html" data-yasal>Gizlilik Politikası</a>'nda açıklanmıştır.</p>
+          <h2 id="b13">13. Koşulların güncellenmesi</h2>
+          <p>Koşullar, platform geliştikçe güncellenebilir. Güncel metin bu sayfada yayımlanır. Gerçek ödeme veya depozito sistemi devreye alınmadan önce bu koşullar yeniden düzenlenecek ve kullanıcılara duyurulacaktır.</p>
+          <h2 id="b14">14. İletişim</h2>
+          <p>Soru, öneri ve taleplerinizi <a href="iletisim.html#yaz">İletişim sayfasından</a> iletebilirsiniz.</p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== ORTAK FOOTER (v2 · P02) — kanonik kaynak: docs/v2/design-system-v2.md › Footer. Altı sayfada BİREBİR aynı.
+       Doğrulanmamış iletişim/işletme bilgisi yazılmaz; yalnız doğrulanmış Instagram hesabı var. ===== -->
+  <footer class="v2-alt">
+    <div class="v2-izgara v2-alt__izgara">
+      <div class="v2-alt__marka">
+        <a class="v2-marka" href="index.html" aria-label="BendeVar ana sayfa">
+          <img src="assets/images/logo.jpeg" alt="" width="48" height="48">
+          <span>BendeVar</span>
+        </a>
+        <p class="v2-alt__slogan">Sende yoksa, BENDEVAR</p>
+        <p class="v2-alt__tanim">Mahalle odaklı eşya kiralama ve paylaşım platformu.</p>
+      </div>
+      <nav class="v2-alt__grup" aria-labelledby="alt-kesif">
+        <h2 id="alt-kesif">Keşif</h2>
+        <ul>
+          <li><a href="urunler.html">Eşyaları keşfet</a></li>
+          <li><a href="nasil-calisir.html">Nasıl çalışır</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="asistan.html">Asistana sor</a></li>
+        </ul>
+      </nav>
+      <nav class="v2-alt__grup" aria-labelledby="alt-sahip">
+        <h2 id="alt-sahip">Eşya sahibi</h2>
+        <ul>
+          <li><a href="kirala.html">Eşyanı kirala</a></li>
+          <li><a href="guven.html">Güven ve güvenlik</a></li>
+        </ul>
+      </nav>
+      <nav class="v2-alt__grup" aria-labelledby="alt-yardim">
+        <h2 id="alt-yardim">Yardım</h2>
+        <ul>
+          <li><a href="index.html#sss">Sık sorulanlar</a></li>
+          <li><a href="destek.html">Destek</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+        </ul>
+      </nav>
+      <nav class="v2-alt__grup" aria-labelledby="alt-yasal">
+        <h2 id="alt-yasal">Yasal</h2>
+        <ul>
+          <li><a href="kvkk.html" data-yasal>KVKK Aydınlatma Metni</a></li>
+          <li><a href="gizlilik.html" data-yasal>Gizlilik Politikası</a></li>
+          <li><a href="kosullar.html" data-yasal aria-current="page">Kullanım Koşulları</a></li>
+          <li><a href="cerezler.html" data-yasal>Çerez Politikası</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="v2-alt__dip">
+        <p>© <span data-current-year>2026</span> BendeVar</p>
+        <p>Instagram: <a href="https://www.instagram.com/bendevarclub/" rel="noopener">@bendevarclub</a></p>
+        <p><button class="v2-alt__dugme" type="button" data-cerez-ac>Çerez tercihleri</button></p>
+      </div>
+    </div>
+  </footer>
+  <!-- ===== /ORTAK FOOTER ===== -->
+</body>
+</html>

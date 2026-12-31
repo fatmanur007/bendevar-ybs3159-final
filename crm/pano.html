@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BendeVar CRM</title>
+  <meta name="description" content="BendeVar ekibinin yönetim panosu: kiralama, müşteri, destek ve kampanya göstergeleri.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="/assets/images/favicon.png" type="image/png" sizes="512x512">
+  <link rel="stylesheet" href="/css/crm-pano.css">
+  <link rel="stylesheet" href="/css/crm-canli.css">
+  <link rel="stylesheet" href="/css/crm-bot.css">
+  <link rel="stylesheet" href="/css/crm-tema.css">
+  <script src="/js/crm-tema.js"></script>
+  <script src="/js/crm-alan-sec.js" defer></script>
+  <script src="/js/bv-api.js" defer></script>
+  <script src="/js/crm-canli.js" defer></script>
+  <script src="/js/crm-kartlar.js" defer></script>
+  <script src="/js/crm-bildirim.js" defer></script>
+  <script src="/js/crm-bot.js" defer></script>
+  <script src="/js/crm-pano.js" defer></script>
+</head>
+<body>
+  <!-- Bu sayfa yalnız arayüzdür. Veri ve işlemler her istekte sunucuda yetkilendirilir. -->
+  <div class="pano-kapi" data-kapi>
+    <img src="/assets/images/logo-header.webp" alt="" width="56" height="56">
+    <h1>BendeVar CRM</h1>
+    <p role="status">Oturum denetleniyor…</p>
+    <noscript><p>CRM için JavaScript gerekir. Tarayıcında açıp sayfayı yenile.</p></noscript>
+  </div>
+  <div class="duzen" data-duzen hidden>
+    <aside class="yan" data-yan id="yan">
+      <a class="marka" href="#/genel"><img src="/assets/images/logo-header.webp" alt=""><span>BendeVar <b>CRM</b></span></a>
+      <nav aria-label="Bölümler"><ul class="yan__liste" data-menu></ul></nav>
+      <div class="yan__alt"><button id="help" type="button"></button><div class="kimlik" data-kimlik></div></div>
+    </aside>
+    <div class="perde" data-perde hidden></div>
+    <div class="govde">
+      <header class="ust"><button class="simge-dugme ust__menu" type="button" aria-label="Menü" aria-controls="yan" aria-expanded="false" data-menu-ac></button>
+        <div class="ust__baslik"><h1 data-baslik>Genel bakış</h1></div><button class="dk-find" type="button" data-find aria-label="Kayıt ara"></button>
+        <span data-canli></span><span id="pano-tools"></span><span data-alanlar></span></header>
+      <main id="icerik" tabindex="-1"></main>
+    </div>
+  </div>
+  <dialog class="panel" data-panel aria-labelledby="ptitle"><header class="panel__ust"><button class="simge-dugme" type="button" data-panel-geri aria-label="Geri"></button><h2 id="ptitle" tabindex="-1" data-panel-baslik></h2><button class="simge-dugme" type="button" data-panel-kapat aria-label="Kapat"></button></header><div data-panel-ic class="panel__ic"></div></dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

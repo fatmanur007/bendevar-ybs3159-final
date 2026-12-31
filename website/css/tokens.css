@@ -1,0 +1,338 @@
+/* =====================================================================
+   BendeVar — Tasarım Tokenları (tokens.css)
+   ---------------------------------------------------------------------
+   Bu dosya sitenin TEK değer kaynağıdır. Renk, font, boşluk, radius,
+   gölge ve hareket değerleri yalnızca burada tanımlanır; diğer CSS
+   dosyaları bu değerleri var(--...) ile okur.
+
+   Neden böyle?  Bir rengi ya da boşluğu değiştirmek istediğinde tek bir
+   satırı düzeltirsin, bütün site birlikte güncellenir. Ham "#08783B" ya
+   da "24px" değerleri bileşen kurallarına dağılırsa tutarlılık bozulur.
+
+   Belgeler: docs/design-system.md  ·  docs/design-dna.json
+   ===================================================================== */
+
+:root {
+  /* ---------------------------------------------------------------
+     1. RENK — Ana marka paleti (DEĞİŞTİRİLEMEZ)
+     Kontrast değerleri #F5F7F5 zemin üzerinde ölçülmüştür.
+     --------------------------------------------------------------- */
+  --color-primary: #08783B;     /* Ana vurgu · metin olarak 5.19:1 ✔ */
+  --color-accent: #09AE50;      /* Yumuşak vurgu (logo yeşili) · 2.72:1 → açık zeminde METİN DEĞİL */
+  --color-bg: #F5F7F5;          /* Sayfa zemini */
+  --color-text: #17251C;        /* Ana metin · 14.8:1 ✔ */
+  --color-text-muted: #65746B;  /* İkincil metin · 4.57:1 ✔ (yalnızca --color-bg / --color-surface üstünde) */
+
+  /* ---------------------------------------------------------------
+     2. RENK — Türetilen yardımcı renkler
+     Yeni ton eklenmedi; hepsi ana paletin açık/koyu karışımıdır.
+     Gerekçeler: docs/design-system.md › 2.2
+     --------------------------------------------------------------- */
+  --color-surface: #FFFFFF;          /* Yükseltilmiş yüzey (kart, form) */
+  --color-surface-sunken: #E9EFEA;   /* Gömülü bölüm zemini · burada ikincil metin kullanma (4.22:1) */
+  --color-primary-hover: #06612F;    /* Buton hover/active · beyaz metinle 7.61:1 */
+  --color-primary-tint: #E4F2E8;     /* Seçili durum / bilgi zemini */
+  --color-deep: #0E3B22;             /* Footer zemini (orman koyusu) */
+  --color-on-deep: #F5F7F5;          /* Koyu zemin üstü metin · 11.7:1 */
+  --color-on-deep-muted: #B9CDBF;    /* Koyu zemin üstü ikincil metin · 7.53:1 */
+  --color-on-primary: var(--color-bg); /* Ana yeşil üstü metin (#F5F7F5) · 5.19:1 — I02 CTA brifi */
+  --color-border: #D5DED8;           /* YALNIZCA dekoratif ayırıcı (bilgi taşımaz) */
+  --color-border-strong: #7E8D84;    /* Form/bileşen sınırı · 3.23:1 (WCAG 1.4.11) */
+  --color-logo-cream: #FCFAF5;       /* Logodan ölçülen krem */
+
+  /* Anlamsal renkler — durum asla yalnızca renkle anlatılmaz */
+  --color-success: var(--color-primary);
+  --color-warning: #8A5A00;   /* 5.51:1 */
+  --color-error: #B3261E;     /* 6.07:1 */
+  --color-info: #1F5E8C;      /* 6.42:1 */
+
+  /* Odak halkası rengi (klavye ile gezinme) */
+  --color-focus: var(--color-primary);
+
+  /* ---------------------------------------------------------------
+     3. TİPOGRAFİ
+     Yedek font Arial: web fontu yüklenemezse metin yine okunur.
+     --------------------------------------------------------------- */
+  --font-heading: "Plus Jakarta Sans", Arial, sans-serif;
+  --font-body: "Inter", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  /* Font kalınlıkları */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Akışkan ölçek: clamp(EN-KÜÇÜK, rem + vw, EN-BÜYÜK)
+     Kural: EN-BÜYÜK ≤ 2.5 × EN-KÜÇÜK → yakınlaştırma %200'e ulaşabilir (WCAG 1.4.4) */
+  --fs-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);      /* 40 → 72px */
+  --fs-h1: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);          /* 36 → 56px */
+  --fs-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);          /* 28 → 40px */
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);          /* 20 → 24px */
+  --fs-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);  /* 18 → 21px */
+  --fs-body: 1.0625rem;                                      /* 17px */
+  --fs-small: 0.9375rem;                                     /* 15px */
+  --fs-caption: 0.8125rem;                                   /* 13px */
+
+  /* Satır yükseklikleri — birimsiz sayı, böylece font boyutuyla oranlı kalır */
+  --lh-tight: 1.1;
+  --lh-snug: 1.25;
+  --lh-body: 1.6;
+
+  /* Harf aralığı — büyük başlıklar hafif sıkılaştırılır */
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.02em;
+  --tracking-normal: 0;
+
+  /* Okuma genişliği: satır başına ~65 karakter */
+  --measure: 65ch;
+
+  /* ---------------------------------------------------------------
+     4. BOŞLUK — 8px temel birim (0.5rem)
+     --------------------------------------------------------------- */
+  --space-half: 0.25rem;  /*   4px — yalnızca mikro ayar */
+  --space-1: 0.5rem;      /*   8px */
+  --space-2: 1rem;        /*  16px */
+  --space-3: 1.5rem;      /*  24px */
+  --space-4: 2rem;        /*  32px */
+  --space-5: 2.5rem;      /*  40px */
+  --space-6: 3rem;        /*  48px */
+  --space-8: 4rem;        /*  64px */
+  --space-10: 5rem;       /*  80px */
+  --space-12: 6rem;       /*  96px */
+  --space-16: 8rem;       /* 128px */
+
+  /* Bölümler arası akışkan ritim: mobilde 64px, masaüstünde 96px */
+  --space-section: clamp(4rem, 2.6rem + 4.5vw, 6rem);
+
+  /* ---------------------------------------------------------------
+     5. IZGARA / YERLEŞİM
+     --------------------------------------------------------------- */
+  --container-max: 75rem;                            /* 1200px */
+  --gutter: clamp(1rem, 0.6rem + 1.6vw, 1.5rem);     /* 16 → 24px */
+  --grid-columns: 12;
+  --header-height: 5.25rem;                          /* 84px — sticky header yüksekliği (brif: 80–90px) */
+  --logo-size: 3.25rem;                              /* 52px — header logosu, masaüstü (brif: 48–56px) */
+  --logo-size-sm: 2.5rem;                            /* 40px — header logosu, dar ekran */
+  --header-height-sm: 4.5rem;                        /* 72px — mobil header (≤980px) */
+  --tap-comfort: 3rem;                               /* 48px — mobil menüde rahat dokunma hedefi */
+  --tap-min: 2.75rem;                                /* 44px — en küçük dokunma hedefi */
+
+  /* ---------------------------------------------------------------
+     6. RADIUS — hiyerarşiyi anlatır, her şeye aynısı verilmez
+     --------------------------------------------------------------- */
+  --radius-sm: 0.375rem;    /*  6px — form alanı, rozet */
+  --radius-md: 0.75rem;     /* 12px — görsel, ikincil yüzey */
+  --radius-lg: 1.75rem;     /* 28px — büyük medya */
+  --radius-pill: 999px;     /* buton */
+  /* İMZA: "yaprak köşe" — logodaki B'nin düz sırtı + yuvarlak karınları.
+     Sıra: sol-üst, sağ-üst, sağ-alt, sol-alt. Yalnızca öne çıkan tek yüzeyde. */
+  --radius-leaf: var(--radius-sm) var(--radius-lg) var(--radius-lg) var(--radius-lg);
+
+  /* ---------------------------------------------------------------
+     7. GÖLGE — marka koyusu (#17251C = 23 37 28) tabanlı, çok hafif
+     --------------------------------------------------------------- */
+  --shadow-low: 0 1px 2px rgb(23 37 28 / 0.06), 0 1px 1px rgb(23 37 28 / 0.04);
+  --shadow-medium: 0 2px 6px rgb(23 37 28 / 0.06), 0 8px 24px rgb(23 37 28 / 0.06);
+  --shadow-high: 0 4px 12px rgb(23 37 28 / 0.08), 0 16px 40px rgb(23 37 28 / 0.08);
+
+  /* ---------------------------------------------------------------
+     8. HAREKET
+     --------------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);   /* yumuşak duruş */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);        /* çıkışlar */
+  --dur-micro: 150ms;    /* renk, alt çizgi */
+  --dur-normal: 250ms;   /* açılma / kapanma */
+  --dur-macro: 450ms;    /* sayfadaki tek orkestrasyonlu an */
+
+  /* ---------------------------------------------------------------
+     9. ODAK HALKASI
+     --------------------------------------------------------------- */
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 3px;
+  /* Koyu zeminde (footer) ana yeşil halka görünmez (≈2:1); logo yeşili 4.31:1 */
+  --color-focus-on-deep: var(--color-accent);
+
+  /* Kenarlık kalınlıkları */
+  --border-thin: 1px;
+  --border-thick: 2px;
+  --underline-offset: 0.3em;
+
+  /* ---------------------------------------------------------------
+     10. KATMAN SIRASI (z-index)
+     --------------------------------------------------------------- */
+  --z-header: 100;
+  --z-skip-link: 1000;
+
+  /* ---------------------------------------------------------------
+     11. ANA SAYFA HERO (I04)
+     Hero yalnızca index.html'de kullanılır. Overlay rengi yeni bir ton
+     değildir: ana metin koyusu (#17251C) farklı opaklıklarla karıştırılır.
+     Opaklıklar gerçek fotoğraf üzerinde kontrast ölçülerek seçildi
+     (docs/design-system.md › 11b).
+     --------------------------------------------------------------- */
+  --hero-overlay-start: color-mix(in srgb, var(--color-text) 94%, transparent); /* sol: metin alanı */
+  --hero-overlay-mid: color-mix(in srgb, var(--color-text) 76%, transparent);   /* %43 noktası */
+  --hero-overlay-end: color-mix(in srgb, var(--color-text) 20%, transparent);   /* sağ: ürünler görünür */
+  /* Tablet (768–1023px): fotoğraf kırpılınca ürünler metnin arkasına kayar;
+     ölçümde açıklama 3.0:1'e düştüğü için overlay burada güçlendirildi. */
+  --hero-overlay-mid-strong: color-mix(in srgb, var(--color-text) 84%, transparent);
+  --hero-overlay-end-strong: color-mix(in srgb, var(--color-text) 30%, transparent);
+  /* I04 revizyon: video oynarken fotoğraf gizlenir, video TAM opaktır.
+     (İlk sürümdeki 0.55, iki farklı sahneyi üst üste bindirip çift pozlama yapıyordu.) */
+  --hero-video-opacity: 1;
+
+  --hero-min-height: clamp(38.75rem, 78svh, 47.5rem); /* 620 → 760px */
+  --hero-min-height-sm: 40rem;                         /* 640px — mobil */
+  /* Mobil: metnin başladığı yükseklik. Fotoğraf 4:5 → yüksekliği genişliğin
+     %125'i; ürünler bu yüksekliğin ~%59'unda (≈ genişliğin %74'ü) biter. */
+  --hero-text-offset-sm: 70vw;
+  --hero-title-max: 48.75rem;                          /* 780px — alt sınır */
+  --hero-title-max-em: 10.5em;                         /* ilk satır ≈ 9.7em; 96px'te ≈ 1008px */
+  --hero-lead-max: 33.75rem;                           /* 540px */
+
+  --fs-hero: clamp(3.2rem, 6vw, 6rem);                 /* 51 → 96px (oran 1.875 ≤ 2.5) */
+  --fs-hero-sm: clamp(2.75rem, 10vw, 4rem);            /* 44 → 64px — mobil */
+  --fs-hero-lead: clamp(1rem, 1.5vw, 1.2rem);          /* 16 → 19px */
+  --lh-hero: 0.98;
+  --lh-relaxed: 1.7;
+  --tracking-eyebrow: 0.14em;
+
+  /* Koyu görsel üstündeki bileşenler */
+  --color-on-media: var(--color-bg);                   /* başlık, ikincil CTA çerçeve/yazı */
+  --color-on-media-muted: var(--color-on-deep-muted);  /* açıklama */
+  /* Açık marka yeşili: logo yeşili %70 + açık zemin %30 (#50C482).
+     Saf logo yeşili video karelerinde 4.2:1'e düştü; bu ton en kötü pikselde ≥5.6:1. */
+  --color-eyebrow-on-media: color-mix(in srgb, var(--color-accent) 70%, var(--color-bg));
+  --color-on-media-hover: color-mix(in srgb, var(--color-bg) 14%, transparent); /* ikincil CTA hover zemini */
+  --color-cta-hover: var(--color-primary-hover);       /* birincil CTA hover (#06612F) */
+  --color-focus-on-media: var(--color-focus-on-deep);  /* koyu zeminde odak: logo yeşili */
+  --focus-ring-offset-lg: 4px;                         /* hero CTA odak boşluğu (brif) */
+
+  /* ---------------------------------------------------------------
+     12. ANA SAYFA HİKÂYE BÖLÜMÜ (I05)
+     Yeni renk yok: ana yeşil, tint ve kenarlık tonları kullanılır.
+     --------------------------------------------------------------- */
+  --measure-narrow: 60ch;                  /* hikâye paragrafları (brif: en fazla 60 karakter) */
+  --story-motif-size: 3rem;                /* 48px — köşedeki dekoratif çizgi */
+  --story-motif-stroke: 1.5px;             /* ince: görselin önüne geçmesin */
+  --color-story-eyebrow: var(--color-primary);    /* açık zeminde 5.19:1 */
+  --color-outline-hover: var(--color-primary-tint); /* çerçeveli buton hover zemini */
+  /* Kaydırmaya bağlı giriş: küçük değerler → okunabilirlik bozulmaz */
+  --story-reveal-shift: 1rem;              /* metin 16px aşağıdan gelir */
+  --story-reveal-clip: 14%;                /* fotoğraf alttan yukarı açılır */
+  --story-reveal-scale: 1.06;              /* fotoğraf açılırken hafifçe yerine oturur */
+
+  /* ---------------------------------------------------------------
+     13. ÜRÜN KARTLARI VE DETAY PENCERESİ (I06) — urunler.html
+     Yeni renk yok: backdrop, ana metin koyusunun %70'idir
+     (brif: rgba(23,37,28,.7)).
+     --------------------------------------------------------------- */
+  --urun-dialog-max: 55rem;                 /* 880px — pencerenin en büyük genişliği */
+  --color-backdrop: color-mix(in srgb, var(--color-text) 70%, transparent);
+  --dur-dialog: 200ms;                      /* açılış: fade + scale */
+  --dialog-enter-scale: 0.96;               /* açılırken bu ölçekten 1'e büyür */
+  --urun-hover-scale: 1.04;                 /* kart görseli hover'da en fazla %4 büyür */
+
+  /* ---------------------------------------------------------------
+     14. GALERİ VE BÜYÜK GÖRÜNÜM (I07) — galeri.html
+     Yeni renk yok: pencere zemini ana metin koyusudur (#17251C, brif);
+     üstündeki metin ve odak, footer'ın koyu zemin tonlarını kullanır.
+     Karşıtlık #17251C üstünde: --color-on-deep 14.6:1 · --color-on-deep-muted
+     9.3:1 · odak halkası (logo yeşili) 5.5:1.
+     --------------------------------------------------------------- */
+  --color-lightbox-bg: var(--color-text);                 /* #17251C */
+  --color-on-lightbox: var(--color-on-deep);              /* başlık, × ve ok işaretleri */
+  --color-on-lightbox-muted: var(--color-on-deep-muted);  /* sayaç, düğme kenarı */
+  --color-lightbox-control-hover: color-mix(in srgb, var(--color-on-deep) 12%, transparent);
+  --color-focus-on-lightbox: var(--color-focus-on-deep);
+  --color-lightbox-backdrop: color-mix(in srgb, var(--color-text) 88%, transparent); /* sinematik: sayfa neredeyse kararır */
+  --color-galeri-overlay: color-mix(in srgb, var(--color-text) 35%, transparent);   /* hover'da hafif koyulaşma */
+  --lightbox-max: 75rem;                    /* 1200px — pencerenin en büyük genişliği */
+  --lightbox-chrome: 12rem;                 /* görsel dışındaki dikey alan (üst şerit, açıklama, boşluklar) */
+  --lightbox-nav-size: 3.5rem;              /* 56px — ok düğmeleri (≥ 44px dokunma hedefi) */
+  --galeri-reveal-shift: 1.5rem;            /* kaydırınca satırlar 24px aşağıdan sakince gelir */
+
+  /* ---------------------------------------------------------------
+     15. İLAN BİLGİLERİ FORMU (I08) — kirala.html
+     Yeni renk yok: anlamsal hata rengi (#B3261E, 6.07:1) ve ana yeşil.
+     Tint'ler yalnızca zemin içindir; üstündeki metin --color-text.
+     --------------------------------------------------------------- */
+  --field-height: 3rem;                       /* 48px — alan yüksekliği (brif: en az 48px) */
+  --color-field-bg: var(--color-surface);
+  --color-field-border: var(--color-border-strong);   /* 3.23:1 — bileşen sınırı */
+  --color-field-border-hover: var(--color-text-muted);
+  --color-field-error: var(--color-error);
+  --color-error-tint: color-mix(in srgb, var(--color-error) 7%, var(--color-surface));
+  --color-success-tint: var(--color-primary-tint);
+  --ilan-form-max: 48rem;                     /* 768px — formun en büyük genişliği */
+  --icon-size: 1.25rem;                       /* 20px — hata / başarı ikonu */
+
+  /* ---------------------------------------------------------------
+     16. ORTAK FOOTER (I09)
+     Zemin koyu marka rengi #17251C (brif). Yeni renk yok.
+     Karşıtlık #17251C üstünde: metin #F5F7F5 14.6:1 · ikincil #B9CDBF
+     9.3:1 · hover yeşili (#50C482) 7.4:1 · odak (#09AE50) 5.5:1.
+     Logo (logo.jpeg) kenarı #05AD55: 5.4:1 ≥ 3:1 (WCAG 1.4.11) →
+     açık zemin plakası GEREKMEDİ; logo olduğu gibi kullanılır.
+     --------------------------------------------------------------- */
+  --color-footer-bg: var(--color-text);                    /* #17251C */
+  --color-on-footer: var(--color-on-deep);                 /* #F5F7F5 */
+  --color-on-footer-muted: var(--color-on-deep-muted);     /* #B9CDBF — etiketler, telif */
+  --color-footer-link-hover: var(--color-eyebrow-on-media); /* açık marka yeşili */
+  --color-focus-on-footer: var(--color-focus-on-deep);     /* logo yeşili */
+  --color-footer-rule: color-mix(in srgb, var(--color-on-deep) 18%, transparent); /* dekoratif ayırıcı */
+  --footer-logo-size: 3rem;                                /* 48px kare — oran korunur */
+
+  /* ---------------------------------------------------------------
+     KIRILMA NOKTALARI (bilgi amaçlı)
+     CSS değişkenleri @media koşulunda kullanılamaz; style.css'te bu
+     sayılar elle yazılır:  sm 30em (480px) · md 48em (768px)
+                             hero-sm max 47.9375em (767px — hero mobil, I04)
+                             nav 61.25em (980px — mobil menü sınırı, I03)
+                             lg 64em (1024px) · xl 80em (1280px)
+     --------------------------------------------------------------- */
+
+  /* ---------------------------------------------------------------
+     17. BENDEVAR 2.0 EKLEMELERİ (P02)
+     P01'de onaylanan yön (Konsept A + cümle araması). Mevcut hiçbir
+     değer değiştirilmedi; yalnız yeni adlar eklendi.
+     Güçlü eğriler yalnız editoryal anlar ve panel geçişleri içindir;
+     mevcut --ease-out mikro geri bildirimde kullanılmaya devam eder.
+     --------------------------------------------------------------- */
+  --ease-strong-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-strong-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 120ms;                /* basma geri bildirimi */
+  --dur-panel: 280ms;                /* çekmece, açılır panel (200–350 ms) */
+  --dur-editorial: 600ms;            /* editoryal geçiş (450–700 ms) */
+  --wrap-max: 90rem;                 /* 1440 px editoryal ızgara */
+  --wrap-pad: clamp(1rem, 0.4rem + 3vw, 4rem);
+  --v2-header-h: 4.5rem;
+  --v2-header-h-sm: 4rem;
+  --v2-drawer-w: min(22rem, 88vw);
+  --v2-hero-tasma: 2.75rem;          /* arama panelinin hero'dan taşan payı */
+
+  /* ---------------------------------------------------------------
+     16. ETKİLEŞİM (2026-12-23) — css/v2-etkilesim.css ve js/etkilesim.js
+     Bütün yeni hareketler buradan okunur. Basma < üzerine gelme <
+     açılır kutu < pencere < bölüm belirmesi.
+     --------------------------------------------------------------- */
+  --dur-hover: 200ms;        /* renk, gölge, küçük kayma */
+  --dur-gorsel: 240ms;       /* çerçeve içindeki görsel yakınlaşması */
+  --dur-acilir: 180ms;       /* öneri listesi, ipucu, menü */
+  --dur-pencere: 260ms;      /* <dialog> */
+  --dur-bildirim: 280ms;     /* bildirim giriş/çıkış */
+  --dur-belirme: 520ms;      /* kaydırınca bölüm belirmesi */
+  --dur-sayfa: 280ms;        /* sayfalar arası */
+  --belirme-kayma: 14px;
+  --belirme-aralik: 50ms;    /* sıralı belirme adımı */
+  /* Kontrollü yay: tek ve küçük aşım (kalp, onay işareti) */
+  --ease-yay: linear(0, 0.36 14%, 0.86 32%, 1.06 47%, 1.075 54%, 1.03 70%, 1.002 88%, 1);
+}
+
+/* ::backdrop eski tarayıcılarda :root'tan değişken MİRAS ALMAZ.
+   Backdrop rengini burada da tanımlıyoruz (aynı değer: #17251C %70). */
+::backdrop {
+  --color-backdrop: rgb(23 37 28 / 0.7);
+  --color-lightbox-backdrop: rgb(23 37 28 / 0.88); /* galeri büyük görünümü (I07) */
+}

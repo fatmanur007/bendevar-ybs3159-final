@@ -1,0 +1,244 @@
+/* =====================================================================
+   BendeVar 2.0 — Mesajlar, destek, ekip kuyruğu ve değerlendirmeler (v2-mesaj.css) · P10
+   ---------------------------------------------------------------------
+   mesajlar.html, destek.html, yonetim.html ve kiralama.html'de
+   v2-hesap.css'ten SONRA yüklenir. Çalışma yüzeyi dili sürer: sakin, yoğun,
+   okunur. Tek vurgu kendi mesajının yeşil zemini; durum her zaman metinle de yazar.
+     1. Mesaj düzeni (liste + akış)
+     2. Mesaj balonları
+     3. Yazma alanı
+     4. Destek talepleri ve ekip kuyruğu
+     5. Değerlendirme (yıldız seçimi ve kartlar)
+     6. Dar ekran
+   ===================================================================== */
+
+/* Renkli zemin (primary-tint, surface-sunken) üstündeki ikincil metin: --color-text-muted
+   orada 4.22–4.26:1 kalır (tokens.css notu). Ana metne doğru koyulaştırılmış karışım ≥ 6:1. */
+:root { --v2-ikincil-zeminde: color-mix(in srgb, var(--color-text-muted) 65%, var(--color-text)); }
+
+/* ---------------------------------------------------------------------
+   1. MESAJ DÜZENİ
+   --------------------------------------------------------------------- */
+.v2-mesaj {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  margin-top: var(--space-4);
+}
+.v2-mesaj__liste h2 { font: 700 1.125rem/1.25 var(--font-heading); margin-bottom: var(--space-2); }
+.v2-mesaj__liste ul { display: grid; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+.v2-mesaj__liste a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.125rem 0.75rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.v2-mesaj__liste li { position: relative; }
+.v2-mesaj-sayfa .v2-mesaj__liste a.v2-mesaj__profil, .v2-mesaj__liste a.v2-mesaj__profil { position: absolute; inset: 0.625rem auto auto 0.625rem; display: block; width: 3rem; height: 3rem; padding: 0; border-radius: 50%; background: none; }
+.v2-mesaj__liste a.v2-mesaj__profil:hover { box-shadow: 0 0 0 2px var(--color-primary); }
+.v2-sohbet__profil { color: inherit; text-decoration: none; }
+.v2-sohbet__profil:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.v2-mesaj__liste a:hover { background: var(--color-surface-sunken); text-decoration: none; }
+.v2-mesaj__liste a[aria-current="true"] { background: var(--color-primary-tint); box-shadow: inset 3px 0 0 var(--color-primary); }
+.v2-mesaj__kisi { font: var(--fw-semibold) 1rem/1.3 var(--font-heading); }
+.v2-mesaj__rol { color: var(--v2-ikincil-zeminde); font: var(--fw-regular) var(--fs-small)/1.3 var(--font-body); }
+.v2-mesaj__zaman { grid-column: 2; grid-row: 1; color: var(--v2-ikincil-zeminde); font-size: 0.8125rem; white-space: nowrap; }
+.v2-mesaj__ilan, .v2-mesaj__onizleme {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  font-size: var(--fs-small);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.v2-mesaj__ilan { color: var(--v2-ikincil-zeminde); }
+.v2-mesaj__liste .v2-bolumler__sayi { grid-column: 2; grid-row: 2; justify-self: end; }
+.v2-mesaj__liste-bos { padding: var(--space-2) 0; color: var(--color-text-muted); list-style: none; }
+
+.v2-mesaj__akis { min-width: 0; }
+.v2-mesaj__ic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  padding: var(--space-3);
+}
+.v2-mesaj__bas { display: grid; gap: 0.25rem; padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-border); }
+.v2-mesaj__bas h2 { font: 700 1.375rem/1.2 var(--font-heading); letter-spacing: -0.02em; }
+.v2-mesaj__bas h2:focus { outline: none; }
+.v2-mesaj__bas h2:focus-visible { outline: 2px solid var(--color-focus, var(--color-primary)); outline-offset: 4px; }
+.v2-mesaj__alt { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; color: var(--color-text-muted); font-size: var(--fs-small); }
+.v2-mesaj__geri { display: none; margin: 0; font-size: var(--fs-small); }
+.v2-mesaj__araclar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.v2-mesaj__not { margin: 0; }
+
+/* Akış kendi içinde kayar; sayfa uzamaz. Yükseklik görünür alana göre. */
+.v2-mesaj__kaydir {
+  max-height: min(60vh, 36rem);
+  min-height: 12rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 0.25rem;
+}
+.v2-mesaj__eski { margin: 0 0 var(--space-2); text-align: center; }
+.v2-mesaj__mesajlar { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+
+/* ---------------------------------------------------------------------
+   2. BALONLAR
+   --------------------------------------------------------------------- */
+.v2-mesaj__gun { display: flex; justify-content: center; margin: var(--space-2) 0 0.25rem; }
+.v2-mesaj__gun span {
+  padding: 0.125rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-sunken);
+  color: var(--v2-ikincil-zeminde);
+  font-size: 0.8125rem;
+}
+.v2-mesaj__balon {
+  justify-self: start;
+  display: grid;
+  gap: 0.25rem;
+  max-width: min(36rem, 85%);
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 0.25rem;
+  background: var(--color-surface-sunken);
+}
+.v2-mesaj__balon--ben {
+  justify-self: end;
+  border-radius: var(--radius-md) var(--radius-md) 0.25rem var(--radius-md);
+  background: var(--color-primary-tint);
+}
+.v2-mesaj__balon--gizli { background: transparent; border: 1px dashed var(--color-border); color: var(--color-text-muted); font-style: italic; }
+.v2-mesaj__metin { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.v2-mesaj__ek { margin: 0; color: var(--v2-ikincil-zeminde); font-size: 0.8125rem; }
+.v2-mesaj__balon--ben .v2-mesaj__ek { text-align: right; }
+.v2-mesaj__resim { display: block; border-radius: var(--radius-sm); overflow: hidden; }
+.v2-mesaj__resim img { display: block; width: 100%; max-width: 18rem; height: auto; }
+.v2-mesaj__bildir {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.v2-mesaj__bildir:hover { color: var(--color-error); }
+
+/* ---------------------------------------------------------------------
+   3. YAZMA ALANI
+   --------------------------------------------------------------------- */
+.v2-mesaj__yaz { display: grid; gap: 0.5rem; padding-top: var(--space-2); border-top: 1px solid var(--color-border); }
+.v2-mesaj__yaz .v2-alan { margin: 0; }
+.v2-mesaj__yaz-alt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+/* Dosya seçici: gerçek <input> görünmez ama odaklanabilir; etiket düğme gibi görünür */
+.v2-mesaj__foto { position: relative; cursor: pointer; }
+.v2-mesaj__foto input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.v2-mesaj__foto:focus-within { outline: 2px solid var(--color-focus, var(--color-primary)); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------------
+   4. DESTEK VE EKİP KUYRUĞU
+   --------------------------------------------------------------------- */
+.v2-destek { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem); gap: var(--space-5); align-items: start; margin-top: var(--space-4); }
+.v2-destek__ana { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); min-width: 0; }
+.v2-destek__yan { display: grid; gap: var(--space-3); }
+.v2-destek h2 { font: 700 clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)/1.2 var(--font-heading); letter-spacing: -0.02em; }
+.v2-destek h2:focus { outline: none; }
+.v2-destek h3 { font: 700 1.0625rem/1.3 var(--font-heading); }
+.v2-talep-satir { display: grid; gap: 0.25rem; }
+.v2-talep-satir a { font: var(--fw-semibold) 1rem/1.3 var(--font-heading); }
+.v2-talep-satir__ust { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.v2-gecmis { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.v2-gecmis > li {
+  display: grid;
+  gap: 0.25rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.v2-gecmis > li.v2-gecmis--ekip { border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-border)); background: var(--color-primary-tint); }
+.v2-gecmis__kim { margin: 0; font: var(--fw-semibold) var(--fs-small)/1.3 var(--font-heading); }
+.v2-gecmis__kim time { color: var(--v2-ikincil-zeminde); font-family: var(--font-body); font-weight: var(--fw-regular); }
+.v2-rozet--open, .v2-rozet--reviewing { background: color-mix(in srgb, var(--color-warning) 12%, var(--color-surface)); color: var(--color-warning); }
+.v2-rozet--waiting-user { background: color-mix(in srgb, var(--color-info) 10%, var(--color-surface)); color: var(--color-info); }
+.v2-rozet--resolved { background: var(--color-primary-tint); color: var(--color-primary-hover); }
+.v2-rozet--closed, .v2-rozet--dismissed { background: var(--color-surface-sunken); color: var(--v2-ikincil-zeminde); }
+.v2-rozet--urgent { background: color-mix(in srgb, var(--color-error) 12%, var(--color-surface)); color: var(--color-error); }
+.v2-rozet--high { background: color-mix(in srgb, var(--color-warning) 12%, var(--color-surface)); color: var(--color-warning); }
+.v2-rozet--normal, .v2-rozet--low { background: var(--color-surface-sunken); color: var(--v2-ikincil-zeminde); }
+.v2-sekmeler { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: var(--space-4); }
+.v2-sekmeler a[aria-current="page"] { border-color: var(--color-text); background: var(--color-text); color: var(--color-bg); }
+.v2-alinti {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--color-border);
+  background: var(--color-surface-sunken);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------------
+   5. DEĞERLENDİRME
+   --------------------------------------------------------------------- */
+/* Yıldız seçimi: gerçek radyo düğmeleri; seçili sayı ayrıca metinle yazar */
+.v2-yildizlar { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.v2-yildizlar legend { margin-bottom: 0.5rem; padding: 0; font: var(--fw-semibold) 1rem/1.3 var(--font-heading); }
+.v2-yildizlar input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.v2-yildizlar label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: 0 0.625rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font: var(--fw-semibold) 0.9375rem/1 var(--font-heading);
+  cursor: pointer;
+}
+.v2-yildizlar input:checked + label { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-on-primary); }
+.v2-yildizlar input:focus-visible + label { outline: 2px solid var(--color-focus, var(--color-primary)); outline-offset: 2px; }
+.v2-puan { font: var(--fw-bold) 0.9375rem/1.2 var(--font-heading); }
+
+/* ---------------------------------------------------------------------
+   6. DAR EKRAN
+   Mesajlarda liste ve akış ayrı ekranlardır: konuşma açılınca liste gizlenir,
+   "Konuşmalar" bağlantısı geri getirir.
+   --------------------------------------------------------------------- */
+@media (max-width: 63.9375em) {
+  .v2-destek { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 47.9375em) {
+  .v2-mesaj { grid-template-columns: minmax(0, 1fr); }
+  .v2-mesaj--akista .v2-mesaj__liste { display: none; }
+  .v2-mesaj:not(.v2-mesaj--akista) .v2-mesaj__akis { display: none; }
+  .v2-mesaj__geri { display: block; }
+  .v2-mesaj__ic { padding: var(--space-2); border-radius: var(--radius-sm); }
+  .v2-mesaj__kaydir { max-height: 55svh; }
+  .v2-mesaj__balon { max-width: 92%; }
+}
+
+/* Satır içi filtre: etiket ve seçim yan yana */
+.v2-alan--satir { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0; }
+.v2-alan--satir label { margin: 0; }
+
+/* 2026-12-22 · Aynı kişiyle önceki konuşmalar */
+.v2-mesaj__gecmis { margin: var(--space-2) 0 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-surface, #fff); }
+.v2-mesaj__gecmis summary { cursor: pointer; font: 600 var(--fs-small)/1.4 var(--font-heading); }
+.v2-mesaj__gecmis-liste { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-1); }
+.v2-mesaj__gecmis-liste a { display: grid; gap: 0.125rem; padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm, 6px); color: inherit; text-decoration: none; }
+.v2-mesaj__gecmis-liste a:hover { background: var(--color-primary-tint); }

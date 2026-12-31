@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BendeVar CRM</title>
+  <meta name="description" content="BendeVar ekibinin müşteri, kiralama, hizmet ve analitik yönetim alanı.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="/assets/images/favicon.png" type="image/png" sizes="512x512">
+  <link rel="stylesheet" href="/css/crm.css">
+  <link rel="stylesheet" href="/css/crm-rol.css">
+  <link rel="stylesheet" href="/css/crm-canli.css">
+  <link rel="stylesheet" href="/css/kampanya-kart.css">
+  <link rel="stylesheet" href="/css/crm-kampanya.css">
+  <link rel="stylesheet" href="/css/crm-bot.css">
+  <link rel="stylesheet" href="/css/crm-tema.css">
+  <script src="/js/crm-tema.js"></script>
+  <script src="/js/crm-alan-sec.js" defer></script>
+  <script src="/js/bv-api.js" defer></script>
+  <script src="/js/crm-canli.js" defer></script>
+  <script src="/js/crm-kartlar.js" defer></script>
+  <script src="/js/crm-bildirim.js" defer></script>
+  <script src="/js/kampanya-kart.js" defer></script>
+  <script src="/js/crm-bot.js" defer></script>
+  <script type="module" src="/js/crm.js"></script>
+</head>
+<body>
+  <!-- Bu sayfa yalnız arayüzdür. Veri ve işlemler her istekte /api/crm ve /api/admin uçlarında yetkilendirilir. -->
+  <a class="atla" href="#icerik" data-atla>İçeriğe geç</a>
+  <div class="kapi" data-kapi>
+    <img src="/assets/images/logo-header.webp" alt="" width="56" height="56">
+    <h1>BendeVar CRM</h1>
+    <p data-kapi-metin role="status">Oturum denetleniyor…</p>
+    <p data-kapi-eylem></p>
+    <noscript><p>CRM için JavaScript gerekir. Tarayıcında açıp sayfayı yenile.</p></noscript>
+  </div>
+
+  <div class="duzen" data-duzen hidden>
+    <aside class="yan" id="yan" data-yan aria-label="CRM menüsü">
+      <a class="marka" href="#/genel"><img src="/assets/images/logo-header.webp" alt="" width="36" height="36"><span>BendeVar <b>CRM</b><small data-alan-ad></small></span></a>
+      <nav aria-label="Modüller"><ul class="yan__liste" data-menu></ul></nav>
+      <div class="yan__alt">
+        <p class="kimlik"><strong data-kimlik-ad></strong><span data-kimlik-rol></span></p>
+        <a href="/index.html" data-site></a>
+        <button type="button" data-cikis></button>
+      </div>
+      <div class="yan__tutamac" role="separator" aria-orientation="vertical" aria-label="Menü genişliği" aria-valuemin="208" aria-valuemax="320" aria-valuenow="256" tabindex="0" data-tutamac></div>
+    </aside>
+    <div class="perde" data-perde hidden></div>
+
+    <div class="govde">
+      <header class="ust">
+        <button class="simge-dugme ust__menu" type="button" aria-controls="yan" aria-expanded="false" aria-label="Menüyü aç" data-menu-ac></button>
+        <div class="ust__baslik"><h1 id="sayfa-baslik" tabindex="-1" data-baslik></h1><p data-alt-baslik></p></div>
+        <span data-canli></span>
+        <span data-zil></span>
+        <span data-tema-yeri></span>
+        <button class="simge-dugme" type="button" data-yenile aria-label="Verileri yenile"></button>
+        <span data-alanlar></span>
+      </header>
+      <div class="ilerleme" data-ilerleme hidden></div>
+      <main id="icerik" data-icerik tabindex="-1"></main>
+    </div>
+  </div>
+
+  <dialog class="panel" data-panel aria-labelledby="panel-baslik">
+    <header class="panel__ust">
+      <button class="simge-dugme" type="button" data-panel-geri aria-label="Önceki kayda dön" hidden></button>
+      <h2 id="panel-baslik" tabindex="-1" data-panel-baslik></h2>
+      <button class="simge-dugme" type="button" data-panel-kapat aria-label="Pencereyi kapat"></button>
+    </header>
+    <div class="panel__ic" data-panel-ic></div>
+  </dialog>
+  <dialog class="onay" data-onay aria-labelledby="onay-baslik"></dialog>
+  <div class="bildirimler" popover="manual" role="status" aria-live="polite" data-bildirimler></div>
+</body>
+</html>

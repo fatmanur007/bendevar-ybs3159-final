@@ -1,0 +1,162 @@
+/* =====================================================================
+   BendeVar 2.0 — Mesajlar sayfası (v2-sohbet.css) · yalnız mesajlar.html
+   ---------------------------------------------------------------------
+   v2-mesaj.css'ten SONRA yüklenir (oradaki balon ve liste sınıfları destek,
+   kiralama ve yönetim ekranlarında da kullanılır; burada yalnız bu sayfa değişir).
+   Tek kart: solda kişiler, sağda koyu yeşil başlıklı sohbet. Karşı taraf açık yeşil,
+   kendi mesajın gri balon; iki tarafın da profil fotoğrafı yanında durur.
+   ===================================================================== */
+.v2-mesaj-sayfa .v2-calisma__bas { align-items: center; }
+.v2-mesaj-sayfa .v2-mesaj {
+  grid-template-columns: minmax(16rem, 21rem) minmax(0, 1fr);
+  gap: 0;
+  height: clamp(38rem, calc(100dvh - var(--v2-header-h, 4.5rem) - 9rem), 52rem);
+  margin-top: var(--space-3);
+  overflow: hidden;
+  align-items: stretch;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-medium);
+}
+.v2-sohbet__avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--color-primary-tint);
+  color: var(--color-primary-hover);
+  font: 700 1rem/1 var(--font-heading);
+}
+.v2-sohbet__avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Kişiler ---------- */
+.v2-mesaj-sayfa .v2-mesaj__liste { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--color-border); }
+.v2-mesaj-sayfa .v2-mesaj__liste h2 { margin: 0; padding: 1.25rem 1.25rem 0.75rem; }
+.v2-mesaj-sayfa .v2-mesaj__liste ul { flex: 1; align-content: start; gap: 0; min-height: 0; padding: 0 0.5rem 0.5rem; overflow-y: auto; overscroll-behavior: contain; }
+.v2-mesaj-sayfa .v2-mesaj__liste a { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 0.75rem; padding: 0.75rem; }
+.v2-mesaj-sayfa .v2-mesaj__liste a[aria-current="true"] { box-shadow: none; }
+.v2-mesaj-sayfa .v2-mesaj__liste .v2-sohbet__avatar { grid-row: 1 / span 3; align-self: center; }
+.v2-mesaj-sayfa .v2-mesaj__liste a[aria-current="true"] .v2-sohbet__avatar { background: var(--color-surface); }
+.v2-mesaj-sayfa .v2-mesaj__kisi { grid-column: 2; grid-row: 1; }
+.v2-mesaj-sayfa .v2-mesaj__liste .v2-mesaj__zaman { grid-column: 3; }
+.v2-mesaj-sayfa .v2-mesaj__liste :is(.v2-mesaj__ilan, .v2-mesaj__onizleme) { grid-column: 2 / -1; }
+.v2-mesaj-sayfa .v2-mesaj__liste .v2-bolumler__sayi { grid-column: 3; grid-row: 3; }
+.v2-mesaj-sayfa .v2-mesaj__liste a:has(.v2-bolumler__sayi) .v2-mesaj__onizleme { grid-column: 2; font-weight: var(--fw-semibold); }
+.v2-mesaj-sayfa .v2-mesaj__liste-bos { padding: var(--space-3); text-align: center; }
+
+/* ---------- Sohbet ---------- */
+.v2-mesaj-sayfa .v2-mesaj__akis { display: flex; flex-direction: column; min-height: 0; }
+.v2-mesaj-sayfa .v2-mesaj__akis > .v2-bos { margin: auto; border: 0; background: none; text-align: center; justify-items: center; align-items: center; }
+.v2-mesaj-sayfa .v2-mesaj__ic { display: flex; flex: 1; flex-direction: column; gap: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; }
+.v2-sohbet__ust { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0.75rem 0.75rem 1.25rem; background: var(--color-deep); color: var(--color-on-deep); }
+.v2-sohbet__ust .v2-sohbet__avatar { box-shadow: 0 0 0 2px var(--color-on-deep); }
+.v2-sohbet__ust :focus-visible { outline-color: var(--color-focus-on-deep); }
+.v2-sohbet__kim { flex: 1; min-width: 0; }
+.v2-sohbet__kim h2 { margin: 0; color: inherit; font: 700 1.125rem/1.25 var(--font-heading); }
+.v2-sohbet__kim h2:focus:not(:focus-visible) { outline: none; }
+.v2-sohbet__kim p { margin: 0; color: var(--color-on-deep-muted); font-size: var(--fs-small); line-height: 1.3; }
+.v2-sohbet__simge { display: grid; flex: none; place-items: center; width: var(--tap-min); height: var(--tap-min); border-radius: 50%; color: inherit; cursor: pointer; }
+.v2-sohbet__simge svg, .v2-sohbet__gonder svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.v2-sohbet__geri { display: none; margin-left: -0.75rem; }
+.v2-sohbet__menu { position: relative; }
+.v2-sohbet__menu summary { list-style: none; }
+.v2-sohbet__menu summary::-webkit-details-marker { display: none; }
+.v2-sohbet__menu summary svg { stroke-width: 3; }
+.v2-sohbet__menu-ic { position: absolute; z-index: 5; top: calc(100% + 0.25rem); right: 0; display: grid; min-width: 13rem; padding: 0.375rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); box-shadow: var(--shadow-high); }
+.v2-sohbet__menu-ic button { min-height: var(--tap-min); padding: 0 0.875rem; border: 0; border-radius: 0.375rem; background: none; color: var(--color-text); font: var(--fw-medium) 1rem/1.2 var(--font-body); text-align: left; cursor: pointer; }
+.v2-sohbet__menu-ic button:focus-visible { outline-color: var(--color-focus, var(--color-primary)); }
+.v2-sohbet__menu-ic .v2-sohbet__tehlike { color: var(--color-error); }
+@media (hover: hover) {
+  .v2-sohbet__menu-ic button:hover { background: var(--color-surface-sunken); }
+  .v2-sohbet__ust .v2-sohbet__simge:hover { background: rgb(255 255 255 / 0.12); }
+  .v2-sohbet__kutu .v2-sohbet__simge:hover { background: var(--color-surface-sunken); }
+}
+
+.v2-sohbet__esya { display: flex; align-items: center; gap: 0.875rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--color-border); }
+.v2-sohbet__esya img { flex: none; width: 3.5rem; height: 3.5rem; border-radius: var(--radius-sm); object-fit: cover; }
+.v2-sohbet__esya-ad { flex: 1; min-width: 0; }
+.v2-sohbet__esya-ad p { margin: 0; line-height: 1.35; }
+.v2-sohbet__esya-ad strong { font: 700 1rem/1.3 var(--font-heading); }
+.v2-sohbet__fiyat { color: var(--color-primary); font: 700 0.9375rem/1.3 var(--font-heading); }
+.v2-sohbet__esya-bag { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
+
+.v2-sohbet__serit { display: flex; flex: none; flex-wrap: wrap; max-height: 40%; overflow-y: auto; border-bottom: 1px solid var(--color-border); }
+.v2-sohbet__serit > details { flex: 0 1 auto; }
+.v2-sohbet__serit > details[open] { flex: 1 0 100%; }
+.v2-sohbet__guven { padding: 0 1.25rem; color: var(--color-text-muted); font-size: var(--fs-small); }
+.v2-sohbet__guven summary { padding-block: 0.625rem; cursor: pointer; }
+.v2-sohbet__guven p { max-width: 68ch; margin: 0 0 0.75rem; }
+.v2-mesaj-sayfa .v2-mesaj__gecmis { margin: 0; padding: 0 1.25rem; border: 0; border-radius: 0; }
+.v2-mesaj-sayfa .v2-mesaj__gecmis summary { padding-block: 0.625rem; color: var(--color-text-muted); font: inherit; font-size: var(--fs-small); }
+.v2-mesaj-sayfa .v2-mesaj__gecmis-liste { margin: 0 0 0.75rem; }
+.v2-mesaj-sayfa .v2-mesaj__not { margin: 0.75rem 1.25rem; }
+.v2-mesaj-sayfa .v2-mesaj__kaydir { flex: 1; min-height: 0; max-height: none; padding: 1rem 1.25rem; }
+.v2-mesaj-sayfa .v2-mesaj__mesajlar { gap: 0.875rem; }
+.v2-mesaj-sayfa .v2-mesaj__ic > .v2-durum { margin: 0; padding: 0 1.25rem; font-size: var(--fs-small); }
+.v2-mesaj-sayfa .v2-mesaj__ic > .v2-durum:not(:empty) { padding-block: 0.375rem; }
+
+.v2-mesaj-sayfa .v2-mesaj__balon { display: flex; align-items: flex-end; gap: 0.625rem; max-width: min(36rem, 88%); padding: 0; border: 0; background: none; }
+.v2-mesaj-sayfa .v2-mesaj__balon--ben { flex-direction: row-reverse; }
+.v2-mesaj-sayfa .v2-mesaj__balon .v2-sohbet__avatar { width: 2.25rem; height: 2.25rem; font-size: 0.875rem; }
+.v2-sohbet__balon { display: grid; gap: 0.25rem; min-width: 0; padding: 0.625rem 0.875rem; border-radius: 1rem 1rem 1rem 0.25rem; background: var(--color-primary-tint); }
+.v2-mesaj__balon--ben .v2-sohbet__balon { border-radius: 1rem 1rem 0.25rem 1rem; background: var(--sohbet-ben, #EEEFEE); }
+.v2-mesaj__balon--gizli .v2-sohbet__balon { border: 1px dashed var(--color-border-strong); background: none; }
+
+.v2-mesaj-sayfa .v2-sohbet__yaz { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.375rem 0.625rem; padding: 0.75rem 1.25rem; }
+.v2-sohbet__kutu { display: flex; align-items: flex-end; min-height: 3rem; padding: 0.0625rem 0.25rem 0.0625rem 1.125rem; border: 1px solid var(--color-border-strong); border-radius: 1.5rem; background: var(--color-surface); }
+.v2-sohbet__kutu:has(textarea:focus-visible) { outline: 2px solid var(--color-focus, var(--color-primary)); outline-offset: 1px; }
+.v2-sohbet__kutu:has(textarea[aria-invalid="true"]) { border-color: var(--color-field-error, var(--color-error)); }
+.v2-sohbet__kutu textarea { flex: 1; min-width: 0; min-height: 2.75rem; max-height: 9rem; padding: 0.625rem 0; border: 0; outline: none; background: none; color: var(--color-text); font: var(--fw-regular) 1rem/1.5 var(--font-body); resize: none; }
+.v2-sohbet__kutu .v2-sohbet__simge { color: var(--color-text-muted); }
+.v2-sohbet__gonder { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; border-radius: 50%; background: var(--color-primary); color: var(--color-on-primary); cursor: pointer; }
+.v2-sohbet__gonder:hover { background: var(--color-primary-hover); }
+.v2-sohbet__gonder:disabled { opacity: 0.55; cursor: not-allowed; }
+.v2-sohbet__ipucu { grid-column: 1 / -1; margin: 0; font-size: 0.8125rem; }
+
+/* ---------- Çevrimiçi, okundu, teklif ---------- */
+.v2-sohbet__cevrimici::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.375rem; border-radius: 50%; background: var(--color-accent); }
+.v2-sohbet__okundu { display: inline-block; margin-left: 0.3125rem; color: var(--color-text-muted); vertical-align: -0.0625rem; }
+.v2-sohbet__okundu[data-durum="evet"] { color: var(--color-primary); }
+.v2-sohbet__okundu svg { width: 1.125rem; height: 0.6875rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.v2-sohbet__teklifler { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.625rem 1.25rem 0; }
+.v2-sohbet__teklifler button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--tap-min); padding: 0 1rem; border: 1px solid var(--color-border-strong); border-radius: 1.5rem; background: var(--color-surface); color: var(--color-text); font: var(--fw-semibold) 0.9375rem/1.2 var(--font-body); cursor: pointer; }
+.v2-sohbet__teklifler svg { flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: var(--color-primary); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.v2-sohbet__balon--teklif > .v2-mesaj__metin { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* özet kartta yazıyor */
+.v2-teklif { display: grid; gap: 0.25rem; min-width: min(16rem, 60vw); }
+.v2-teklif p { margin: 0; }
+.v2-teklif__ust { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.375rem 0.75rem; }
+.v2-teklif__tutar strong { font: 700 1.25rem/1.3 var(--font-heading); }
+.v2-teklif__tutar s { color: var(--color-text-muted); }
+.v2-teklif__not { color: var(--color-text-muted); font-size: var(--fs-small); }
+.v2-teklif__dugmeler { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.375rem; }
+.v2-teklif-gunler { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-block: 0.75rem; }
+.v2-teklif-gunler input { width: 100%; min-width: 0; }
+.v2-teklif-ozet { margin-block: 0.75rem; font-weight: var(--fw-semibold); }
+@media (hover: hover) {
+  .v2-sohbet__teklifler button:hover { background: var(--color-primary-tint); }
+}
+
+@media (max-width: 63.9375em) {
+  .v2-mesaj-sayfa .v2-sohbet__esya-bag { flex-direction: column; }
+}
+@media (max-width: 47.9375em) {
+  .v2-mesaj-sayfa .v2-mesaj { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .v2-mesaj-sayfa .v2-mesaj--akista { height: max(30rem, calc(100dvh - var(--v2-header-h-sm, 4rem) - 1.5rem)); }
+  .v2-mesaj-sayfa:has(.v2-mesaj--akista) .v2-calisma__bas { display: none; }
+  .v2-mesaj-sayfa:has(.v2-mesaj--akista) .v2-calisma { padding-top: 0.75rem; }
+  .v2-mesaj-sayfa .v2-mesaj__liste { border: 0; }
+  .v2-mesaj-sayfa .v2-mesaj--akista .v2-mesaj__liste,
+  .v2-mesaj-sayfa .v2-mesaj:not(.v2-mesaj--akista) .v2-mesaj__akis { display: none; } /* liste ve sohbet ayrı ekran */
+  .v2-mesaj-sayfa .v2-mesaj__liste ul { overflow: visible; }
+  .v2-sohbet__geri { display: grid; }
+  .v2-sohbet__esya, .v2-mesaj-sayfa .v2-sohbet__yaz, .v2-mesaj-sayfa .v2-mesaj__kaydir { padding-inline: 0.875rem; }
+  .v2-mesaj-sayfa .v2-mesaj__balon { max-width: 94%; }
+  .v2-sohbet__ipucu { display: none; }
+  .v2-sohbet__teklifler { flex-wrap: nowrap; padding-inline: 0.875rem; }
+  .v2-sohbet__teklifler button { flex: 1; justify-content: center; padding: 0 0.625rem; font-size: 0.8125rem; }
+  body:has(.v2-mesaj--akista) [data-asistan-balon] { display: none; } /* yüzen düğme Gönder'in üstüne binmesin; asistan üst menüde */
+}

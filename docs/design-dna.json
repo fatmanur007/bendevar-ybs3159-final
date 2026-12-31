@@ -1,0 +1,489 @@
+{
+  "meta": {
+    "name": "BendeVar Design DNA",
+    "description": "Mahalle odaklı P2P eşya kiralama ve paylaşım platformu BendeVar için üç boyutlu tasarım DNA'sı. Yön: Modern Sustainable Marketplace — organik editoryal, rafine minimal, güçlü tipografi. Bu dosya docs/design-system.md ile birlikte tek doğruluk kaynağıdır; css/tokens.css bu değerlerden üretilir.",
+    "source_references": [
+      "assets/images/logo.jpeg (1254x1254 JPEG; renkleri scripts/measure-colors.mjs ile ölçüldü)",
+      "Marka paleti (müşteri brifi, değiştirilemez): #08783B, #09AE50, #F5F7F5, #17251C, #65746B",
+      "Tipografi brifi: Plus Jakarta Sans (başlık), Inter (gövde), yedek Arial",
+      "Proje görselleri: assets/images (hero, ürün, galeri, hikâye) ve assets/video/hero.*"
+    ],
+    "created_at": "2026-12-06",
+    "version": "1.0.0",
+    "priority_rule": "İstem kısıtları > design-system.md + design-dna.json > Frontend Design / Scrollcraft önerileri. UI UX Pro Max yalnızca danışmandır."
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "monochromatic (yeşil ailesi) + nötr yosun grileri",
+      "primary": {
+        "hex": "#08783B",
+        "role": "Ana vurgu: birincil buton zemini, bağlantılar, odak halkası, aktif sayfa göstergesi. #F5F7F5 üzerinde 5.19:1, #FFFFFF üzerinde 5.59:1 — metin için güvenli."
+      },
+      "secondary": {
+        "hex": "#65746B",
+        "role": "İkincil metin: açıklamalar, yardımcı metin, meta bilgi. Yalnızca #F5F7F5 (4.57:1) ve #FFFFFF (4.93:1) üzerinde metin olarak kullanılır; #E9EFEA üzerinde 4.22:1 kaldığı için orada kullanılmaz."
+      },
+      "accent": {
+        "hex": "#09AE50",
+        "role": "Yumuşak vurgu: logo yeşilinin (ölçülen #05AD55, ΔE çok düşük) web karşılığı. Açık zeminde metin olarak KULLANILMAZ (2.72:1). Dekoratif çizgi, ikon dolgusu, koyu zemin (#0E3B22, 4.31:1 — yalnızca büyük metin/UI) ve üzerinde koyu metin (#17251C, 5.45:1) olan küçük vurgu yüzeyleri için."
+      },
+      "neutral": {
+        "scale": [
+          "#FFFFFF",
+          "#F5F7F5",
+          "#E9EFEA",
+          "#D5DED8",
+          "#7E8D84",
+          "#65746B",
+          "#17251C"
+        ],
+        "usage": "Açıktan koyuya. #FFFFFF yükseltilmiş yüzey; #F5F7F5 sayfa zemini; #E9EFEA gömülü/ikincil bölüm zemini; #D5DED8 dekoratif ayırıcı (metin değil, 1.42:1); #7E8D84 form kenarlığı ve bileşen sınırı (3.23:1, WCAG 1.4.11 için ≥3:1); #65746B ikincil metin; #17251C ana metin (#F5F7F5 üzerinde 14.8:1)."
+      },
+      "semantic": {
+        "success": "#08783B",
+        "warning": "#8A5A00",
+        "error": "#B3261E",
+        "info": "#1F5E8C"
+      },
+      "surface": {
+        "background": "#F5F7F5",
+        "card": "#FFFFFF",
+        "elevated": "#FFFFFF"
+      },
+      "derived": {
+        "primary_hover": "#06612F",
+        "primary_tint": "#E4F2E8",
+        "deep": "#0E3B22",
+        "on_deep_muted": "#B9CDBF",
+        "logo_cream": "#FCFAF5",
+        "notes": "Türetilen renkler ana paletin açık/koyu karışımlarıdır; yeni ton eklenmemiştir. primary_hover = #08783B'nin koyulaştırılmışı (beyaz metinle 7.61:1). primary_tint = #08783B'nin zemine çok açık karışımı (üzerinde #17251C 13.78:1, #08783B 4.83:1). deep = #17251C ile #08783B arası orman tonu (koyu yüzeyler; üzerinde #F5F7F5 11.7:1). I09: footer zemini #17251C (metin rengi) — üzerinde #F5F7F5 14.8:1, #B9CDBF 9.5:1, hover açık yeşil 7.2:1, odak #09AE50 5.5:1; orijinal logo plakasız (kenar karşıtlığı 5.4:1 ≥ 3:1), 48px kare, footer metni ≥ 15px. logo_cream = logo simgesindeki ölçülen krem."
+      },
+      "contrast_strategy": "dark-on-light dominant; vurgu yeşili metinde yalnızca #08783B, açık yeşil (#09AE50) hiçbir zaman açık zeminde metin değil.",
+      "measurement": {
+        "k": 8,
+        "sampling": {
+          "method": "deterministic_stratified",
+          "max_pixels": 160000,
+          "sampled_pixels": 160000
+        },
+        "tool": "design-dna/scripts/measure-colors.mjs",
+        "source": "assets/images/logo.jpeg"
+      },
+      "measured_palette": [
+        {
+          "hex": "#05ad55",
+          "coverage": 0.8413,
+          "role": "background"
+        },
+        {
+          "hex": "#fcfaf5",
+          "coverage": 0.1543,
+          "role": "text"
+        },
+        {
+          "hex": "#139f57",
+          "coverage": 0.0015,
+          "role": "unassigned"
+        },
+        {
+          "hex": "#31a366",
+          "coverage": 0.001,
+          "role": "unassigned"
+        },
+        {
+          "hex": "#c7fee0",
+          "coverage": 0.0008,
+          "role": "unassigned"
+        },
+        {
+          "hex": "#a8eac7",
+          "coverage": 0.0005,
+          "role": "unassigned"
+        },
+        {
+          "hex": "#7fd1a5",
+          "coverage": 0.0003,
+          "role": "unassigned"
+        },
+        {
+          "hex": "#54b783",
+          "coverage": 0.0003,
+          "role": "unassigned"
+        }
+      ],
+      "measurement_note": "Ölçülen değerler logonun kendisini tanımlar (yeşil kare zemin + krem simge). Web paleti müşteri brifinden gelir ve değiştirilmez; ölçüm, #09AE50'nin logo yeşilinin doğru karşılığı olduğunu doğrular. Kalan küçük kümeler JPEG kenar yumuşatmasıdır."
+    },
+    "typography": {
+      "type_scale": {
+        "display": {
+          "size": "clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)",
+          "weight": 700,
+          "line_height": 1.05,
+          "tracking": "-0.03em"
+        },
+        "heading_1": {
+          "size": "clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem)",
+          "weight": 700,
+          "line_height": 1.1,
+          "tracking": "-0.025em"
+        },
+        "heading_2": {
+          "size": "clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem)",
+          "weight": 700,
+          "line_height": 1.15,
+          "tracking": "-0.02em"
+        },
+        "heading_3": {
+          "size": "clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem)",
+          "weight": 600,
+          "line_height": 1.25,
+          "tracking": "-0.01em"
+        },
+        "body": {
+          "size": "1.0625rem",
+          "weight": 400,
+          "line_height": 1.6,
+          "tracking": "0"
+        },
+        "body_small": {
+          "size": "0.9375rem",
+          "weight": 400,
+          "line_height": 1.55,
+          "tracking": "0"
+        },
+        "caption": {
+          "size": "0.8125rem",
+          "weight": 500,
+          "line_height": 1.45,
+          "tracking": "0.005em"
+        },
+        "overline": {
+          "size": "0.875rem",
+          "weight": 600,
+          "line_height": 1.4,
+          "tracking": "0"
+        }
+      },
+      "font_families": {
+        "heading": "\"Plus Jakarta Sans\", Arial, sans-serif",
+        "body": "\"Inter\", Arial, sans-serif",
+        "mono": "ui-monospace, \"Cascadia Code\", Consolas, monospace (yalnızca kod örnekleri; arayüz etiketlerinde kullanılmaz)"
+      },
+      "font_style_notes": "Plus Jakarta Sans: hafif yuvarlak terminalli geometrik grotesk — logodaki yuvarlak B karınlarıyla akraba; sıkı negatif tracking ile editoryal ağırlık taşır. Inter: nötr, yüksek okunurluklu gövde. İkisi de latin-ext alt kümesiyle Türkçe karakterleri (ğ, ş, ı, İ, ç, ö, ü) destekler (Google Fonts CSS ile doğrulandı). Akışkan ölçeklerde maks/min oranı ≤ 2.5 (WCAG 1.4.4). 'overline' büyük harf DEĞİLDİR; yalnızca ağırlıkla ayrışır."
+    },
+    "spacing": {
+      "base_unit": "8px (0.5rem); mikro ayarlar için yarım adım 4px",
+      "scale": [
+        "4px",
+        "8px",
+        "16px",
+        "24px",
+        "32px",
+        "40px",
+        "48px",
+        "64px",
+        "80px",
+        "96px",
+        "128px"
+      ],
+      "content_density": "spacious",
+      "section_rhythm": "Bölümler arası 96px (masaüstü) → 64px (mobil), akışkan clamp ile. Bölüm içi başlık-gövde 24px, gövde blokları arası 16px. Ritim sabit değil: giriş bölümleri daha geniş nefes alır, bilgi bölümleri sıkılaşır."
+    },
+    "layout": {
+      "grid_system": "12 sütunlu CSS Grid; editoryal asimetri için 7/5 ve 8/4 bölünmeleri tercih edilir",
+      "max_content_width": "1200px (75rem)",
+      "columns": 12,
+      "gutter": "24px masaüstü, 16px mobil",
+      "breakpoints": {
+        "sm": "480px",
+        "md": "768px",
+        "lg": "1024px",
+        "xl": "1280px"
+      },
+      "alignment_tendency": "mixed — metin sola hizalı, kompozisyon asimetrik; ortalanmış metin yalnızca kısa tekil ifadelerde",
+      "reading_measure": "Paragraflar en fazla 65ch"
+    },
+    "shape": {
+      "border_radius": {
+        "small": "6px",
+        "medium": "12px",
+        "large": "28px",
+        "pill": "999px"
+      },
+      "signature_radius": "Yaprak köşe: 6px 28px 28px 28px (sol üst küçük, diğerleri büyük). Logodaki B harfinin düz sırtı + yuvarlak karınlarından türetildi. Yalnızca büyük medya ve öne çıkan yüzeylerde; her bileşende değil.",
+      "border_usage": "subtle 1px — dekoratif ayırıcılarda #D5DED8, form ve bileşen sınırlarında #7E8D84",
+      "divider_style": "1px düz çizgi, tam genişlik değil; içerik sütununa hizalı"
+    },
+    "elevation": {
+      "shadow_style": "soft diffused, yeşile çalan koyu (#17251C tabanlı) çok düşük opaklık",
+      "levels": {
+        "low": "0 1px 2px rgb(23 37 28 / 0.06), 0 1px 1px rgb(23 37 28 / 0.04)",
+        "medium": "0 2px 6px rgb(23 37 28 / 0.06), 0 8px 24px rgb(23 37 28 / 0.06)",
+        "high": "0 4px 12px rgb(23 37 28 / 0.08), 0 16px 40px rgb(23 37 28 / 0.08)"
+      },
+      "depth_cues": "Önce renk katmanı (#F5F7F5 → #FFFFFF → #E9EFEA), sonra gölge. Ağır gölge yok."
+    },
+    "iconography": {
+      "style": "outline, yuvarlak uçlu çizgi",
+      "stroke_weight": "1.75px",
+      "size_scale": [
+        "16px",
+        "20px",
+        "24px"
+      ],
+      "preferred_set": "Lucide (SVG, satır içi). Emoji ikon olarak kullanılmaz. İkon yalnızca bilgi taşıyorsa eklenir; dekoratif ikon yasak listesinde."
+    },
+    "motion": {
+      "easing": "cubic-bezier(0.2, 0.7, 0.2, 1) (yumuşak çıkış); çıkışlar için cubic-bezier(0.4, 0, 1, 1)",
+      "duration_scale": {
+        "micro": "150ms",
+        "normal": "250ms",
+        "macro": "450ms"
+      },
+      "entrance_pattern": "Sayfa başına tek orkestrasyonlu an. I04: ana sayfa hero'su ekrandan çıkarken görsel %6 yaklaşır (CSS scroll-driven animation, @supports + reduced-motion korumalı). I05: hikâye bölümünde fotoğraf ve metin kaydırmaya bağlı olarak sırayla gelir (bölümlü editoryal anlatı: hero → hikâye → öne çıkan eşyalar). Her bölüme fade-up uygulanmaz.",
+      "exit_pattern": "Girişten daha hızlı, yalnızca opacity",
+      "philosophy": "minimal functional — hareket yalnızca kullanıcının eylemine yanıt verir veya tek bir anı vurgular; prefers-reduced-motion: no-preference içinde isteğe bağlı açılır"
+    },
+    "components": {
+      "button_style": "Birincil (.btn-primary, I02): #08783B dolgu, #F5F7F5 metin (5.19:1), radius-small (6px), min 44px yükseklik (sabit height yok, padding ile), Inter 17px 600; hover #06612F. İkincil: şeffaf zemin, #08783B kenarlık (henüz yok). Metne ok (→) eklenmez.",
+      "input_style": "#FFFFFF zemin, #7E8D84 1px kenarlık, 6px radius, görünür etiket (placeholder etiket değildir) — I0x istemlerinde tasarlanacak",
+      "card_style": "I06 ürün kartı: #FFFFFF yüzey, radius-medium (12px), 1px #D5DED8 kenar, gölge yok. 4:3 görsel → ad (h3) → tek satır kısa açıklama → 'Detayı gör' metin düğmesi; düğmenin ::after katmanı kartın tamamını tıklanabilir yapar. Hover: kenar #7E8D84, görsel ≤ %4 büyür (yalnızca hover:hover + reduced-motion kapalı). Tekdüzelik kart değiştirilerek değil, kategori başlıkları (ince ayırıcı + h2 + açıklama + adet) ve bölüm ritmiyle kırılır.",
+      "navigation_pattern": "I02+I03: yapışkan header, #F5F7F5 zemin + 1px #D5DED8 alt kenarlık. ≥981px (84px): logo-header.webp 52px → 5 metin bağlantısı (Inter 17px) → sağda 'Eşyanı Kirala' birincil butonu, tek satır. ≤980px (72px): logo 40px solda, gerçek <button> '☰ Menü' sağda (aria-controls=primary-navigation, aria-expanded); disclosure deseni, role=menu yok. Panel tam genişlik #F5F7F5, dikey liste, her bağlantı ≥48px, CTA sonda tam genişlik; 150ms opacity+translate yalnızca reduced-motion kapalıyken. Durum tek fonksiyonda (setOpen); Escape odağı düğmeye döndürür, dışarı tıklama ve masaüstüne geçiş kapatır. JS yoksa bağlantılar hep görünür. Aktif sayfa aria-current=page + yeşil metin + 2px yeşil alt çizgi; kirala.html'de aria-current CTA'da.",
+      "form_style": "I08 (kirala.html, yalnızca ön yüz): beyaz yüzeyde fieldset grupları, görünür label, alanlar en az 48px, 1px #7E8D84 kenar, radius-small. Odak halkası #08783B. Hata: 2px #B3261E kenar + hafif kırmızı zemin + alanın altında ikon ve metin (aria-invalid + aria-describedby). Başarısız gönderimde odaklanan hata özeti; başarıda role=status içinde dürüst ders projesi mesajı. Kayıt ve gönderim yok.",
+      "modal_style": "I06: yerel <dialog> + showModal(), closedby='any' (+ Safari için dış tıklama yedeği). #F5F7F5 zemin, en fazla 880px, radius-large, shadow-high; backdrop #17251C %70. Masaüstünde görsel solda (sticky), metin sağda; mobilde üst üste. × düğmesi sticky, aria-label='Kapat'. Açılış 200ms fade + scale (0.96 → 1, @starting-style); reduced-motion'da animasyon yok. Arka plan kayması overscroll-behavior ile engellenir (body overflow kilidi yok). I07 galeri lightbox'ı aynı sözleşmeyi kullanır: #17251C zemin, en fazla 1200px, backdrop #17251C %88, ←/→ ile geçiş, role=status sayaç ('3 / 6'), otomatik geçiş yok.",
+      "list_style": "Sade, işaretçisiz navigasyon listeleri; içerik listelerinde #08783B madde işareti",
+      "component_notes": "Tüm değerler css/tokens.css değişkenlerinden okunur; bileşen CSS'inde ham hex/px yoktur."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": [
+        "sakin",
+        "güven veren",
+        "sıcak",
+        "taze",
+        "toprağa yakın"
+      ],
+      "visual_metaphor": "Mahalledeki komşu kapısı / paylaşılan alet sandığı: ödünç verilen eşyanın el değmiş, gerçek ve bakımlı hâli",
+      "era_influence": "Çağdaş editoryal web (2020'ler) + İsviçre okulu sol hizalı ızgara disiplini",
+      "genre": "Modern Sustainable Marketplace — organik editoryal",
+      "personality_traits": [
+        "samimi",
+        "güvenilir",
+        "pratik",
+        "özenli",
+        "iyimser"
+      ],
+      "adjectives": [
+        "ferah",
+        "rafine",
+        "doğal",
+        "net",
+        "davetkâr"
+      ]
+    },
+    "visual_language": {
+      "complexity": "minimal",
+      "ornamentation": "subtle accents — yalnızca logodan türeyen yaprak köşe",
+      "whitespace_usage": "Bol ve amaçlı; boşluk gruplamanın ana aracı",
+      "visual_weight_distribution": "Ağırlık büyük tipografi ve sinematik fotoğraflarda; arayüz elemanları hafif",
+      "focal_strategy": "single hero element — her sayfada tek odak (başlık ya da tek görsel)",
+      "contrast_level": "high for text, gentle for surfaces",
+      "texture_usage": "Doku yalnızca fotoğraflardan gelir (ahşap, kumaş, metal); CSS ile yapay doku/gürültü eklenmez"
+    },
+    "composition": {
+      "hierarchy_method": "typographic hierarchy + scale contrast",
+      "balance_type": "asymmetric",
+      "flow_direction": "Sol üstten sağ alta Z akışı; metin solda, görsel sağda/taşan",
+      "grouping_strategy": "Yakınlık ve boşluk; kenarlıklı kutular en son çare",
+      "negative_space_role": "Aktif öğe — başlıkların nefes alanı ve sayfa ritmi"
+    },
+    "imagery": {
+      "photo_treatment": "Sinematik, doğal ışık, sıcak-nötr renk; filtre/duotone yok, mevcut dosyalar değiştirilmeden kullanılır",
+      "illustration_style": "Kullanılmaz",
+      "graphic_elements": "Logo simgesi ve yaprak köşe dışında grafik süs yok",
+      "pattern_usage": "none",
+      "image_shape": "Dikdörtgen; öne çıkan medyada yaprak köşe radius"
+    },
+    "interaction_feel": {
+      "feedback_style": "Anında renk değişimi + görünür odak halkası",
+      "hover_behavior": "Renk/alt çizgi değişimi; kartlarda zıplama ve büyüme yok",
+      "transition_personality": "fade-subtle",
+      "loading_style": "Yer tutucu alanı korunur (CLS < 0.1); iskelet animasyonu reduced-motion'da durur",
+      "microinteraction_density": "low"
+    },
+    "brand_voice_in_ui": {
+      "tone": "Komşuyla konuşur gibi: sıcak, açık, abartısız",
+      "formality": "Samimi 'sen' dili, saygılı",
+      "cta_style": "friendly invitation — eylemin ne yaptığını söyler (\"Eşyaları keşfet\", \"Eşyanı listele\")",
+      "empty_state_approach": "Boş ekran bir davettir: ne yapılacağını tek cümleyle söyler",
+      "error_tone": "Ne oldu + nasıl düzelir; özür dilemez, belirsiz değildir"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "subtle-accent",
+      "performance_tier": "lightweight",
+      "fallback_strategy": "reduce to CSS — efektler prefers-reduced-motion: no-preference içinde isteğe bağlı; yoksa statik son durum",
+      "primary_technology": "CSS only + Vanilla JS (IntersectionObserver); kütüphane yok"
+    },
+    "background_effects": {
+      "type": "video-bg",
+      "description": "I04: yalnızca ana sayfa hero'sunda, ≥768px ve prefers-reduced-motion kapalıyken; assets/video/hero.(webm|mp4), poster hero-poster.jpg. Tam opaklık; video oynamaya başlayınca önce fotoğraf koyu zemine söner, sonra video belirir (çift pozlama yok). Döngü JS ile yönetilir: bitişe 0.5 sn kala koyu zemine söner, başa sarar, yeniden belirir (dip to dark). Gerçek <button> ile duraklat/oynat; hata olursa video kaldırılır ve fotoğraf geri gelir. Mobilde yalnızca fotoğraf. Diğer sayfalarda düz zemin.",
+      "technology": "HTML5 <video muted playsinline> + duraklat düğmesi (WCAG 2.2.2)",
+      "params": {
+        "color_palette": "Videonun kendi renkleri; üzerine #0E3B22 tabanlı düz okunabilirlik örtüsü (gradient değil)",
+        "speed": "Doğal hız",
+        "density": "n/a",
+        "opacity": "Örtü 0.35–0.5 (I02'de kontrastla doğrulanacak)",
+        "blend_mode": "normal"
+      }
+    },
+    "particle_systems": {
+      "enabled": false,
+      "type": "none",
+      "description": "Kullanılmaz",
+      "technology": "n/a",
+      "params": {
+        "count": 0,
+        "shape": "n/a",
+        "size_range": "n/a",
+        "movement_pattern": "n/a",
+        "color_behavior": "n/a",
+        "interaction": "none",
+        "spawn_area": "n/a"
+      }
+    },
+    "3d_elements": {
+      "enabled": false,
+      "type": "none",
+      "description": "Kullanılmaz",
+      "technology": "n/a",
+      "params": {
+        "renderer": "n/a",
+        "lighting": "n/a",
+        "camera": "n/a",
+        "materials": "n/a",
+        "geometry": "n/a",
+        "post_processing": [],
+        "interaction_model": "n/a"
+      }
+    },
+    "shader_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "Kullanılmaz",
+      "technology": "n/a",
+      "params": {
+        "uniforms": "n/a",
+        "vertex_manipulation": "n/a",
+        "fragment_output": "n/a",
+        "noise_type": "n/a",
+        "distortion": "n/a"
+      }
+    },
+    "scroll_effects": {
+      "parallax": {
+        "enabled": false,
+        "layers": "0",
+        "depth_range": "n/a",
+        "speed_curve": "n/a"
+      },
+      "scroll_triggered_animations": {
+        "enabled": true,
+        "trigger_points": "I05: yalnızca ana sayfa hikâye bölümü. Her öğe kendi görünürlüğüne bağlı (view(), entry 0% → entry 100%); tamamen görünen satır her zaman tam opak",
+        "animation_type": "Fotoğraf: alttan yukarı clip-reveal (%14) + 1.06 → 1 ölçek; metin: opacity + 16px translate, eyebrow → başlık → paragraflar → CTA sırasıyla",
+        "scrub_behavior": "Kaydırmaya bağlı (CSS scroll-driven, animation-timeline: view()). Yalnızca prefers-reduced-motion: no-preference + @supports. Dekoratif olduğu için JS yedeği yok: destek yoksa içerik statik ve tam görünür"
+      },
+      "scroll_morphing": {
+        "enabled": false,
+        "description": "Kullanılmaz"
+      }
+    },
+    "text_effects": {
+      "type": "none",
+      "description": "Harf/kelime bölme animasyonu yok; tipografi gücünü ölçek ve ağırlıktan alır",
+      "technology": "n/a",
+      "params": {
+        "split_strategy": "n/a",
+        "animation_per_unit": "n/a",
+        "stagger": "n/a",
+        "effect_style": "n/a"
+      }
+    },
+    "cursor_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "Varsayılan imleç",
+      "params": {
+        "shape": "n/a",
+        "size": "n/a",
+        "blend_mode": "n/a",
+        "trail": "n/a",
+        "interaction_zone": "n/a"
+      }
+    },
+    "image_effects": {
+      "type": "none",
+      "description": "Hover'da bozulma/eğim yok; fotoğraflar olduğu gibi",
+      "technology": "n/a",
+      "params": {
+        "filter_pipeline": "none",
+        "hover_transform": "none",
+        "reveal_animation": "İsteğe bağlı tek clip-reveal (bkz. scroll_triggered_animations)",
+        "distortion_type": "n/a"
+      }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": false,
+      "style": "none",
+      "params": {
+        "blur_radius": "0",
+        "transparency": "0",
+        "border_treatment": "n/a",
+        "shadow_type": "n/a",
+        "light_source_angle": "n/a"
+      }
+    },
+    "canvas_drawings": {
+      "enabled": false,
+      "type": "none",
+      "description": "Kullanılmaz",
+      "technology": "n/a",
+      "params": {
+        "draw_method": "n/a",
+        "animation_loop": "n/a",
+        "color_scheme": "n/a",
+        "responsiveness": "n/a",
+        "interaction": "n/a"
+      }
+    },
+    "svg_animations": {
+      "enabled": false,
+      "type": "none",
+      "description": "Logo animasyonu yok (logo değiştirilmez)",
+      "params": {
+        "animation_method": "n/a",
+        "path_morphing": "n/a",
+        "stroke_animation": "n/a",
+        "filter_effects": "n/a"
+      }
+    },
+    "composite_notes": "Efekt bütçesi bilinçli olarak düşük: markanın 'güvenilir ve sürdürülebilir' karakteri hafif sayfa, hızlı yükleme ve sakin hareketle tutarlı. Tek sinematik katman hero videosudur; bunun dışındaki derinlik renk katmanlarından ve fotoğrafın kendisinden gelir. Glassmorphism, neon, rastgele gradient, parçacık ve 3D brif gereği yasaktır."
+  },
+  "anti_patterns": [
+    "Mor/indigo gradient ve rastgele gradient yıkamalar",
+    "Aynı radius ve aynı gölgeye sahip özdeş kart ızgaraları (SaaS kart kiti)",
+    "Bilgi taşımayan dekoratif ikonlar, emoji ikonlar",
+    "Her başlığın üstünde BÜYÜK HARFLİ, aralıklı 'eyebrow' etiket",
+    "Başlıkta tek kelimeyi farklı renk/italik yapmak",
+    "Bağlantı ve buton metnine '→' eklemek",
+    "'A · B · C' biçimli meta dizileri, 'KELİME — parça' etiketleri",
+    "Sıra olmayan içerikte 01/02/03 numaralandırma",
+    "Her bölüme fade-up giriş animasyonu, her karta hover zıplaması",
+    "Glassmorphism, neon parıltı, ağır/koyu gölge",
+    "Büyük sayı + küçük etiket + gradient vurgu istatistik şeridi (varsayılan hero kalıbı)",
+    "Doğrulanmamış sayılar ('10.000+ mutlu kullanıcı'), sahte yorumlar, uydurma adres/telefon",
+    "Klişe pazarlama dili ('devrim niteliğinde', 'eşsiz deneyim', 'hayatını kolaylaştır')"
+  ]
+}

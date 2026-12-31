@@ -1,0 +1,56 @@
+# Bağımlılıklar
+node_modules/
+
+# Gizli değerler: ortam dosyaları, anahtarlar, giriş bilgileri
+.env
+.env.*
+*.env
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+client_secret*.json
+credentials*.json
+service-account*.json
+token*.json
+GIRIS-BILGILERI*
+*-giris.txt
+google-anahtar*
+secrets/
+
+# Yerel veritabanı, yüklenen dosyalar ve yedekler
+database/data/*
+!database/data/.gitkeep
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+*.db-*
+uploads/
+yedekler/
+*.bak
+
+# Python sanal ortamı ve ara dosyalar
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Günlükler, geçici dosyalar ve paketler
+*.log
+*.tmp
+*.zip
+coverage/
+
+# İşletim sistemi ve düzenleyici dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+.vscode/
+.idea/
+.claude/

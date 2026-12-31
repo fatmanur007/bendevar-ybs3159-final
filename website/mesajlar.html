@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mesajlar | BendeVar</title>
+  <meta name="description" content="BendeVar mesajları: kiralama talebi gönderdiğin ya da aldığın kişilerle yazışmalar.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#08783B">
+  <link rel="icon" href="assets/images/favicon.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png">
+
+  <!-- Fontlar: Plus Jakarta Sans + Inter yerel dosyalardan (css/v2.css › 1). Dış font isteği yok. -->
+
+  <!-- JS çalışıyorsa <html>'e "js" sınıfı: mobil menü ilk çizimden itibaren kapalı başlar (kayma olmaz).
+       JS yoksa bu sınıf eklenmez ve menü bağlantıları her zaman görünür kalır. -->
+  <script>document.documentElement.classList.add("js");</script>
+
+  <!-- Sıra önemli: önce tokenlar (değişkenler), sonra onları kullanan stiller -->
+  <script src="js/tema.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/v2.css">
+  <link rel="stylesheet" href="css/v2-sayfa.css">
+  <link rel="stylesheet" href="css/v2-hesap.css">
+  <link rel="stylesheet" href="css/v2-mesaj.css">
+  <link rel="stylesheet" href="css/v2-sohbet.css">
+  <link rel="stylesheet" href="css/v2-etkilesim.css">
+  <link rel="stylesheet" href="css/v2-tema.css">
+  <link rel="stylesheet" href="css/v2-kapi.css">
+
+  <script src="js/cerez.js" defer></script>
+  <script src="js/script.js" defer></script>
+  <script src="js/v2.js" defer></script>
+  <script src="js/etkilesim.js" defer></script>
+  <script src="js/oturum.js" defer></script>
+  <script src="js/kapi.js" defer></script>
+  <script src="js/yasal.js" defer></script>
+  <script src="js/bv-api.js" defer></script>
+  <script src="js/bildir.js" defer></script>
+  <script src="js/mesajlar.js" defer></script>
+</head>
+<body>
+  <!-- ===== ORTAK HEADER (v2 · P02) — kanonik kaynak: docs/v2/design-system-v2.md › Header.
+       Sayfalar arasında tek fark aria-current (ve ana sayfadaki data-uzerinde). ===== -->
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+  <header class="v2-baslik" data-site-header data-v2-baslik>
+    <div class="v2-baslik__ic">
+      <a class="v2-marka" href="index.html" aria-label="BendeVar ana sayfa">
+        <img src="assets/images/logo-header.webp" alt="" width="40" height="40">
+        <span>BendeVar</span>
+      </a>
+      <nav class="v2-nav" aria-label="Ana menü">
+        <ul class="v2-nav__liste">
+          <li><a href="urunler.html">Keşfet</a></li>
+          <li><a href="nasil-calisir.html">Nasıl çalışır</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="v2-baslik__araclar">
+        <button class="v2-arac v2-arac--konum" type="button" popovertarget="v2-konum-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.8" r="2.3" fill="currentColor"/></svg><span class="v2-gizli">Konum: </span><span class="v2-arac__deger" data-konum-deger>Konum seç</span>
+        </button>
+        <a class="v2-arac v2-arac--asistan" href="asistan.html" data-asistan-ac><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 5.5h15v10.5H11l-4.5 3.5V16h-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 10.8l2.2 2.1 4.6-4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Asistan</span></a>
+        <button class="v2-arac v2-arac--tema" type="button" popovertarget="v2-tema-panel" aria-label="Görünüm" data-ipucu="Görünüm"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/></svg></button>
+        <a class="v2-arac v2-arac--giris" href="giris.html">Giriş yap</a>
+        <button class="v2-arac v2-arac--hesap" type="button" popovertarget="v2-hesap-panel" data-hesap-dugme>Hesabım</button>
+        <a class="v2-dugme v2-dugme--kucuk" href="kirala.html">Eşyanı kirala</a>
+        <button class="v2-arac v2-menu-dugme" type="button" aria-haspopup="dialog" aria-controls="v2-cekmece" data-cekmece-ac>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Menü</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konum: bu tarayıcıda saklanır (localStorage); arama yapılınca yalnız semt adı sunucuya gider -->
+  <div class="v2-panel" id="v2-konum-panel" popover aria-labelledby="v2-konum-baslik">
+    <h2 id="v2-konum-baslik">Hangi semttesin?</h2>
+    <p>Arama bu semtle başlar. Seçimin bu tarayıcıda saklanır; arama yaptığında yalnız semt adı sunucumuza gider.</p>
+    <form class="v2-konum-form" action="urunler.html" method="get" data-konum-form>
+      <label for="v2-konum-girdi">Semt ya da mahalle</label>
+      <input id="v2-konum-girdi" name="konum" type="text" autocomplete="address-level3" placeholder="Örneğin Paşabayır">
+      <div class="v2-konum-form__dugmeler">
+        <button class="v2-dugme v2-dugme--kucuk" type="submit">Kaydet</button>
+        <button class="v2-dugme v2-dugme--kucuk v2-dugme--ikincil" type="button" data-konum-temizle>Temizle</button>
+      </div>
+    </form>
+    <button class="v2-panel__kapat" type="button" popovertarget="v2-konum-panel" popovertargetaction="hide" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+
+  <!-- Hesap (P05): içerik oturuma göre js/v2.js'te güncellenir; JS yoksa bağlantılar yine çalışır -->
+  <div class="v2-panel" id="v2-hesap-panel" popover aria-labelledby="v2-hesap-baslik" data-hesap-panel>
+    <h2 id="v2-hesap-baslik" data-hesap-baslik>Hesabın</h2>
+    <p data-hesap-metin>Giriş yaparsan favorilerin, ilanların ve kiralamaların hesabında durur.</p>
+    <ul class="v2-hesap-liste">
+      <li data-hesap-girissiz><a href="giris.html" data-hesap-giris>Giriş yap</a></li>
+      <li data-hesap-girissiz><a href="kayit.html">Hesap aç</a></li>
+      <li data-hesap-girisli hidden><a href="hesap.html">Hesabım</a></li>
+      <li data-hesap-girisli hidden><a href="panel.html">Eşya sahibi paneli</a></li>
+      <li data-hesap-girisli hidden><a href="hesap.html#favoriler">Favorilerim</a></li>
+      <li data-hesap-girisli hidden><a href="hesap.html#kiralamalar">Taleplerim</a></li>
+      <li data-hesap-girisli hidden><button type="button" data-hesap-cikis>Çıkış yap</button></li>
+    </ul>
+    <p class="v2-hesap-durum" data-hesap-durum role="status"></p>
+    <button class="v2-panel__kapat" type="button" popovertarget="v2-hesap-panel" popovertargetaction="hide" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+
+  <!-- Mobil çekmece (<1024px): native <dialog>; odak içinde kalır, Escape ve dış tıklama kapatır -->
+  <dialog class="v2-cekmece" id="v2-cekmece" aria-label="Menü" data-cekmece>
+    <div class="v2-cekmece__ic">
+      <div class="v2-cekmece__ust">
+        <a class="v2-marka" href="index.html" aria-label="BendeVar ana sayfa"><img src="assets/images/logo-header.webp" alt="" width="40" height="40"><span>BendeVar</span></a>
+        <button class="v2-panel__kapat" type="button" data-cekmece-kapat aria-label="Menüyü kapat" autofocus><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <nav aria-label="Mobil menü">
+        <ul class="v2-cekmece__liste">
+          <li><a href="index.html">Ana sayfa</a></li>
+          <li><a href="urunler.html">Keşfet</a></li>
+          <li><a href="asistan.html" data-asistan-ac>Asistan</a></li>
+          <li><a href="nasil-calisir.html">Nasıl çalışır</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="v2-cekmece__alt">
+        <a class="v2-dugme" href="kirala.html">Eşyanı kirala</a>
+        <button class="v2-arac" type="button" data-cekmece-panel="v2-konum-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.8" r="2.3" fill="currentColor"/></svg><span class="v2-gizli">Konum: </span><span data-konum-deger>Konum seç</span></button>
+        <a class="v2-arac v2-arac--giris" href="giris.html">Giriş yap</a>
+        <button class="v2-arac v2-arac--hesap" type="button" data-cekmece-panel="v2-hesap-panel" data-hesap-dugme>Hesabım</button>
+      </div>
+    </div>
+  </dialog>
+  <!-- ===== /ORTAK HEADER ===== -->
+
+  <main id="icerik" class="v2-sayfa v2-mesaj-sayfa">
+    <!-- ===== MESAJLAR (P10) — mesajlar.html[?konusma=N | ?kiralama=N]
+         Konuşma yalnız bir kiralama talebiyle açılır ve yalnız iki taraf görür (sunucu 404 döner).
+         Kesinleşmeden telefon, e-posta ve IBAN sunucuda gizlenir. Metin yalnız textContent ile yazılır.
+         Yeni mesajlar sayfa açıkken 10 saniyede bir sorulur (görünmezken durur). ===== -->
+    <div class="v2-izgara v2-calisma">
+      <div class="v2-calisma__bas">
+        <div class="kp-bas__cizim" data-cizim="soz" aria-hidden="true"></div>
+        <div>
+          <h1 id="sayfa-basligi">Mesajlar</h1>
+        </div>
+        <p><a class="v2-mini" href="guven.html#iletisim">Güvenli iletişim kuralları</a></p>
+      </div>
+      <div class="v2-bos" data-cizim="anahtar" data-giris-gerek hidden>
+        <h2>Mesajlar için giriş yap</h2>
+        <p>Yazışmaları yalnız kiralamanın iki tarafı görür.</p>
+        <p class="v2-form__gonder"><a class="v2-dugme" href="giris.html" data-giris-bag>Giriş yap</a></p>
+      </div>
+      <div class="v2-bos" data-cizim="kepenk" data-api-yok hidden>
+        <h2>Mesajlara ulaşılamıyor</h2>
+        <p>Bu sayfa BendeVar sunucusuyla çalışır. Sayfayı yeniden yükle; sorun sürerse biraz sonra dene.</p>
+      </div>
+      <noscript><div class="v2-bos"><h2>JavaScript gerekiyor</h2><p>Mesajlar tarayıcında JavaScript açıkken çalışır.</p></div></noscript>
+      <p class="v2-durum" data-yukleniyor role="status">Yükleniyor…</p>
+
+      <div class="v2-mesaj" data-mesajlar hidden>
+        <nav class="v2-mesaj__liste" aria-labelledby="konusmalar-baslik">
+          <h2 id="konusmalar-baslik">Konuşmalar</h2>
+          <ul data-konusmalar></ul>
+        </nav>
+
+        <section class="v2-mesaj__akis" aria-labelledby="akis-baslik">
+          <div class="v2-bos" data-cizim="posta" data-akis-bos>
+            <h2>Bir konuşma seç</h2>
+            <p>Yeni bir yazışma, kiralama ayrıntısındaki “Mesaj yaz” düğmesiyle başlar. Talep göndermeden yazışma açılmaz.</p>
+          </div>
+          <div class="v2-mesaj__ic" data-akis hidden>
+            <div class="v2-sohbet__ust">
+              <a class="v2-sohbet__simge v2-sohbet__geri" href="mesajlar.html" aria-label="Konuşmalara dön" data-listeye-don><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></a>
+              <a class="v2-sohbet__profil" href="profil.html" tabindex="-1" aria-hidden="true" data-akis-avatar data-profil-bag></a>
+              <div class="v2-sohbet__kim">
+                <h2 id="akis-baslik" tabindex="-1" data-akis-baslik><a class="v2-sohbet__profil" href="profil.html" data-profil-bag data-akis-ad>Konuşma</a></h2>
+                <p data-akis-rol></p>
+              </div>
+              <details class="v2-sohbet__menu" data-menu>
+                <summary class="v2-sohbet__simge" aria-label="Konuşma seçenekleri"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5.5v.01M12 12v.01M12 18.5v.01"/></svg></summary>
+                <div class="v2-sohbet__menu-ic">
+                  <button type="button" data-temizle>Sohbeti temizle</button>
+                  <button type="button" data-kisi-bildir>Kişiyi bildir</button>
+                  <button class="v2-sohbet__tehlike" type="button" data-engelle>Engelle</button>
+                </div>
+              </details>
+            </div>
+            <div class="v2-sohbet__esya">
+              <img alt="" width="56" height="56" data-esya-resim hidden>
+              <div class="v2-sohbet__esya-ad">
+                <p><strong data-esya-ad></strong></p>
+                <p class="v2-sohbet__fiyat" data-esya-fiyat></p>
+                <p class="v2-mesaj__alt" data-akis-alt></p>
+              </div>
+              <div class="v2-sohbet__esya-bag">
+                <a class="v2-mini" href="urunler.html" data-ilan-bag>İlanı gör</a>
+                <a class="v2-mini" href="kiralama.html" data-kira-bag>Kiralamayı aç</a>
+              </div>
+            </div>
+            <div class="v2-sohbet__serit">
+            <details class="v2-mesaj__gecmis" data-gecmis hidden>
+              <summary data-gecmis-baslik>Bu kişiyle önceki konuşmalar</summary>
+              <ul class="v2-mesaj__gecmis-liste" data-gecmis-liste></ul>
+            </details>
+            <details class="v2-sohbet__guven" data-gizlilik-not hidden>
+              <summary>Güvenliğin için iletişim bilgisi paylaşma</summary>
+              <p>Mesajlarda telefon numarası, e-posta, IBAN, bağlantı ve WhatsApp, Instagram gibi başka uygulamalar paylaşılamaz; bu tür mesajlar gönderilmez. Ödemeyi yalnız BendeVar üzerinden yap; platform dışında ödeme isteyeni bildir.</p>
+            </details>
+            </div>
+            <div class="v2-not v2-not--uyari v2-mesaj__not" data-engel-not hidden><p data-engel-metin></p></div>
+            <div class="v2-mesaj__kaydir" data-kaydir>
+              <p class="v2-mesaj__eski"><button class="v2-mini" type="button" data-eski hidden>Daha eski mesajları göster</button></p>
+              <ol class="v2-mesaj__mesajlar" data-mesaj-liste aria-label="Mesajlar"></ol>
+            </div>
+            <p class="v2-durum" data-akis-durum role="status" aria-live="polite"></p>
+            <div class="v2-sohbet__teklifler" data-teklif-dugmeleri hidden>
+              <button type="button" data-teklif="normal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9 15l2 2 4-4"/></svg>Kiralama teklifi oluştur</button>
+              <button type="button" data-teklif="ozel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.5 5.5l-13 13"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>Özel teklif gönder</button>
+            </div>
+            <form class="v2-mesaj__yaz v2-sohbet__yaz" data-yaz-form novalidate>
+              <div class="v2-sohbet__kutu">
+                <label class="v2-gizli" for="mesaj-metin">Mesajın</label>
+                <textarea id="mesaj-metin" name="body" rows="1" maxlength="2000" placeholder="Mesajını yaz…" aria-describedby="mesaj-ipucu" data-mesaj-metin></textarea>
+                <label class="v2-mesaj__foto v2-sohbet__simge" title="Fotoğraf ekle">
+                  <input type="file" accept="image/jpeg,image/png,image/webp" data-foto-sec>
+                  <span class="v2-gizli">Fotoğraf ekle</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 3.5 2.5L16 12l4.5 4"/></svg>
+                </label>
+              </div>
+              <button class="v2-sohbet__gonder" type="submit" aria-label="Gönder" data-gonder><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5l17 7.5-17 7.5 2.5-7.5zM6.5 12H13"/></svg></button>
+              <p class="v2-alan__ipucu v2-sohbet__ipucu" id="mesaj-ipucu">Enter ile gönder, Shift + Enter ile alt satıra geç. Kimlik, kart ya da parola bilgisi yazma. <span class="v2-alan__sayac" data-sayac aria-hidden="true" hidden>0 / 2000</span></p>
+            </form>
+            <div class="v2-not v2-mesaj__not" data-kapali hidden><p data-kapali-metin></p></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <dialog class="v2-onay-pencere" data-diyalog aria-labelledby="diyalog-baslik">
+      <form method="dialog" class="v2-onay-pencere__ic" data-diyalog-form novalidate>
+        <h2 id="diyalog-baslik" data-diyalog-baslik></h2>
+        <div data-diyalog-govde></div>
+        <p class="v2-durum v2-durum--hata" data-diyalog-hata role="alert"></p>
+        <div class="v2-form__gonder">
+          <button class="v2-dugme" type="submit" value="tamam" data-diyalog-tamam></button>
+          <button class="v2-dugme v2-dugme--ikincil" type="button" data-diyalog-vazgec>Vazgeç</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+
+  <!-- ===== ORTAK FOOTER (v2 · P02) — kanonik kaynak: docs/v2/design-system-v2.md › Footer. Altı sayfada BİREBİR aynı.
+       Doğrulanmamış iletişim/işletme bilgisi yazılmaz; yalnız doğrulanmış Instagram hesabı var. ===== -->
+  <footer class="v2-alt">
+    <div class="v2-izgara v2-alt__izgara">
+      <div class="v2-alt__marka">
+        <a class="v2-marka" href="index.html" aria-label="BendeVar ana sayfa">
+          <img src="assets/images/logo.jpeg" alt="" width="48" height="48">
+          <span>BendeVar</span>
+        </a>
+        <p class="v2-alt__slogan">Sende yoksa, BENDEVAR</p>
+        <p class="v2-alt__tanim">Mahalle odaklı eşya kiralama ve paylaşım platformu.</p>
+      </div>
+      <nav class="v2-alt__grup" aria-labelledby="alt-kesif">
+        <h2 id="alt-kesif">Keşif</h2>
+        <ul>
+          <li><a href="urunler.html">Eşyaları keşfet</a></li>
+          <li><a href="nasil-calisir.html">Nasıl çalışır</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="asistan.html">Asistana sor</a></li>
+        </ul>
+      </nav>
+      <nav class="v2-alt__grup" aria-labelledby="alt-sahip">
+        <h2 id="alt-sahip">Eşya sahibi</h2>
+        <ul>
+          <li><a href="kirala.html">Eşyanı kirala</a></li>
+          <li><a href="guven.html">Güven ve güvenlik</a></li>
+        </ul>
+      </nav>
+      <nav class="v2-alt__grup" aria-labelledby="alt-yardim">
+        <h2 id="alt-yardim">Yardım</h2>
+        <ul>
+          <li><a href="index.html#sss">Sık sorulanlar</a></li>
+          <li><a href="destek.html">Destek</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+        </ul>
+      </nav>
+      <nav class="v2-alt__grup" aria-labelledby="alt-yasal">
+        <h2 id="alt-yasal">Yasal</h2>
+        <ul>
+          <li><a href="kvkk.html" data-yasal>KVKK Aydınlatma Metni</a></li>
+          <li><a href="gizlilik.html" data-yasal>Gizlilik Politikası</a></li>
+          <li><a href="kosullar.html" data-yasal>Kullanım Koşulları</a></li>
+          <li><a href="cerezler.html" data-yasal>Çerez Politikası</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="v2-alt__dip">
+        <p>© <span data-current-year>2026</span> BendeVar</p>
+        <p>Instagram: <a href="https://www.instagram.com/bendevarclub/" rel="noopener">@bendevarclub</a></p>
+        <p><button class="v2-alt__dugme" type="button" data-cerez-ac>Çerez tercihleri</button></p>
+      </div>
+    </div>
+  </footer>
+  <!-- ===== /ORTAK FOOTER ===== -->
+</body>
+</html>

@@ -1,0 +1,225 @@
+/* =====================================================================
+   BendeVar 2.0 — Görünüm: Sistem / Açık / Koyu (v2-tema.css) · 2026-12-24
+   ---------------------------------------------------------------------
+   Kapı katmanından (v2-kapi.css) hemen önce yüklenir. Açık görünüm tokens.css'te durduğu gibi kalır; koyu görünüm
+   yalnız renk değişkenlerini değiştirir. data-tema'yı js/tema.js ilk boyamadan önce yazar.
+   Fotoğrafların üstündeki perde ve yazılar iki görünümde de aynıdır.
+   ===================================================================== */
+:root { color-scheme: light; }
+:root[data-tema="koyu"] {
+  color-scheme: dark;
+  --color-primary: #35C274;          /* zeminde 7,6:1 · marka yeşilinin koyu zemine uygun tonu */
+  --color-primary-hover: #63D797;
+  --color-primary-tint: #17382A;
+  --color-on-primary: #06180D;
+  --color-bg: #111814;
+  --color-surface: #1A231D;
+  --color-surface-sunken: #161F1A;
+  --sohbet-ben: #2A352E; /* kişinin kendi mesaj balonu */
+  --color-logo-cream: #151C17;
+  --color-text: #EDF3EE;
+  --color-text-muted: #A5B5AA;
+  --v2-ikincil-zeminde: #A5B5AA;
+  --color-deep: #0D3520;
+  --color-on-deep: #F5F7F5;
+  --color-border: #2C3A31;
+  --color-border-strong: #74877B;
+  --color-warning: #E8B35A;
+  --color-error: #FF8F85;
+  --color-info: #86BDE6;
+  --color-focus: #35C274;
+  --shadow-low: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-medium: 0 2px 6px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.3);
+  --shadow-high: 0 4px 12px rgb(0 0 0 / 0.35), 0 16px 40px rgb(0 0 0 / 0.4);
+
+  /* Fotoğraf ve videonun üstü: açık görünümdeki koyu perde aynen */
+  --hero-overlay-start: rgb(23 37 28 / 0.94);
+  --hero-overlay-mid: rgb(23 37 28 / 0.76);
+  --hero-overlay-end: rgb(23 37 28 / 0.2);
+  --hero-overlay-mid-strong: rgb(23 37 28 / 0.84);
+  --hero-overlay-end-strong: rgb(23 37 28 / 0.3);
+  --color-on-media: #F5F7F5;
+  --color-eyebrow-on-media: #50C482;
+  --color-on-media-hover: rgb(245 247 245 / 0.14);
+  --color-backdrop: rgb(4 9 6 / 0.72);
+  --color-lightbox-bg: #0C120E;
+  --color-lightbox-backdrop: rgb(4 9 6 / 0.9);
+  --color-galeri-overlay: rgb(23 37 28 / 0.35);
+
+  --kp-duvar: #26301F;
+  --kp-pervaz: #E9E6DB;
+  --kp-cam: #081E12;
+}
+[data-tema-degisiyor] *, [data-tema-degisiyor] ::before, [data-tema-degisiyor] ::after { transition: none !important; }
+
+/* ---------- Seçici ---------- */
+.v2-tema-sec { min-width: 0; margin: 0; padding: 0; border: 0; }
+.v2-tema-sec legend { padding: 0 0 0.625rem; color: var(--color-text); font: var(--fw-semibold) 1rem/1.3 var(--font-heading); }
+.v2-tema-sec__kap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.25rem; padding: 0.25rem; border-radius: 0.875rem; background: var(--color-surface-sunken); }
+.v2-tema-sec label { position: relative; display: block; cursor: pointer; }
+.v2-tema-sec input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.v2-tema-sec span { display: grid; justify-items: center; align-content: center; gap: 0.25rem; min-height: 3.5rem; border-radius: 0.625rem; color: color-mix(in srgb, var(--color-text-muted) 75%, var(--color-text)); font: var(--fw-semibold) var(--fs-small)/1.2 var(--font-heading); transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease; }
+.v2-tema-sec svg { width: 1.25rem; height: 1.25rem; }
+.v2-tema-sec input:checked + span { background: var(--color-surface); color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-border), var(--shadow-low); }
+.v2-tema-sec input:focus-visible + span { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+@media (hover: hover) { .v2-tema-sec label:hover span { color: var(--color-text); } .v2-tema-sec label:hover input:checked + span { color: var(--color-primary); } }
+@media (forced-colors: active) { .v2-tema-sec input:checked + span { outline: 2px solid Highlight; } }
+.v2-baslik__araclar .v2-arac--tema { justify-content: center; min-width: var(--tap-min); padding-inline: 0.5rem; }
+.v2-baslik__araclar .v2-arac--tema svg { width: 1.375rem; height: 1.375rem; }
+html:not(.js) .v2-arac--tema { display: none; }
+@media (max-width: 33.9375em) { .v2-baslik__araclar .v2-arac--tema { display: none; } } /* telefonda mobil menüde */
+.v2-panel--tema { width: min(20rem, calc(100vw - 2rem)); }
+.v2-cekmece__alt .v2-tema-sec { margin-top: var(--space-1); }
+
+/* ---------- Koyu görünümde ayrı davranan yüzeyler ---------- */
+[data-tema="koyu"] :is(.bve-bildirim, .bve-ipucu) { background: #EDF3EE; color: #17251C; }
+[data-tema="koyu"] .v2-hero { background: #111814; }
+[data-tema="koyu"] .v2-kat__git { color: #fff; }
+
+/* =====================================================================
+   Keşfet girişi: üç kapı
+   Arama paneli eşiktir; kapılar onun üstünde durur ve kaydırdıkça ayrı hızlarda geri çekilir.
+   ===================================================================== */
+.v2-kapilar { display: flex; align-items: flex-end; gap: 0.75rem; pointer-events: none; }
+.v2-kapi { position: relative; display: block; overflow: clip; width: clamp(4.5rem, 7.5vw, 7rem); aspect-ratio: 3 / 4; border-radius: 999px 999px 0 0; background: color-mix(in srgb, var(--color-on-deep) 12%, var(--color-deep)); }
+.v2-kapi:nth-child(2) { aspect-ratio: 3 / 4.8; }
+.v2-kapi:nth-child(3) { aspect-ratio: 3 / 3.4; }
+.v2-kapi img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.v2-arama__ust.kp-bas .v2-izgara:has(> .v2-kapilar) { position: relative; }
+@media (min-width: 48em) {
+  .v2-arama__ust.kp-bas .v2-arama__baslik { display: block; grid-column: 1 / span 8; align-self: center; }
+  .v2-arama__ust.kp-bas .v2-arama__giris { margin-top: 0.875rem; text-align: left; }
+  .v2-kapilar { grid-column: 9 / -1; justify-self: end; align-self: end; margin-bottom: calc(clamp(1.25rem, 2.5vw, 2rem) * -1); }
+  .v2-arama__ust.kp-bas .v2-arac-form { position: relative; z-index: 1; }
+}
+@media (max-width: 47.9375em) {
+  .v2-arama__ust.kp-bas .v2-arama__baslik { grid-column: 1 / -1; }
+  .v2-kapilar { grid-column: 1 / -1; gap: 0.5rem; margin-bottom: -1.25rem; }
+  .v2-kapi { flex: 1; width: auto; aspect-ratio: 3 / 2.1 !important; border-radius: 5rem 5rem 0 0; }
+  .v2-kapi:nth-child(2) { aspect-ratio: 3 / 2.5 !important; }
+  .v2-arama__ust.kp-bas .v2-arac-form { position: relative; z-index: 1; }
+}
+/* Öneri listesi açıkken form, yapışkan kategori menüsünün (en çok 20) üstüne çıkar; kapanınca eski sırasına döner */
+.v2-arama__ust.kp-bas .v2-arac-form:has(:is(.bve-oneri, .v2-oneri__liste):not([hidden])) { z-index: 26; }
+@media (prefers-reduced-motion: no-preference) {
+  .v2-kapi { animation: v2-kapi-yuksel 620ms var(--ease-strong-out) both; }
+  .v2-kapi:nth-child(2) { animation-delay: 70ms; }
+  .v2-kapi:nth-child(3) { animation-delay: 130ms; }
+  @supports (animation-timeline: scroll()) {
+    .v2-kapi img { animation: v2-kapi-derin linear both; animation-timeline: scroll(root); animation-range: 0 24rem; }
+    .v2-kapilar { animation: v2-kapi-geri linear both; animation-timeline: scroll(root); animation-range: 0 24rem; }
+  }
+}
+@keyframes v2-kapi-yuksel { from { transform: translateY(100%); } }
+@keyframes v2-kapi-derin { to { object-position: 50% 100%; scale: 1.14; } }
+@keyframes v2-kapi-geri { to { translate: 0 1.75rem; } }
+
+/* Ana sayfa girişi koyu görünümde: fotoğrafın üstündeki yazı ve perde açık görünümdeki gibi */
+[data-tema="koyu"] :is(.v2-hero, .v2-baslik[data-uzerinde]:not([data-dolu])) { --color-text: #17251C; --color-bg: #F5F7F5; --color-logo-cream: #FCFAF5; }
+[data-tema="koyu"] .v2-cumle { --color-text: #EDF3EE; --color-bg: #111814; --color-logo-cream: #1A231D; }
+
+/* Harita: koyu görünümde döşemeler kısılır, denetimler yüzey rengine geçer */
+[data-tema="koyu"] .leaflet-container { background: var(--color-surface-sunken); }
+[data-tema="koyu"] .leaflet-tile-pane { filter: brightness(0.72) contrast(1.08) saturate(0.7); }
+[data-tema="koyu"] .leaflet-container :is(.leaflet-bar a, .leaflet-control-attribution, .leaflet-popup-content-wrapper, .leaflet-popup-tip) { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border); }
+[data-tema="koyu"] .leaflet-container .leaflet-bar a.leaflet-disabled { color: var(--color-text-muted); }
+
+/* =====================================================================
+   Favoriler, kalp düğmesinin yeni yerleri ve Taleplerim
+   ===================================================================== */
+.v2-favoriler { grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr)); }
+.v2-fav-kapali { margin-top: var(--space-5); }
+.v2-fav-kapali > h3 { margin-bottom: var(--space-2); }
+.bve-bakilan__liste li, .v2-sahne__esyalar li { position: relative; }
+.bve-bakilan__liste .v2-favori { top: 0.25rem; right: 0.25rem; }
+.v2-sahne__esyalar li:has(> .v2-favori) .v2-sahne-esya { padding-right: 3.75rem; }
+.v2-sahne__esyalar .v2-favori { top: 50%; right: 0.5rem; margin-top: calc(var(--tap-min) / -2); }
+.v2-onizleme .urun-dialog__media { position: relative; }
+.v2-onizleme .urun-dialog__media .v2-favori { top: auto; right: 0.75rem; bottom: 0.75rem; }
+.v2-talep__yon { margin-bottom: var(--space-2); }
+.v2-talep__adim { color: var(--color-text); font-weight: 600; }
+.v2-talep__kutu { grid-column: 1 / -1; padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+.v2-talep__gecmis { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; }
+.v2-talep__gecmis li { position: relative; padding: 0 0 var(--space-3) 1.5rem; }
+.v2-talep__gecmis li::before { content: ""; position: absolute; left: 0; top: 0.4375rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--color-border-strong); }
+.v2-talep__gecmis li:first-child::before { background: var(--color-primary); }
+.v2-talep__gecmis li:not(:last-child)::after { content: ""; position: absolute; left: 0.3125rem; top: 1.375rem; bottom: -0.25rem; width: 2px; background: var(--color-border); }
+.v2-favoriler { display: grid; gap: var(--space-3); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+.v2-onizleme .urun-dialog__media .v2-favori { top: 0.75rem; right: auto; bottom: auto; left: 0.75rem; }
+
+/* İlan sihirbazı: fotoğraf sırası */
+.v2-foto .v2-foto__kapak--yap { border: 0; cursor: pointer; min-height: 2.25rem; background: var(--color-surface); color: var(--color-text); }
+.v2-foto .v2-foto__kapak--yap:hover { color: var(--color-primary); }
+.v2-foto__kapak--yap:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.v2-foto[draggable="true"] .v2-foto__kare { cursor: grab; }
+.v2-foto--tasinan { opacity: 0.5; }
+.v2-foto--hedef .v2-foto__kare { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+
+@media (max-width: 47.9375em) {
+  .v2-foto:not(.v2-foto--kapak) .v2-foto__eylem { top: 0.25rem; right: 0.25rem; gap: 0.125rem; }
+  .v2-foto:not(.v2-foto--kapak) .v2-foto__dugme { width: 2.1rem; height: 2.1rem; }
+}
+.as-form .bve-sayac:not([data-az]) { display: none; } /* yazının üstüne binmesin; sınıra yaklaşınca görünür */
+
+/* Dar masaüstü (1024–1279): görünüm düğmesi eklenince menü alt satıra kaymasın; asistan ve mesajlar simge olur (adları ekran okuyucuda durur) */
+.v2-nav__liste a { white-space: nowrap; }
+@media (min-width: 64em) and (max-width: 79.9375em) {
+  .v2-baslik__araclar :is(.v2-arac--asistan, .v2-arac--mesaj) { min-width: var(--tap-min); justify-content: center; padding-inline: 0.5rem; }
+  .v2-baslik__araclar :is(.v2-arac--asistan span, .v2-arac--mesaj span:not(.v2-mesaj-rozet)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+.v2-ilan-satir__gorsel > span { color: var(--color-text); }
+@media (min-width: 64em) and (max-width: 79.9375em) {
+  .v2-nav__liste { flex-wrap: nowrap; column-gap: 0.875rem; }
+  .v2-baslik__araclar .v2-arac--konum { min-width: var(--tap-min); justify-content: center; padding-inline: 0.5rem; }
+  .v2-baslik__araclar .v2-arac--konum .v2-arac__deger { max-width: 8ch; }
+}
+@media (min-width: 64em) and (max-width: 71.9375em) {
+  .v2-baslik__araclar .v2-arac--konum .v2-arac__deger { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* 320 px: açıklama üç satıra çıkınca eşyanın altında kalmasın; ana sayfa başlığı fotoğraftaki eşyaların altından başlasın */
+@media (max-width: 22.5em) {
+  .kp-yol__pist, .kp-yol--genis .kp-yol__pist { min-height: 12.75rem; }
+  .kp-yol .kp-yol__pist::before, .kp-yol .kp-yol__pist::after { bottom: 8.25rem; }
+  .kp-yol .kp-yol__tasiyici { bottom: 8.375rem; }
+  .kp-yol__soz { min-height: 6.25rem; }
+  .v2-hero__izgara { padding-top: 74vw; }
+}
+
+/* 2026-12-24 · Eksik parça ve kapanan talep: kimden ne bekleniyor (js/sorun.js) */
+.v2-sira { display: grid; gap: 0.625rem; margin: 0; }
+.v2-sira > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.125rem 1rem; }
+.v2-sira dt { color: var(--color-text); font: 600 var(--fs-small)/1.6 var(--font-heading); }
+.v2-sira dd { margin: 0; color: var(--color-text); font-weight: 400; overflow-wrap: anywhere; }
+.v2-sira dd p { margin: 0; }
+.v2-sorun { display: grid; gap: 0.5rem; }
+.v2-sorun p { margin: 0; }
+.v2-sorun__parcalar { margin: 0; padding-left: 1.125rem; font-weight: 600; overflow-wrap: anywhere; }
+.v2-talep__adim .v2-sira { gap: 0.25rem; margin-top: 0.25rem; }
+@media (max-width: 30em) { .v2-sira > div { grid-template-columns: minmax(0, 1fr); } }
+
+/* Asistan düğmesi bir düğmenin, sekmenin ya da alanın üstüne gelince çekilir (js/v2.js); asistan başlıkta kalır */
+.v2-balon[data-ortuyor]:not([aria-expanded="true"], :focus-visible) { opacity: 0; visibility: hidden; }
+
+/* 2026-12-24 · Devam turu: dokunma alanı, odak, dar ekran */
+@media (max-width: 47.9375em) {
+  main :is(.v2-cip, .bve-etkin__cip, .v2-cipler button, .v2-mini, .v2-kart__hizli) { min-height: var(--tap-min); }
+  main .v2-bolum-panel[id] { scroll-margin-top: calc(var(--v2-header-h-sm, 4rem) + 4.5rem); } /* bölüm başlığı yapışkan sekmelerin altında kalmasın */
+}
+main input[type="date"]:focus-within { outline: 3px solid var(--color-focus); outline-offset: 2px; } /* odak takvim simgesindeyken de */
+main .v2-onizleme-kart__gorsel > span { color: var(--color-text); }
+main [data-api-yok] { margin-top: var(--space-4); }
+.v2-kira__eylemler + .v2-durum:not(:empty) { margin-top: var(--space-2); }
+@media (max-width: 22.5em) { main .v2-arac-form__alan:has(> input[type="date"]) { grid-column: 1 / -1; } } /* yıl kesilmesin */
+/* Büyük telefon ve dar pencere: "Menü" düğmesi ekrandan taşmasın diye asistan ve mesaj yalnız simge kalır */
+@media (min-width: 34em) and (max-width: 47.9375em) {
+  .v2-baslik__araclar :is(.v2-arac--asistan, .v2-arac--mesaj) { min-width: var(--tap-min); justify-content: center; padding-inline: 0.5rem; }
+  .v2-baslik__araclar :is(.v2-arac--asistan span, .v2-arac--mesaj span:not(.v2-mesaj-rozet)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* Uzun konum adı ve girişli başlık: yer kalmayınca konum yazısı üç noktayla kısalır, düğmeler yerinde kalır */
+@media (max-width: 63.9375em) {
+  .v2-marka, .v2-baslik__araclar > :not(.v2-arac--konum) { flex-shrink: 0; }
+  .v2-baslik__araclar { flex: 0 1 auto; min-width: 0; }
+  .v2-baslik__araclar .v2-arac--konum { flex: 0 1 auto; min-width: var(--tap-min); }
+  .v2-baslik__araclar .v2-arac__deger { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (min-width: 64em) and (max-width: 67.4375em) { .v2-nav__liste { column-gap: 0.5rem; } }

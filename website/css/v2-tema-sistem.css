@@ -1,0 +1,49 @@
+/* BendeVar 2.0 — Betiksiz sayfaların (404, 500) koyu görünümü (v2-tema-sistem.css)
+   Bu sayfalar JavaScript çalıştırmaz; görünüm yalnız cihazın açık/koyu ayarını izler, sitede elle seçilen görünümü okuyamaz.
+   Değerler css/v2-tema.css'teki koyu blokla aynıdır; server/test/tema.test.js ayrışırsa uyarır. */
+:root { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+:root {
+  --color-primary: #35C274;          /* zeminde 7,6:1 · marka yeşilinin koyu zemine uygun tonu */
+  --color-primary-hover: #63D797;
+  --color-primary-tint: #17382A;
+  --color-on-primary: #06180D;
+  --color-bg: #111814;
+  --color-surface: #1A231D;
+  --color-surface-sunken: #161F1A;
+  --sohbet-ben: #2A352E;
+  --color-logo-cream: #151C17;
+  --color-text: #EDF3EE;
+  --color-text-muted: #A5B5AA;
+  --v2-ikincil-zeminde: #A5B5AA;
+  --color-deep: #0D3520;
+  --color-on-deep: #F5F7F5;
+  --color-border: #2C3A31;
+  --color-border-strong: #74877B;
+  --color-warning: #E8B35A;
+  --color-error: #FF8F85;
+  --color-info: #86BDE6;
+  --color-focus: #35C274;
+  --shadow-low: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-medium: 0 2px 6px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.3);
+  --shadow-high: 0 4px 12px rgb(0 0 0 / 0.35), 0 16px 40px rgb(0 0 0 / 0.4);
+
+  /* Fotoğraf ve videonun üstü: açık görünümdeki koyu perde aynen */
+  --hero-overlay-start: rgb(23 37 28 / 0.94);
+  --hero-overlay-mid: rgb(23 37 28 / 0.76);
+  --hero-overlay-end: rgb(23 37 28 / 0.2);
+  --hero-overlay-mid-strong: rgb(23 37 28 / 0.84);
+  --hero-overlay-end-strong: rgb(23 37 28 / 0.3);
+  --color-on-media: #F5F7F5;
+  --color-eyebrow-on-media: #50C482;
+  --color-on-media-hover: rgb(245 247 245 / 0.14);
+  --color-backdrop: rgb(4 9 6 / 0.72);
+  --color-lightbox-bg: #0C120E;
+  --color-lightbox-backdrop: rgb(4 9 6 / 0.9);
+  --color-galeri-overlay: rgb(23 37 28 / 0.35);
+
+  --kp-duvar: #26301F;
+  --kp-pervaz: #E9E6DB;
+  --kp-cam: #081E12;
+}
+}

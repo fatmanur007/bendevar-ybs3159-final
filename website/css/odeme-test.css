@@ -1,0 +1,82 @@
+/* =====================================================================
+   TEST ödeme sağlayıcısı sayfası (odeme-test.html) · P09
+   Kasıtlı olarak BendeVar arayüzünden farklı görünür: burası "ödeme
+   kuruluşunun sayfası"dır. Marka yeşili kullanılmaz; bilgi mavisi ve
+   çizgili TEST bandı, sayfanın gerçek bir ödeme sayfası sanılmasını önler.
+   ===================================================================== */
+.sim { min-height: 100vh; margin: 0; background: #EEF2F6; color: var(--color-text); font-family: var(--font-body); }
+.sim__bant {
+  padding: 0.75rem var(--space-3);
+  background: repeating-linear-gradient(-45deg, #FFF4D6 0 14px, #FFE9AD 14px 28px);
+  border-bottom: 2px solid #8A5A00;
+  text-align: center;
+  font-size: var(--fs-small);
+}
+.sim__bant p { margin: 0; }
+.sim__bant strong {
+  display: inline-block;
+  margin-right: 0.5rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 4px;
+  background: #5C3B00;
+  color: #FFFFFF;
+  letter-spacing: 0.08em;
+}
+.sim__ana { display: grid; justify-items: center; padding: var(--space-5) var(--space-2); }
+.sim__kart {
+  width: min(100%, 34rem);
+  padding: var(--space-4);
+  border: 1px solid #C9D3DD;
+  border-top: 6px solid var(--color-info);
+  border-radius: 10px;
+  background: #FFFFFF;
+}
+.sim__kart > * + * { margin-top: var(--space-3); }
+.sim__baslik { margin: 0; font: 800 1.5rem/1.2 var(--font-heading); }
+.sim__ozet { display: grid; gap: 0.5rem; margin: 0; padding: var(--space-2) 0; border-block: 1px solid #DCE3EA; }
+.sim__ozet > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.75rem; }
+.sim__ozet dt { color: #4A5866; }
+.sim__ozet dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.sim__form fieldset { margin: 0; padding: 0; border: 0; }
+.sim__form legend { padding: 0; font: 700 1.0625rem/1.3 var(--font-heading); }
+.sim__ipucu { margin: 0.375rem 0 var(--space-2); color: #4A5866; font-size: var(--fs-small); }
+.sim__secenekler { display: grid; gap: 0.5rem; }
+.sim__secenekler label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #C9D3DD;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.sim__secenekler label:has(input:checked) { border-color: var(--color-info); box-shadow: inset 0 0 0 1px var(--color-info); background: #F1F6FB; }
+.sim__secenekler input { flex: none; width: 1.125rem; height: 1.125rem; margin: 0; accent-color: var(--color-info); }
+.sim__dugme {
+  width: 100%;
+  min-height: 3rem;
+  margin-top: var(--space-2);
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-info);
+  color: #FFFFFF;
+  font: 700 1rem/1.2 var(--font-heading);
+  cursor: pointer;
+}
+.sim__dugme:hover { background: #174A70; }
+.sim__dugme:disabled { opacity: 0.6; cursor: progress; }
+.sim__dugme:focus-visible, .sim__secenekler label:has(input:focus-visible) { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: 3px; }
+.sim__durum { min-height: 1.5em; margin: 0; font-size: var(--fs-small); }
+.sim__durum--hata { color: var(--color-error); font-weight: 600; }
+.sim__bos h2 { margin: 0; font: 700 1.125rem/1.3 var(--font-heading); }
+.sim__bos p { margin: 0.5rem 0 0; }
+.sim [hidden] { display: none !important; }
+@media (max-width: 29.9375em) {
+  .sim__kart { padding: var(--space-3) var(--space-2); }
+  .sim__ozet > div { grid-template-columns: minmax(0, 1fr); gap: 0.125rem; }
+}
+@media (forced-colors: active) {
+  .sim__bant { border-bottom-color: CanvasText; }
+  .sim__secenekler label:has(input:checked) { outline: 2px solid Highlight; }
+}

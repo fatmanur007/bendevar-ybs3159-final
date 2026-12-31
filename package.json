@@ -1,0 +1,38 @@
+{
+  "name": "bendevar",
+  "version": "2.0.0-p04",
+  "private": true,
+  "description": "BendeVar 2.0: statik ön yüz + Node.js API (yerel/demo).",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env backend/index.js",
+    "dev": "node --env-file-if-exists=.env --watch-path=backend --watch-path=database backend/index.js",
+    "db:migrate": "node --env-file-if-exists=.env database/cli.js migrate",
+    "db:rollback": "node --env-file-if-exists=.env database/cli.js rollback",
+    "db:status": "node --env-file-if-exists=.env database/cli.js status",
+    "db:seed": "node --env-file-if-exists=.env database/cli.js seed",
+    "crm:seed": "node --env-file-if-exists=.env database/cli.js crm-seed",
+    "db:reset": "node --env-file-if-exists=.env database/cli.js reset",
+    "db:retention": "node --env-file-if-exists=.env database/cli.js retention",
+    "db:backup": "node --env-file-if-exists=.env database/cli.js backup",
+    "db:restore": "node --env-file-if-exists=.env database/cli.js restore",
+    "email:check": "node --env-file-if-exists=.env backend/eposta-denetle.js",
+    "analytics:demo": "node database/analitik-demo.js",
+    "test": "node --test --test-concurrency=1 \"backend/test/**/*.test.js\""
+  },
+  "dependencies": {
+    "@fastify/cookie": "11.1.5",
+    "@fastify/helmet": "13.2.1",
+    "@fastify/multipart": "10.1.9",
+    "@fastify/rate-limit": "11.3.0",
+    "@fastify/static": "11.0.0",
+    "fastify": "5.12.8",
+    "leaflet": "1.9.4",
+    "nodemailer": "10.6.8",
+    "sharp": "0.35.6"
+  }
+}

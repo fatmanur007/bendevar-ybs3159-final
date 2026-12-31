@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KVKK Aydınlatma Metni | BendeVar</title>
+  <meta name="description" content="BendeVar'da hangi kişisel verilerin, neden ve nasıl işlendiği ile KVKK kapsamındaki hakların.">
+  <!-- Paylaşım (P13). og:url ve og:image tam adres ister: gerçek alan adı belli olunca eklenecek. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BendeVar">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="KVKK Aydınlatma Metni | BendeVar">
+  <meta property="og:description" content="BendeVar'da hangi kişisel verilerin, neden ve nasıl işlendiği ile KVKK kapsamındaki hakların.">
+  <meta name="theme-color" content="#08783B">
+  <link rel="icon" href="assets/images/favicon.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png">
+
+  <!-- Fontlar: Plus Jakarta Sans + Inter yerel dosyalardan (css/v2.css › 1). Dış font isteği yok. -->
+
+  <!-- JS çalışıyorsa <html>'e "js" sınıfı: mobil menü ilk çizimden itibaren kapalı başlar (kayma olmaz).
+       JS yoksa bu sınıf eklenmez ve menü bağlantıları her zaman görünür kalır. -->
+  <script>document.documentElement.classList.add("js");</script>
+
+  <!-- Sıra önemli: önce tokenlar (değişkenler), sonra onları kullanan stiller -->
+  <script src="js/tema.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/v2.css">
+  <link rel="stylesheet" href="css/v2-sayfa.css">
+  <link rel="stylesheet" href="css/v2-rehber.css">
+  <link rel="stylesheet" href="css/v2-etkilesim.css">
+  <link rel="stylesheet" href="css/v2-tema.css">
+  <link rel="stylesheet" href="css/v2-kapi.css">
+
+  <script src="js/cerez.js" defer></script>
+  <script src="js/script.js" defer></script>
+  <script src="js/v2.js" defer></script>
+  <script src="js/etkilesim.js" defer></script>
+  <script src="js/oturum.js" defer></script>
+  <script src="js/kapi.js" defer></script>
+  <script src="js/bv-api.js" defer></script>
+  <script src="js/yasal.js" defer></script>
+</head>
+<body>
+  <!-- ===== ORTAK HEADER (v2 · P02) — kanonik kaynak: docs/v2/design-system-v2.md › Header.
+       Sayfalar arasında tek fark aria-current (ve ana sayfadaki data-uzerinde). ===== -->
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+  <header class="v2-baslik" data-site-header data-v2-baslik>
+    <div class="v2-baslik__ic">
+      <a class="v2-marka" href="index.html" aria-label="BendeVar ana sayfa">
+        <img src="assets/images/logo-header.webp" alt="" width="40" height="40">
+        <span>BendeVar</span>
+      </a>
+      <nav class="v2-nav" aria-label="Ana menü">
+        <ul class="v2-nav__liste">
+          <li><a href="urunler.html">Keşfet</a></li>
+          <li><a href="nasil-calisir.html">Nasıl çalışır</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="v2-baslik__araclar">
+        <button class="v2-arac v2-arac--konum" type="button" popovertarget="v2-konum-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.8" r="2.3" fill="currentColor"/></svg><span class="v2-gizli">Konum: </span><span class="v2-arac__deger" data-konum-deger>Konum seç</span>
+        </button>
+        <a class="v2-arac v2-arac--asistan" href="asistan.html" data-asistan-ac><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 5.5h15v10.5H11l-4.5 3.5V16h-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 10.8l2.2 2.1 4.6-4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Asistan</span></a>
+        <button class="v2-arac v2-arac--tema" type="button" popovertarget="v2-tema-panel" aria-label="Görünüm" data-ipucu="Görünüm"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/></svg></button>
+        <a class="v2-arac v2-arac--giris" href="giris.html">Giriş yap</a>
+        <button class="v2-arac v2-arac--hesap" type="button" popovertarget="v2-hesap-panel" data-hesap-dugme>Hesabım</button>
+        <a class="v2-dugme v2-dugme--kucuk" href="kirala.html">Eşyanı kirala</a>
+        <button class="v2-arac v2-menu-dugme" type="button" aria-haspopup="dialog" aria-controls="v2-cekmece" data-cekmece-ac>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Menü</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konum: bu tarayıcıda saklanır (localStorage); arama yapılınca yalnız semt adı sunucuya gider -->
+  <div class="v2-panel" id="v2-konum-panel" popover aria-labelledby="v2-konum-baslik">
+    <h2 id="v2-konum-baslik">Hangi semttesin?</h2>
+    <p>Arama bu semtle başlar. Seçimin bu tarayıcıda saklanır; arama yaptığında yalnız semt adı sunucumuza gider.</p>
+    <form class="v2-konum-form" action="urunler.html" method="get" data-konum-form>
+      <label for="v2-konum-girdi">Semt ya da mahalle</label>
+      <input id="v2-konum-girdi" name="konum" type="text" autocomplete="address-level3" placeholder="Örneğin Paşabayır">
+      <div class="v2-konum-form__dugmeler">
+        <button class="v2-dugme v2-dugme--kucuk" type="submit">Kaydet</button>
+        <button class="v2-dugme v2-dugme--kucuk v2-dugme--ikincil" type="button" data-konum-temizle>Temizle</button>
+      </div>
+    </form>
+    <button class="v2-panel__kapat" type="button" popovertarget="v2-konum-panel" popovertargetaction="hide" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+
+  <!-- Hesap (P05): içerik oturuma göre js/v2.js'te güncellenir; JS yoksa bağlantılar yine çalışır -->
+  <div class="v2-panel" id="v2-hesap-panel" popover aria-labelledby="v2-hesap-baslik" data-hesap-panel>
+    <h2 id="v2-hesap-baslik" data-hesap-baslik>Hesabın</h2>
+    <p data-hesap-metin>Giriş yaparsan favorilerin, ilanların ve kiralamaların hesabında durur.</p>
+    <ul class="v2-hesap-liste">
+      <li data-hesap-girissiz><a href="giris.html" data-hesap-giris>Giriş yap</a></li>
+      <li data-hesap-girissiz><a href="kayit.html">Hesap aç</a></li>
+      <li data-hesap-girisli hidden><a href="hesap.html">Hesabım</a></li>
+      <li data-hesap-girisli hidden><a href="panel.html">Eşya sahibi paneli</a></li>
+      <li data-hesap-girisli hidden><a href="hesap.html#favoriler">Favorilerim</a></li>
+      <li data-hesap-girisli hidden><a href="hesap.html#kiralamalar">Taleplerim</a></li>
+      <li data-hesap-girisli hidden><button type="button" data-hesap-cikis>Çıkış yap</button></li>
+    </ul>
+    <p class="v2-hesap-durum" data-hesap-durum role="status"></p>
+    <button class="v2-panel__kapat" type="button" popovertarget="v2-hesap-panel" popovertargetaction="hide" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+
+  <!-- Mobil çekmece (<1024px): native <dialog>; odak içinde kalır, Escape ve dış tıklama kapatır -->
+  <dialog class="v2-cekmece" id="v2-cekmece" aria-label="Menü" data-cekmece>
+    <div class="v2-cekmece__ic">
+      <div class="v2-cekmece__ust">
+        <a class="v2-marka" href="index.html" aria-label="BendeVar ana sayfa"><img src="assets/images/logo-header.webp" alt="" width="40" height="40"><span>BendeVar</span></a>
+        <button class="v2-panel__kapat" type="button" data-cekmece-kapat aria-label="Menüyü kapat" autofocus><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <nav aria-label="Mobil menü">
+        <ul class="v2-cekmece__liste">
+          <li><a href="index.html">Ana sayfa</a></li>
+          <li><a href="urunler.html">Keşfet</a></li>
+          <li><a href="asistan.html" data-asistan-ac>Asistan</a></li>
+          <li><a href="nasil-calisir.html">Nasıl çalışır</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="v2-cekmece__alt">
+        <a class="v2-dugme" href="kirala.html">Eşyanı kirala</a>
+        <button class="v2-arac" type="button" data-cekmece-panel="v2-konum-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.8" r="2.3" fill="currentColor"/></svg><span class="v2-gizli">Konum: </span><span data-konum-deger>Konum seç</span></button>
+        <a class="v2-arac v2-arac--giris" href="giris.html">Giriş yap</a>
+        <button class="v2-arac v2-arac--hesap" type="button" data-cekmece-panel="v2-hesap-panel" data-hesap-dugme>Hesabım</button>
+      </div>
+    </div>
+  </dialog>
+  <!-- ===== /ORTAK HEADER ===== -->
+
+  <main id="icerik" class="v2-sayfa">
+    <!-- ===== KVKK Aydınlatma Metni — metnin tek kaynağı. Alt bilgi ve formlardaki data-yasal bağlantıları
+         [data-yasal-metin] içeriğini pencerede gösterir (js/yasal.js). ===== -->
+    <section class="v2-giris v2-giris--sade v2-yasal-giris" aria-labelledby="sayfa-basligi">
+      <div class="v2-izgara v2-giris__izgara">
+        <div class="v2-giris__metin">
+          <nav class="v2-yasal-sekme" aria-label="Yasal metinler">
+            <a href="kvkk.html" aria-current="page">KVKK</a>
+            <a href="gizlilik.html">Gizlilik</a>
+            <a href="kosullar.html">Koşullar</a>
+            <a href="cerezler.html">Çerezler</a>
+          </nav>
+          <h1 id="sayfa-basligi">BENDEVAR Kişisel Verilerin Korunması ve İşlenmesi Hakkında Aydınlatma Metni</h1>
+        </div>
+      </div>
+    </section>
+
+    <div class="v2-izgara">
+      <div class="v2-rehber">
+        <nav class="v2-rehber__dizin" aria-labelledby="dizin-baslik">
+          <h2 id="dizin-baslik">Bu sayfada</h2>
+          <ol>
+            <li><a href="#b1">Veri Sorumlusu</a></li>
+            <li><a href="#b2">İşlenen Kişisel Veriler</a></li>
+            <li><a href="#b3">Kişisel Verilerin İşlenme Amaçları</a></li>
+            <li><a href="#b4">Kişisel Verilerin Aktarılması</a></li>
+            <li><a href="#b5">Kişisel Verilerin Toplanma Yöntemi ve Hukuki Sebebi</a></li>
+            <li><a href="#b6">Kişisel Verilerin Saklanması ve Güvenliği</a></li>
+            <li><a href="#b7">İlgili Kişinin Hakları</a></li>
+            <li><a href="#b8">İletişim</a></li>
+          </ol>
+        </nav>
+        <article class="v2-yasal" data-yasal-metin data-surum="kvkk-2026-12-27-1">
+          <h2 id="b1">1. Veri Sorumlusu</h2>
+          <p>Bu aydınlatma metni, BENDEVAR platformu kapsamında kişisel verilerin işlenmesine ilişkin olarak 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca hazırlanmıştır.</p>
+          <p>BENDEVAR, kullanıcılarına eşya kiralama ve kiraya verme hizmeti sunan bir platformdur. Kullanıcılar kullanmadıkları eşyaları kiraya verebilir, ihtiyaç duydukları eşyaları çevrelerindeki kişilerden kiralayabilir.</p>
+          <p>Kişisel verileriniz BENDEVAR ekibi tarafından işlenir. Veri sorumlusunun unvanı ve açık adresi henüz kesinleşmemiştir; kesinleştiğinde bu bölümde yayımlanacaktır. BENDEVAR ekibine <a href="iletisim.html#yaz">İletişim sayfasındaki formdan</a> ulaşabilirsiniz.</p>
+          <h2 id="b2">2. İşlenen Kişisel Veriler</h2>
+          <p>BENDEVAR kapsamında aşağıdaki kişisel veriler işlenebilir:</p>
+          <ul>
+            <li>Kimlik bilgileri (ad ve soyad)</li>
+            <li>İletişim bilgileri (e-posta adresi)</li>
+            <li>Kullanıcı hesap bilgileri (parolanın geri döndürülemeyen özeti, hesap durumu, isteğe bağlı profil fotoğrafı, tanıtım yazısı, il, ilçe ve mahalle)</li>
+            <li>Teslim adresi (yalnız ilan veren kullanıcı eklerse)</li>
+            <li>Platform üzerindeki işlem ve kullanım bilgileri (ilanlar ve fotoğrafları, kiralama kayıtları, teslim ve iade fotoğrafları, kullanıcılar arası mesajlar, değerlendirmeler, favoriler, bildirimler, test ödemesi kayıtları)</li>
+            <li>İşlem güvenliği bilgileri (oturum ve son giriş zamanı, tarayıcı bilgisi, önemli işlemlerin kaydı; aşırı isteği sınırlamak için geçici olarak IP adresi)</li>
+            <li>İzin ve bilgilendirme kayıtları (aydınlatma metninin okunduğu zaman ve sürüm, pazarlama tercihi)</li>
+            <li>Kullanıcıların bizimle iletişime geçmesi durumunda ilettikleri bilgiler</li>
+          </ul>
+          <p>Telefon numarası, kimlik belgesi ve kart bilgisi istenmez. Bu bilgileri mesajlarınıza yazmamanızı rica ederiz.</p>
+          <h2 id="b3">3. Kişisel Verilerin İşlenme Amaçları</h2>
+          <p>Kişisel veriler aşağıdaki amaçlarla işlenebilir:</p>
+          <ul>
+            <li>Kullanıcı hesabının oluşturulması ve yönetilmesi</li>
+            <li>E-posta doğrulama işlemlerinin gerçekleştirilmesi</li>
+            <li>Platform hizmetlerinin sunulması ve geliştirilmesi</li>
+            <li>Kiralama ve iletişim süreçlerinin yürütülmesi</li>
+            <li>Kullanıcı taleplerinin ve şikâyetlerinin değerlendirilmesi</li>
+            <li>Bilgi güvenliğinin sağlanması</li>
+            <li>Yasal yükümlülüklerin yerine getirilmesi</li>
+          </ul>
+          <p>Hangi verinin hangi amaçla ve hangi hukuki sebeple işlendiği 5. bölümdeki tabloda gösterilmiştir.</p>
+          <h2 id="b4">4. Kişisel Verilerin Aktarılması</h2>
+          <p>Kişisel veriler, gerekli güvenlik önlemleri alınarak ve ilgili mevzuata uygun şekilde, hizmetin sunulması için gerekli olduğu ölçüde yetkili kişi, kurum ve kuruluşlarla veya teknik hizmet sağlayıcılarla paylaşılabilir.</p>
+          <p>Yasal zorunluluklar dışında kişisel veriler üçüncü kişilerle hukuka aykırı şekilde paylaşılmaz.</p>
+          <p>Bugün kullanılan teknik hizmetler şunlardır:</p>
+          <ul>
+            <li>Google Gmail: doğrulama ve parola sıfırlama kodları, hesap, kiralama ve mesaj bildirimleri ile destek ekibine iletilen form ve talep mesajları için</li>
+            <li>Google hesabı: Google ile giriş seçeneğini kullanırsanız, girişin yapılması için; Google'dan yalnız adınız ve e-posta adresiniz alınır, Google parolanız iletilmez</li>
+            <li>Google Gemini: yapay zekâ asistanına yazdığınız mesajları yanıtlamak için; mesajlardaki e-posta, telefon ve IBAN gibi bilgiler gönderilmeden önce otomatik ayıklanır, ancak her kişisel bilgi yakalanamayabilir</li>
+            <li>ElevenLabs: sohbette sesli okumayı açarsanız asistanın yanıtını seslendirmek için; yalnız yanıtın metni, bilinen kişisel bilgiler ayıklanarak gönderilir, ancak her kişisel bilgi yakalanamayabilir</li>
+            <li>OpenStreetMap: harita görüntüleri için; harita açıldığında tarayıcınız bu hizmete doğrudan bağlanır ve IP adresiniz iletilir</li>
+            <li>Cloudflare: site geçici paylaşım bağlantısıyla açıldığında internet trafiğinin iletilmesi için</li>
+          </ul>
+          <p>Bu hizmetler yurt dışındaki sunucuları kullanabilir. Yurt dışına aktarımın KVKK'nın 9. maddesi kapsamındaki dayanağı henüz kesinleşmemiştir; kesinleştiğinde bu bölümde açıklanacaktır.</p>
+          <p>Adınızın ilk kelimesi, profil bilgileriniz, ilanlarınız ve değerlendirmeleriniz sitede diğer kullanıcılara görünür. Teslim adresi ilanda yayımlanmaz; yalnız kiralama kesinleştikten sonra o kiralamanın kiracısına gösterilir.</p>
+          <h2 id="b5">5. Kişisel Verilerin Toplanma Yöntemi ve Hukuki Sebebi</h2>
+          <p>Kişisel veriler; BENDEVAR web sitesi, üyelik ve iletişim formları, e-posta yazışmaları ve platform üzerindeki kullanıcı işlemleri aracılığıyla elektronik ortamda toplanabilir.</p>
+          <p>Veriler, KVKK'nın 5. maddesinde belirtilen ilgili hukuki işleme şartlarına dayanılarak işlenir:</p>
+          <table><thead><tr><th scope="col">Veri</th><th scope="col">Amaç</th><th scope="col">Hukuki sebep</th></tr></thead><tbody>
+            <tr><td data-ad="Veri">Ad, e-posta, parola özeti, profil</td><td data-ad="Amaç">Hesabın açılması, e-posta doğrulama, giriş</td><td data-ad="Hukuki sebep">Sözleşmenin kurulması veya ifası için gerekli olması (m. 5/2-c)</td></tr>
+            <tr><td data-ad="Veri">İlan, teslim adresi, kiralama, mesaj ve değerlendirme kayıtları</td><td data-ad="Amaç">Kiralama ve iletişim süreçlerinin yürütülmesi</td><td data-ad="Hukuki sebep">Sözleşmenin kurulması veya ifası için gerekli olması (m. 5/2-c)</td></tr>
+            <tr><td data-ad="Veri">Teslim, iade ve hasar kayıtları, fotoğraflar</td><td data-ad="Amaç">Anlaşmazlıkların değerlendirilmesi</td><td data-ad="Hukuki sebep">Bir hakkın tesisi, kullanılması veya korunması (m. 5/2-e)</td></tr>
+            <tr><td data-ad="Veri">İletişim formu ve destek talepleri</td><td data-ad="Amaç">Başvurunun yanıtlanması ve takibi</td><td data-ad="Hukuki sebep">Temel haklara zarar vermemek kaydıyla meşru menfaat (m. 5/2-f)</td></tr>
+            <tr><td data-ad="Veri">Asistana yazılan mesajlar</td><td data-ad="Amaç">Sorunun yanıtlanması, uygun ilanların bulunması</td><td data-ad="Hukuki sebep">Temel haklara zarar vermemek kaydıyla meşru menfaat (m. 5/2-f)</td></tr>
+            <tr><td data-ad="Veri">Oturum, tarayıcı, IP ve işlem kayıtları</td><td data-ad="Amaç">Bilgi güvenliğinin sağlanması, kötüye kullanımın önlenmesi</td><td data-ad="Hukuki sebep">Temel haklara zarar vermemek kaydıyla meşru menfaat (m. 5/2-f)</td></tr>
+            <tr><td data-ad="Veri">Aydınlatma kayıtları</td><td data-ad="Amaç">Yasal yükümlülüklerin yerine getirilmesi</td><td data-ad="Hukuki sebep">Hukuki yükümlülük (m. 5/2-ç)</td></tr>
+            <tr><td data-ad="Veri">Pazarlama e-postası tercihi</td><td data-ad="Amaç">Kampanya ve yenilik duyuruları (şu an gönderim yapılmamaktadır)</td><td data-ad="Hukuki sebep">Açık rıza (m. 5/1); istediğiniz zaman geri alabilirsiniz</td></tr>
+          </tbody></table>
+          <p>Üyelik ve iletişim formlarındaki "KVKK Aydınlatma Metni'ni okudum" kutusu yalnızca bu metnin okunduğunu kayda geçirir; açık rıza anlamına gelmez.</p>
+          <h2 id="b6">6. Kişisel Verilerin Saklanması ve Güvenliği</h2>
+          <p>Kişisel veriler, işlenme amaçları için gerekli olan süre boyunca ve ilgili mevzuatta öngörülen saklama süreleri dikkate alınarak muhafaza edilir.</p>
+          <p>Veri türlerine göre kesin saklama süreleri henüz belirlenmemiştir; belirlendiğinde bu bölümde yayımlanacaktır.</p>
+          <p>BENDEVAR, kişisel verilerin yetkisiz erişime, kayba veya hukuka aykırı işlenmeye karşı korunması için uygun teknik ve idari tedbirleri almayı hedefler. Bugün uygulanan teknik önlemler <a href="gizlilik.html" data-yasal>Gizlilik Politikası</a>'nda açıklanmıştır.</p>
+          <h2 id="b7">7. İlgili Kişinin Hakları</h2>
+          <p>KVKK'nın 11. maddesi kapsamında kullanıcılar;</p>
+          <ul>
+            <li>Kişisel verilerinin işlenip işlenmediğini öğrenme,</li>
+            <li>İşlenmişse buna ilişkin bilgi talep etme,</li>
+            <li>İşlenme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenme,</li>
+            <li>Yurt içinde veya yurt dışında kişisel verilerinin aktarıldığı üçüncü kişileri bilme,</li>
+            <li>Eksik veya yanlış işlenmiş verilerin düzeltilmesini isteme,</li>
+            <li>Kanunda öngörülen şartlar çerçevesinde verilerin silinmesini veya yok edilmesini isteme,</li>
+            <li>Düzeltme, silme ve yok etme işlemlerinin, verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme,</li>
+            <li>İşlenen verilerin yalnızca otomatik sistemlerle analiz edilmesi suretiyle aleyhine bir sonucun ortaya çıkmasına itiraz etme,</li>
+            <li>Kanuna aykırı işleme nedeniyle zarara uğramaları hâlinde zararın giderilmesini talep etme</li>
+          </ul>
+          <p>haklarına sahiptir.</p>
+          <p>KVKK'nın 13. maddesine göre başvurular, talebin niteliğine göre en kısa sürede ve en geç otuz gün içinde sonuçlandırılır. Başvurunun reddedilmesi, yanıtın yetersiz bulunması veya süresinde yanıt verilmemesi hâlinde 14. madde uyarınca Kişisel Verileri Koruma Kurulu'na şikâyette bulunulabilir.</p>
+          <h2 id="b8">8. İletişim</h2>
+          <p>Taleplerinizi <a href="iletisim.html#yaz">İletişim sayfasındaki formdan</a> iletebilirsiniz.</p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== ORTAK FOOTER (v2 · P02) — kanonik kaynak: docs/v2/design-system-v2.md › Footer. Altı sayfada BİREBİR aynı.
+       Doğrulanmamış iletişim/işletme bilgisi yazılmaz; yalnız doğrulanmış Instagram hesabı var. ===== -->
+  <footer class="v2-alt">
+    <div class="v2-izgara v2-alt__izgara">
+      <div class="v2-alt__marka">
+        <a class="v2-marka" href="index.html" aria-label="BendeVar ana sayfa">
+          <img src="assets/images/logo.jpeg" alt="" width="48" height="48">
+          <span>BendeVar</span>
+        </a>
+        <p class="v2-alt__slogan">Sende yoksa, BENDEVAR</p>
+        <p class="v2-alt__tanim">Mahalle odaklı eşya kiralama ve paylaşım platformu.</p>
+      </div>
+      <nav class="v2-alt__grup" aria-labelledby="alt-kesif">
+        <h2 id="alt-kesif">Keşif</h2>
+        <ul>
+          <li><a href="urunler.html">Eşyaları keşfet</a></li>
+          <li><a href="nasil-calisir.html">Nasıl çalışır</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="asistan.html">Asistana sor</a></li>
+        </ul>
+      </nav>
+      <nav class="v2-alt__grup" aria-labelledby="alt-sahip">
+        <h2 id="alt-sahip">Eşya sahibi</h2>
+        <ul>
+          <li><a href="kirala.html">Eşyanı kirala</a></li>
+          <li><a href="guven.html">Güven ve güvenlik</a></li>
+        </ul>
+      </nav>
+      <nav class="v2-alt__grup" aria-labelledby="alt-yardim">
+        <h2 id="alt-yardim">Yardım</h2>
+        <ul>
+          <li><a href="index.html#sss">Sık sorulanlar</a></li>
+          <li><a href="destek.html">Destek</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+        </ul>
+      </nav>
+      <nav class="v2-alt__grup" aria-labelledby="alt-yasal">
+        <h2 id="alt-yasal">Yasal</h2>
+        <ul>
+          <li><a href="kvkk.html" data-yasal aria-current="page">KVKK Aydınlatma Metni</a></li>
+          <li><a href="gizlilik.html" data-yasal>Gizlilik Politikası</a></li>
+          <li><a href="kosullar.html" data-yasal>Kullanım Koşulları</a></li>
+          <li><a href="cerezler.html" data-yasal>Çerez Politikası</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="v2-alt__dip">
+        <p>© <span data-current-year>2026</span> BendeVar</p>
+        <p>Instagram: <a href="https://www.instagram.com/bendevarclub/" rel="noopener">@bendevarclub</a></p>
+        <p><button class="v2-alt__dugme" type="button" data-cerez-ac>Çerez tercihleri</button></p>
+      </div>
+    </div>
+  </footer>
+  <!-- ===== /ORTAK FOOTER ===== -->
+</body>
+</html>

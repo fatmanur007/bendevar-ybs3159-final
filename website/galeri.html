@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeri | BendeVar</title>
+  <meta name="description" content="Bahçede film gecesi, ormanda kamp, göl kıyısında gün batımı. Fotoğraflara bak, beğendiğin eşyanın ilanını aç.">
+  <!-- Paylaşım (P13). og:url ve og:image tam adres ister: gerçek alan adı belli olunca eklenecek. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BendeVar">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Galeri | BendeVar">
+  <meta property="og:description" content="Bahçede film gecesi, ormanda kamp, göl kıyısında gün batımı. Fotoğraflara bak, beğendiğin eşyanın ilanını aç.">
+  <meta name="theme-color" content="#08783B">
+  <link rel="icon" href="assets/images/favicon.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png">
+
+  <!-- Fontlar: Plus Jakarta Sans + Inter yerel dosyalardan (css/v2.css › 1). Dış font isteği yok. -->
+
+  <!-- JS çalışıyorsa <html>'e "js" sınıfı: mobil menü ilk çizimden itibaren kapalı başlar (kayma olmaz).
+       JS yoksa bu sınıf eklenmez ve menü bağlantıları her zaman görünür kalır. -->
+  <script>document.documentElement.classList.add("js");</script>
+
+  <!-- Sıra önemli: önce tokenlar (değişkenler), sonra onları kullanan stiller -->
+  <script src="js/tema.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/v2.css">
+  <link rel="stylesheet" href="css/v2-sayfa.css">
+  <link rel="stylesheet" href="css/v2-arama.css">
+  <link rel="stylesheet" href="css/v2-etkilesim.css">
+  <link rel="stylesheet" href="css/v2-tema.css">
+  <link rel="stylesheet" href="css/v2-galeri.css">
+  <link rel="stylesheet" href="css/v2-kapi.css">
+  <link rel="stylesheet" href="css/v2-masaustu.css">
+
+  <script src="js/cerez.js" defer></script>
+  <script src="js/script.js" defer></script>
+  <script src="js/v2.js" defer></script>
+  <script src="js/gorsel-onizleme.js" defer></script>
+  <script src="js/etkilesim.js" defer></script>
+  <script src="js/oturum.js" defer></script>
+  <script src="js/kapi.js" defer></script>
+  <script src="js/yasal.js" defer></script>
+  <script src="js/kart.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/galeri-plan.js" defer></script>
+</head>
+<body>
+  <!-- ===== ORTAK HEADER (v2 · P02) — kanonik kaynak: docs/v2/design-system-v2.md › Header.
+       Sayfalar arasında tek fark aria-current (ve ana sayfadaki data-uzerinde). ===== -->
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+  <header class="v2-baslik" data-site-header data-v2-baslik>
+    <div class="v2-baslik__ic">
+      <a class="v2-marka" href="index.html" aria-label="BendeVar ana sayfa">
+        <img src="assets/images/logo-header.webp" alt="" width="40" height="40">
+        <span>BendeVar</span>
+      </a>
+      <nav class="v2-nav" aria-label="Ana menü">
+        <ul class="v2-nav__liste">
+          <li><a href="urunler.html">Keşfet</a></li>
+          <li><a href="nasil-calisir.html">Nasıl çalışır</a></li>
+          <li><a href="galeri.html" aria-current="page">Galeri</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="v2-baslik__araclar">
+        <button class="v2-arac v2-arac--konum" type="button" popovertarget="v2-konum-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.8" r="2.3" fill="currentColor"/></svg><span class="v2-gizli">Konum: </span><span class="v2-arac__deger" data-konum-deger>Konum seç</span>
+        </button>
+        <a class="v2-arac v2-arac--asistan" href="asistan.html" data-asistan-ac><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 5.5h15v10.5H11l-4.5 3.5V16h-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 10.8l2.2 2.1 4.6-4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Asistan</span></a>
+        <button class="v2-arac v2-arac--tema" type="button" popovertarget="v2-tema-panel" aria-label="Görünüm" data-ipucu="Görünüm"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/></svg></button>
+        <a class="v2-arac v2-arac--giris" href="giris.html">Giriş yap</a>
+        <button class="v2-arac v2-arac--hesap" type="button" popovertarget="v2-hesap-panel" data-hesap-dugme>Hesabım</button>
+        <a class="v2-dugme v2-dugme--kucuk" href="kirala.html">Eşyanı kirala</a>
+        <button class="v2-arac v2-menu-dugme" type="button" aria-haspopup="dialog" aria-controls="v2-cekmece" data-cekmece-ac>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Menü</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konum: bu tarayıcıda saklanır (localStorage); arama yapılınca yalnız semt adı sunucuya gider -->
+  <div class="v2-panel" id="v2-konum-panel" popover aria-labelledby="v2-konum-baslik">
+    <h2 id="v2-konum-baslik">Hangi semttesin?</h2>
+    <p>Arama bu semtle başlar. Seçimin bu tarayıcıda saklanır; arama yaptığında yalnız semt adı sunucumuza gider.</p>
+    <form class="v2-konum-form" action="urunler.html" method="get" data-konum-form>
+      <label for="v2-konum-girdi">Semt ya da mahalle</label>
+      <input id="v2-konum-girdi" name="konum" type="text" autocomplete="address-level3" placeholder="Örneğin Paşabayır">
+      <div class="v2-konum-form__dugmeler">
+        <button class="v2-dugme v2-dugme--kucuk" type="submit">Kaydet</button>
+        <button class="v2-dugme v2-dugme--kucuk v2-dugme--ikincil" type="button" data-konum-temizle>Temizle</button>
+      </div>
+    </form>
+    <button class="v2-panel__kapat" type="button" popovertarget="v2-konum-panel" popovertargetaction="hide" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+
+  <!-- Hesap (P05): içerik oturuma göre js/v2.js'te güncellenir; JS yoksa bağlantılar yine çalışır -->
+  <div class="v2-panel" id="v2-hesap-panel" popover aria-labelledby="v2-hesap-baslik" data-hesap-panel>
+    <h2 id="v2-hesap-baslik" data-hesap-baslik>Hesabın</h2>
+    <p data-hesap-metin>Giriş yaparsan favorilerin, ilanların ve kiralamaların hesabında durur.</p>
+    <ul class="v2-hesap-liste">
+      <li data-hesap-girissiz><a href="giris.html" data-hesap-giris>Giriş yap</a></li>
+      <li data-hesap-girissiz><a href="kayit.html">Hesap aç</a></li>
+      <li data-hesap-girisli hidden><a href="hesap.html">Hesabım</a></li>
+      <li data-hesap-girisli hidden><a href="panel.html">Eşya sahibi paneli</a></li>
+      <li data-hesap-girisli hidden><a href="hesap.html#favoriler">Favorilerim</a></li>
+      <li data-hesap-girisli hidden><a href="hesap.html#kiralamalar">Taleplerim</a></li>
+      <li data-hesap-girisli hidden><button type="button" data-hesap-cikis>Çıkış yap</button></li>
+    </ul>
+    <p class="v2-hesap-durum" data-hesap-durum role="status"></p>
+    <button class="v2-panel__kapat" type="button" popovertarget="v2-hesap-panel" popovertargetaction="hide" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+
+  <!-- Mobil çekmece (<1024px): native <dialog>; odak içinde kalır, Escape ve dış tıklama kapatır -->
+  <dialog class="v2-cekmece" id="v2-cekmece" aria-label="Menü" data-cekmece>
+    <div class="v2-cekmece__ic">
+      <div class="v2-cekmece__ust">
+        <a class="v2-marka" href="index.html" aria-label="BendeVar ana sayfa"><img src="assets/images/logo-header.webp" alt="" width="40" height="40"><span>BendeVar</span></a>
+        <button class="v2-panel__kapat" type="button" data-cekmece-kapat aria-label="Menüyü kapat" autofocus><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <nav aria-label="Mobil menü">
+        <ul class="v2-cekmece__liste">
+          <li><a href="index.html">Ana sayfa</a></li>
+          <li><a href="urunler.html">Keşfet</a></li>
+          <li><a href="asistan.html" data-asistan-ac>Asistan</a></li>
+          <li><a href="nasil-calisir.html">Nasıl çalışır</a></li>
+          <li><a href="galeri.html" aria-current="page">Galeri</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="v2-cekmece__alt">
+        <a class="v2-dugme" href="kirala.html">Eşyanı kirala</a>
+        <button class="v2-arac" type="button" data-cekmece-panel="v2-konum-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.8" r="2.3" fill="currentColor"/></svg><span class="v2-gizli">Konum: </span><span data-konum-deger>Konum seç</span></button>
+        <a class="v2-arac v2-arac--giris" href="giris.html">Giriş yap</a>
+        <button class="v2-arac v2-arac--hesap" type="button" data-cekmece-panel="v2-hesap-panel" data-hesap-dugme>Hesabım</button>
+      </div>
+    </div>
+  </dialog>
+  <!-- ===== /ORTAK HEADER ===== -->
+
+  <main id="icerik" class="v2-sayfa gd">
+    <!-- ===== 1. BASKI YIĞINI: altı fotoğraf aynı boyda (4:3, kırpılmadan). Kaydırdıkça her baskı öncekinin
+         üstüne oturur; yapışma css/v2-galeri.css, eğim js/gallery.js. Hareket azaltılmışsa düz sıra olur. ===== -->
+    <section class="gd-yigin" aria-labelledby="sayfa-basligi" data-yigin>
+      <div class="gd-yigin__ic" data-yigin-ic>
+        <div class="gd-yazi gd-yazi--giris">
+          <div class="gd-giris">
+            <h1 id="sayfa-basligi">Mahallede elden ele</h1>
+            <p>Projeksiyon bir akşamlığına bahçeye gelir, çadır ormana gider, sırt çantası sahibine döner.</p>
+            <nav aria-label="Fotoğraflar">
+              <a href="#sahne-film">Film gecesi</a>
+              <a href="#sahne-kapi">Alet çantası</a>
+              <a href="#sahne-kamp">Kamp</a>
+              <a href="#sahne-gol">Göl kıyısı</a>
+              <a href="#sahne-raf">Raf</a>
+              <a href="#sahne-iade">İade</a>
+            </nav>
+          </div>
+        </div>
+        <!-- Masaüstü: hangi sahnede olunduğunu gösteren küçük baskılar -->
+        <nav class="gd-serit" aria-label="Sahneler" data-serit>
+          <a href="#sahne-film" aria-label="Film gecesi"><img src="assets/images/galeri/gal05-film-gecesi.webp" width="80" height="60" loading="lazy" decoding="async" alt=""></a>
+          <a href="#sahne-kapi" aria-label="Alet çantası"><img src="assets/images/galeri/gal01-paylasim.webp" width="80" height="60" loading="lazy" decoding="async" alt=""></a>
+          <a href="#sahne-kamp" aria-label="Kamp"><img src="assets/images/galeri/gal02-kamp.webp" width="80" height="60" loading="lazy" decoding="async" alt=""></a>
+          <a href="#sahne-gol" aria-label="Göl kıyısı"><img src="assets/images/galeri/gal04-fotograf.webp" width="80" height="60" loading="lazy" decoding="async" alt=""></a>
+          <a href="#sahne-raf" aria-label="Raf"><img src="assets/images/galeri/gal03-tamirat.webp" width="80" height="60" loading="lazy" decoding="async" alt=""></a>
+          <a href="#sahne-iade" aria-label="İade"><img src="assets/images/galeri/gal06-iade.webp" width="80" height="60" loading="lazy" decoding="async" alt=""></a>
+        </nav>
+        <ul role="list">
+          <li>
+            <button class="gd-foto" type="button" data-galeri-ac data-aciklama="Bahçede bir film gecesi">
+              <img src="assets/images/galeri/gal05-film-gecesi.webp" width="1600" height="1200" fetchpriority="high" decoding="async"
+              alt="Akşam, ışık zincirleriyle aydınlanan bir bahçede dört arkadaş katlanır sandalyelerde oturmuş; projeksiyonla perdeye yansıtılan filmi izleyip gülüyor.">
+              <span class="v2-gizli">, büyük görüntüle</span>
+            </button>
+            <div class="gd-yazi" id="sahne-film">
+              <div class="gd-kunye">
+                <h2>Bahçede bir film gecesi</h2>
+                <p>Projeksiyonu bir akşamlığına kirala, gerisi arkadaşlarına kalsın.</p>
+                <ul><li><a class="gd-esya" href="urunler.html?q=Projeksiyon" data-esya="projeksiyon"><b>Projeksiyon</b> <small>Keşfet'te ara</small></a></li><li><a class="gd-esya" href="urunler.html?q=Kamp+sandalyesi" data-esya="sandalye"><b>Kamp sandalyesi</b> <small>Keşfet'te ara</small></a></li></ul>
+                <a class="v2-dugme v2-dugme--kucuk v2-dugme--ikincil gd-plan" href="galeri.html?plan=film#planla" data-gplan-ac="film">Film gecesi planla</a>
+              </div>
+            </div>
+          </li>
+          <li>
+            <button class="gd-foto" type="button" data-galeri-ac data-aciklama="Alet çantası el değiştiriyor">
+              <img src="assets/images/galeri/gal01-paylasim.webp" width="1600" height="1200" loading="lazy" decoding="async"
+              alt="Bir apartman girişinin önünde gülümseyen iki kişiden biri, yeşil bir alet çantasını diğerine uzatıyor.">
+              <span class="v2-gizli">, büyük görüntüle</span>
+            </button>
+            <div class="gd-yazi" id="sahne-kapi">
+              <div class="gd-kunye">
+                <h2>Alet çantası el değiştiriyor</h2>
+                <ul><li><a class="gd-esya" href="urunler.html?kategori=tamirat-yenileme" data-esya="alet-cantasi"><b>Alet çantası</b> <small>Keşfet'te ara</small></a></li></ul>
+              </div>
+            </div>
+          </li>
+          <li>
+            <button class="gd-foto" type="button" data-galeri-ac data-aciklama="Çadır üç kişiyle daha çabuk kurulur">
+              <img src="assets/images/galeri/gal02-kamp.webp" width="1600" height="1200" loading="lazy" decoding="async"
+              alt="Çam ormanında üç arkadaş, haki renkli bir kamp çadırını birlikte kuruyor; yanlarında sırt çantası ve katlanır sandalyeler var.">
+              <span class="v2-gizli">, büyük görüntüle</span>
+            </button>
+            <div class="gd-yazi" id="sahne-kamp">
+              <div class="gd-kunye">
+                <h2>Çadır üç kişiyle daha çabuk kurulur</h2>
+                <ul><li><a class="gd-esya" href="urunler.html?q=Kamp+%C3%A7ad%C4%B1r%C4%B1" data-esya="cadir"><b>Kamp çadırı</b> <small>Keşfet'te ara</small></a></li><li><a class="gd-esya" href="urunler.html?q=Kamp+sandalyesi" data-esya="sandalye"><b>Kamp sandalyesi</b> <small>Keşfet'te ara</small></a></li><li><a class="gd-esya" href="urunler.html?kategori=kamp-piknik" data-esya="canta"><b>Kamp çantası</b> <small>Keşfet'te ara</small></a></li></ul>
+                <a class="v2-dugme v2-dugme--kucuk v2-dugme--ikincil gd-plan" href="galeri.html?plan=kamp#planla" data-gplan-ac="kamp">Kamp planla</a>
+              </div>
+            </div>
+          </li>
+          <li>
+            <button class="gd-foto" type="button" data-galeri-ac data-aciklama="Göl kıyısında son ışık">
+              <img src="assets/images/galeri/gal04-fotograf.webp" width="1600" height="1200" loading="lazy" decoding="async"
+              alt="Gün batımında göl kıyısındaki bir tepede, bir kadın tripoda takılı fotoğraf makinesiyle manzarayı çekiyor.">
+              <span class="v2-gizli">, büyük görüntüle</span>
+            </button>
+            <div class="gd-yazi" id="sahne-gol">
+              <div class="gd-kunye">
+                <h2>Göl kıyısında son ışık</h2>
+                <ul><li><a class="gd-esya" href="urunler.html?q=Foto%C4%9Fraf+makinesi" data-esya="kamera"><b>Fotoğraf makinesi</b> <small>Keşfet'te ara</small></a></li><li><a class="gd-esya" href="urunler.html?q=Tripod" data-esya="tripod"><b>Tripod</b> <small>Keşfet'te ara</small></a></li></ul>
+                <a class="v2-dugme v2-dugme--kucuk v2-dugme--ikincil gd-plan" href="galeri.html?plan=foto#planla" data-gplan-ac="foto">Fotoğraf çekimi planla</a>
+              </div>
+            </div>
+          </li>
+          <li>
+            <button class="gd-foto" type="button" data-galeri-ac data-aciklama="Bir raf, bir öğleden sonra">
+              <img src="assets/images/galeri/gal03-tamirat.webp" width="1600" height="1200" loading="lazy" decoding="async"
+              alt="Güneş alan bir oturma odasında bir kadın, şarjlı matkapla ahşap bir rafa vida takıyor.">
+              <span class="v2-gizli">, büyük görüntüle</span>
+            </button>
+            <div class="gd-yazi" id="sahne-raf">
+              <div class="gd-kunye">
+                <h2>Bir raf, bir öğleden sonra</h2>
+                <ul><li><a class="gd-esya" href="urunler.html?q=Matkap" data-esya="matkap"><b>Matkap</b> <small>Keşfet'te ara</small></a></li><li><a class="gd-esya" href="urunler.html?kategori=tamirat-yenileme" data-esya="merdiven"><b>Merdiven</b> <small>Keşfet'te ara</small></a></li><li><a class="gd-esya" href="urunler.html?kategori=tamirat-yenileme" data-esya="alet-cantasi"><b>Alet çantası</b> <small>Keşfet'te ara</small></a></li></ul>
+              </div>
+            </div>
+          </li>
+          <li>
+            <button class="gd-foto" type="button" data-galeri-ac data-aciklama="Çanta yoldan döndü">
+              <img src="assets/images/galeri/gal06-iade.webp" width="1600" height="1200" loading="lazy" decoding="async"
+              alt="Bir apartman girişinin önünde iki kadın, gülümseyerek yeşil bir sırt çantasını el değiştiriyor.">
+              <span class="v2-gizli">, büyük görüntüle</span>
+            </button>
+            <div class="gd-yazi" id="sahne-iade">
+              <div class="gd-kunye">
+                <h2>Çanta yoldan döndü</h2>
+                <ul><li><a class="gd-esya" href="urunler.html?kategori=kamp-piknik" data-esya="canta"><b>Kamp çantası</b> <small>Keşfet'te ara</small></a></li></ul>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 2. KONSEPT PLANI: ilan, ücret ve boş günler /api/konseptler'den gelir (js/galeri-plan.js) ===== -->
+    <section class="gd-plan-bolum" id="planla" aria-labelledby="gplan-baslik" data-gplan hidden>
+      <div class="v2-izgara">
+        <div class="gd-plan-ust">
+          <h2 class="v2-h2" id="gplan-baslik">Fotoğraftakini sen kur</h2>
+          <p>Bir plan seç. Eşyalar mahalledeki ilanlardan gelir; beğenmediğini değiştir, toplamı anında gör.</p>
+        </div>
+        <div class="gd-planlar" role="radiogroup" aria-label="Plan" data-gplan-liste></div>
+        <div class="gd-kur">
+          <div class="gd-kur__liste" data-gplan-ihtiyac aria-busy="true"></div>
+          <aside class="gd-ozet" aria-labelledby="ozet-baslik">
+            <h3 id="ozet-baslik">Planın</h3>
+            <form class="gd-ozet__gun" data-gplan-gun novalidate>
+              <div class="v2-alan"><label for="gplan-alis">Alış</label><input id="gplan-alis" name="alis" type="date" required></div>
+              <div class="v2-alan"><label for="gplan-iade">İade</label><input id="gplan-iade" name="iade" type="date" required></div>
+              <p class="v2-alan__hata" data-gplan-hata role="alert" hidden></p>
+            </form>
+            <div data-gplan-ozet aria-live="polite"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. KAPANIŞ: dikey fotoğraf kendi oranında (4:5) ===== -->
+    <section class="gd-final" aria-labelledby="gd-final-baslik">
+      <div class="v2-izgara">
+        <div class="gd-final__foto">
+            <button class="gd-foto" type="button" data-galeri-ac data-aciklama="Hepsi aynı sokaktan">
+              <img src="assets/images/hikaye.webp" width="1080" height="1350" loading="lazy" decoding="async"
+              alt="Güneşli bir akşamüstü, apartman girişinin merdivenlerinde gülümseyerek sohbet eden dört komşu. Biri yeşil bir alet çantası, biri katlanmış bir kamp sandalyesi tutuyor; aralarında bir sırt çantası duruyor.">
+              <span class="v2-gizli">, büyük görüntüle</span>
+            </button>
+        </div>
+        <div class="gd-final__yazi">
+          <h2 id="gd-final-baslik">Hepsi aynı sokaktan</h2>
+          <p>Sana lazım olanı ara ya da dolapta bekleyeni sen kirala.</p>
+          <p class="gd-final__dugmeler"><a class="v2-dugme" href="urunler.html">Eşyaları keşfet</a> <a class="v2-bag" href="kirala.html">Eşyanı kirala</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== BÜYÜK GÖRÜNÜM (lightbox) — yerel <dialog> =====
+       showModal() ile açılır: odak tuzağı, Escape ile kapanma ve arka planın
+       etkisizleşmesi tarayıcıdan gelir. closedby="any": dışına tıklayınca kapanır.
+       İçerik (görsel, alt metin, açıklama, sayaç) js/gallery.js ile doldurulur. -->
+  <dialog class="lightbox" data-lightbox closedby="any" aria-labelledby="lightbox-aciklama">
+    <div class="lightbox__inner">
+      <div class="lightbox__bar">
+        <!-- Sayaç: role="status" → görsel değişince ekran okuyucu "Görsel 3 / 6" der -->
+        <p class="lightbox__counter" role="status">
+          <span class="visually-hidden">Görsel </span><span data-lightbox-sayac>1 / 7</span>
+        </p>
+        <button class="lightbox__button lightbox__close" type="button" aria-label="Kapat" data-lightbox-kapat autofocus>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <figure class="lightbox__figure">
+        <div class="gd-sahne" data-lightbox-sahne><img class="lightbox__img" draggable="false" data-lightbox-img width="1600" height="1200" alt=""></div>
+        <figcaption class="lightbox__caption" id="lightbox-aciklama" data-lightbox-aciklama></figcaption>
+        <ul class="gd-isik__esya" data-lightbox-esya aria-label="Bu fotoğraftaki eşyalar"></ul>
+      </figure>
+
+      <button class="lightbox__button lightbox__nav lightbox__nav--prev" type="button" aria-label="Önceki görsel" data-lightbox-onceki>
+        <span aria-hidden="true">‹</span>
+      </button>
+      <button class="lightbox__button lightbox__nav lightbox__nav--next" type="button" aria-label="Sonraki görsel" data-lightbox-sonraki>
+        <span aria-hidden="true">›</span>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- ===== ORTAK FOOTER (v2 · P02) — kanonik kaynak: docs/v2/design-system-v2.md › Footer. Altı sayfada BİREBİR aynı.
+       Doğrulanmamış iletişim/işletme bilgisi yazılmaz; yalnız doğrulanmış Instagram hesabı var. ===== -->
+  <footer class="v2-alt">
+    <div class="v2-izgara v2-alt__izgara">
+      <div class="v2-alt__marka">
+        <a class="v2-marka" href="index.html" aria-label="BendeVar ana sayfa">
+          <img src="assets/images/logo.jpeg" alt="" width="48" height="48">
+          <span>BendeVar</span>
+        </a>
+        <p class="v2-alt__slogan">Sende yoksa, BENDEVAR</p>
+        <p class="v2-alt__tanim">Mahalle odaklı eşya kiralama ve paylaşım platformu.</p>
+      </div>
+      <nav class="v2-alt__grup" aria-labelledby="alt-kesif">
+        <h2 id="alt-kesif">Keşif</h2>
+        <ul>
+          <li><a href="urunler.html">Eşyaları keşfet</a></li>
+          <li><a href="nasil-calisir.html">Nasıl çalışır</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="asistan.html">Asistana sor</a></li>
+        </ul>
+      </nav>
+      <nav class="v2-alt__grup" aria-labelledby="alt-sahip">
+        <h2 id="alt-sahip">Eşya sahibi</h2>
+        <ul>
+          <li><a href="kirala.html">Eşyanı kirala</a></li>
+          <li><a href="guven.html">Güven ve güvenlik</a></li>
+        </ul>
+      </nav>
+      <nav class="v2-alt__grup" aria-labelledby="alt-yardim">
+        <h2 id="alt-yardim">Yardım</h2>
+        <ul>
+          <li><a href="index.html#sss">Sık sorulanlar</a></li>
+          <li><a href="destek.html">Destek</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+        </ul>
+      </nav>
+      <nav class="v2-alt__grup" aria-labelledby="alt-yasal">
+        <h2 id="alt-yasal">Yasal</h2>
+        <ul>
+          <li><a href="kvkk.html" data-yasal>KVKK Aydınlatma Metni</a></li>
+          <li><a href="gizlilik.html" data-yasal>Gizlilik Politikası</a></li>
+          <li><a href="kosullar.html" data-yasal>Kullanım Koşulları</a></li>
+          <li><a href="cerezler.html" data-yasal>Çerez Politikası</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="v2-alt__dip">
+        <p>© <span data-current-year>2026</span> BendeVar</p>
+        <p>Instagram: <a href="https://www.instagram.com/bendevarclub/" rel="noopener">@bendevarclub</a></p>
+        <p><button class="v2-alt__dugme" type="button" data-cerez-ac>Çerez tercihleri</button></p>
+      </div>
+    </div>
+  </footer>
+  <!-- ===== /ORTAK FOOTER ===== -->
+</body>
+</html>
