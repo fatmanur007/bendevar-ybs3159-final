@@ -4,7 +4,7 @@
 
 # BendeVar
 
-**sende yoksa, BENDEVAR.**
+**Sende yoksa, BENDEVAR.**
 
 Mahalledeki komşuların eşyalarını günlük kiralayabildiği platform.<br>
 YBS3159 Üretici Yapay Zekâ dersi final projesi
