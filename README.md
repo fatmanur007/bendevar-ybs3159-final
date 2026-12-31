@@ -7,7 +7,7 @@
 **Sende yoksa, BENDEVAR.**
 
 Mahalledeki komşuların eşyalarını günlük kiralayabildiği platform.<br>
-YBS3159 Üretici Yapay Zekâ dersi final projesi
+YBS3159 Üretici Yapay Zekâ Dersi Final Projesi
 
 ![Web: HTML, CSS, JavaScript](https://img.shields.io/badge/Web-HTML%20%C2%B7%20CSS%20%C2%B7%20JavaScript-08783B)
 ![Node.js 26](https://img.shields.io/badge/Node.js-26-08783B?logo=nodedotjs&logoColor=white)
