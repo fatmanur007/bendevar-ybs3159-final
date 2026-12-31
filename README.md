@@ -24,7 +24,7 @@ YBS3159 Üretici Yapay Zekâ dersi final projesi
 
 Web sitesi, CRM ve yapay zekâ asistanı tek sunucu ve tek veritabanı üzerinde birlikte çalışır.
 
-## Tanıtım filmi
+## Tanıtım  filmi
 
 <div align="center">
 
