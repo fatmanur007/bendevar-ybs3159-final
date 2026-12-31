@@ -147,8 +147,8 @@ Asistanın iki ayrı çalışma biçimi vardır:
 
 **Hangisi denendi?**
 
-- **Teslim sürümü:** Yalnız simülasyonla çalıştırılıp denendi. Ekran görüntüleri de simülasyondandır. Otomatik testler gerçek modeli çağırmaz.
-- **Gerçek Gemini:** Geliştirme sırasında, 20 Aralık 2026’da ekibin kendi anahtarı ve kurgusal sorularla denendi ([sonuçlar](docs/v2/p17-ai-entegrasyonu.md)). Teslim sürümünde yeniden denenmedi; depoda anahtar yoktur.
+- **Simülasyon:** Teslim sürümü anahtarsız olarak çalıştırılıp denendi. Ekran görüntüleri de simülasyondandır. Otomatik testler gerçek modeli çağırmaz.
+- **Gerçek Gemini:** Teslim sürümünün kodu 31 Aralık 2026’da ekibin kendi anahtarıyla denendi. Müşteri asistanına ve CRM asistanına kurgusal sorular soruldu; hepsine yanıt Gemini’den geldi. İlk soruda ana model (`gemini-3.6-flash`) süresinde yanıt vermedi, uygulama yedek modele (`gemini-3.5-flash-lite`) geçti; bu yüzden ilk yanıt yaklaşık 15 saniye sürebilir. Geliştirme sırasındaki ilk deneme 20 Aralık 2026’dadır ([sonuçlar](docs/v2/p17-ai-entegrasyonu.md)). Depoda anahtar yoktur.
 
 ## Kullanılan teknolojiler
 
@@ -160,6 +160,10 @@ Asistanın iki ayrı çalışma biçimi vardır:
 | Yapay zekâ | Google Gemini API (anahtar girilince). Anahtarsız kurulumda yapay zekâ olmayan, kurallı bir simülasyon çalışır |
 | Masaüstü uygulaması | Python 3.11, PySide6 |
 | Test | `node:test` |
+
+### Geliştirirken kullanılan yapay zekâ araçları
+
+Web sitesinin, CRM'in, asistanın, testlerin ve belgelerin hazırlanmasında **Claude Code**'dan yararlanıldı. Fikir, araştırma, sunum ve ilk uygulama aşamalarında Claude, ChatGPT, Gemini ve Codex de kullanıldı. Ürün görselleri yapay zekâ görsel araçlarıyla üretildi. Kullanılan istemler tarih sırasıyla [istem kitapçığında](docs/istem-kitapcigi.md) yer alır.
 
 ## Kurulum ve çalıştırma
 

@@ -31,7 +31,7 @@ npm start
 
 Ayar yapılmamışsa asistan **simülasyonla** açılır. Simülasyon yapay zekâ değildir: yanıtı `src/simulasyon.js` içindeki kurallar üretir, dışarıya istek gitmez ve ekranda “Simülasyon modu” yazar.
 
-Teslim sürümü yalnız simülasyonla denendi. Gerçek Gemini, geliştirme sırasında 20 Aralık 2026’da ekibin kendi anahtarıyla denendi; teslim sürümünde yeniden denenmedi. İki biçimin karşılaştırması ana [README](../README.md#simülasyon-ve-gerçek-gemini) dosyasındadır.
+Teslim sürümü iki biçimde de denendi: anahtarsız simülasyonla ve 31 Aralık 2026’da ekibin kendi anahtarıyla gerçek Gemini ile (web ve CRM asistanı). Windows uygulaması bu son denemede yalnız simülasyonla açıldı. İki biçimin karşılaştırması ana [README](../README.md#simülasyon-ve-gerçek-gemini) dosyasındadır.
 
 ## 2. Gerçek yapay zekâyı bağla
 

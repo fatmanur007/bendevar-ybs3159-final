@@ -2,7 +2,7 @@
 
 YBS3159 Üretici Yapay Zekâ dersi final projesi. BendeVar, mahalle odaklı bir eşya kiralama platformudur. Bu kitapçık, projenin fikir aşamasından teslimine kadar kullanılan yapay zekâ istemlerini kronolojik sırayla toplar.
 
-**Kapsam:** 15 Ekim – 30 Aralık 2026 · 247 metin · 12 bölüm
+**Kapsam:** 15 Ekim – 31 Aralık 2026 · 254 metin · 12 bölüm
 
 Bu dosyanın PDF sürümü (`docs/istem-kitapcigi.pdf`) doğrudan bu metinden üretilmiştir; içerikleri aynıdır.
 
@@ -11,11 +11,11 @@ Bu dosyanın PDF sürümü (`docs/istem-kitapcigi.pdf`) doğrudan bu metinden ü
 - İstem metinleri gri kutularda, kayıtta bulunduğu gibi verilmiştir. Yazım hataları düzeltilmedi, metinler özetlenmedi.
 - Kutu üstündeki başlık, tarih ve tür bilgisi sonradan eklenmiştir. Sohbet istemlerinin başlığı çoğunlukla iletinin ilk satırıdır.
 - **CO-STAR:** Bağlam, Amaç, Stil, Ton, Hedef Kitle ve Yanıt bölümleriyle yazılmış istem (26 metin).
-- **Yapılandırılmış:** CO-STAR başlıkları olmayan, ayrıntılı ve maddeli istem ya da istem dosyası (147 metin).
-- **Kısa:** Bir iki cümlelik istek veya düzeltme (74 metin).
+- **Yapılandırılmış:** CO-STAR başlıkları olmayan, ayrıntılı ve maddeli istem ya da istem dosyası (153 metin).
+- **Kısa:** Bir iki cümlelik istek veya düzeltme (75 metin).
 - CO-STAR biçiminde yazılmamış istemler sonradan CO-STAR’a çevrilmedi. Ana işlevlerin istemleri için ayrı bir [CO-STAR çözümlemesi](#cozumleme) eklendi.
 - Özgün istemler değiştirilmediği için [11.48](#i11-48) numaralı istemde pilot bölge İstanbul diye geçer. Projenin pilot bölgesi Bandırma’dır.
-- Kişi adları, kişisel e-posta adresleri, bilgisayar kullanıcı yolları ve geçici bağlantılar köşeli ayraçla örtüldü: [ekip üyesi], [e-posta], [kullanıcı], [geçici bağlantı]. Art arda gelen boş satırlar teke indirildi, Codex kaydındaki biçim işaretleri temizlendi. İstemlerde başka değişiklik yapılmadı.
+- Kişi adları, kişisel e-posta adresleri, bilgisayar kullanıcı yolları ve geçici bağlantılar köşeli ayraçla örtüldü: [ekip üyesi], [e-posta], [kullanıcı], [geçici bağlantı]. Bir istemin içine yazılmış API anahtarının yerinde [gizli değer çıkarıldı] yazar. Art arda gelen boş satırlar teke indirildi, Codex kaydındaki biçim işaretleri temizlendi. İstemlerde başka değişiklik yapılmadı.
 - Kullanıldığı kanıtlanamayan ve tam metni bulunamayan istemler açıkça belirtildi: [10. bölüm](#b10) ve [Eksik istemler](#eksik).
 
 ## Bölümler
@@ -33,7 +33,7 @@ Bu dosyanın PDF sürümü (`docs/istem-kitapcigi.pdf`) doğrudan bu metinden ü
 | 8 | [Ders 10: web sitesi ve görsel istemleri](#b8) | 1–6 Aralık 2026 (dosyanın son hali 6 Aralık 2026) | 17 |
 | 9 | [BendeVar 2.0 geliştirme paketi (P00–P13)](#b9) | 7–19 Aralık 2026 | 18 |
 | 10 | [Ders 11: CRM hazırlık istemleri (CRM01–CRM07)](#b10) | 8 Aralık 2026 | 7 |
-| 11 | [Claude Code geliştirme sohbeti](#b11) | 6–30 Aralık 2026 | 145 |
+| 11 | [Claude Code geliştirme sohbeti](#b11) | 6–31 Aralık 2026 | 152 |
 | 12 | [Ek A — Uygulamanın kullandığı sistem istemleri](#b12) | 20–29 Aralık 2026 | 3 |
 | | [Eksik istemler](#eksik) | | |
 | | [Kitapçığa alınmayanlar](#alinmayan) | | |
@@ -286,6 +286,13 @@ Bu dosyanın PDF sürümü (`docs/istem-kitapcigi.pdf`) doğrudan bu metinden ü
 | 11.143 | [crmde yönetici panelinden yönetici özeti kısmını kaldır](#i11-143) | 29 Aralık 2026 13:54 | Kısa |
 | 11.144 | [Teslim adımlarını planlama](#i11-144) | 30 Aralık 2026 21:41 | Kısa |
 | 11.145 | [Teslim klasörü, ekran görüntüleri ve istem kitapçığı](#i11-145) | 30 Aralık 2026 22:05 | Yapılandırılmış |
+| 11.146 | [README’ye geçiş](#i11-146) | 30 Aralık 2026 23:26 | Kısa |
+| 11.147 | [GitHub’a yükleme sürecini planlama](#i11-147) | 30 Aralık 2026 23:40 | Yapılandırılmış |
+| 11.148 | [Teslim kriterlerine uygunluk analizi](#i11-148) | 31 Aralık 2026 00:43 | Yapılandırılmış |
+| 11.149 | [1. aşama: klasör düzeni, testler ve görev dağılımı](#i11-149) | 31 Aralık 2026 02:33 | Yapılandırılmış |
+| 11.150 | [2. aşama: Bandırma, güvenlik taraması, yerel Git ve ZIP](#i11-150) | 31 Aralık 2026 03:12 | Yapılandırılmış |
+| 11.151 | [Gerçek Gemini denemesi ve son kontroller](#i11-151) | 31 Aralık 2026 03:27 | Yapılandırılmış |
+| 11.152 | [Yükleme öncesi son denetim](#i11-152) | 31 Aralık 2026 04:52 | Yapılandırılmış |
 | 12.01 | [Müşteri asistanı](#i12-01) | 20–29 Aralık 2026 | Yapılandırılmış |
 | 12.02 | [CRM asistanı](#i12-02) | 20–29 Aralık 2026 | Yapılandırılmış |
 | 12.03 | [CRM rollerine göre ek yönergeler](#i12-03) | 20–29 Aralık 2026 | Yapılandırılmış |
@@ -7578,11 +7585,11 @@ Dashboard · grafikler ve filtreler
 
 ## 11. Claude Code geliştirme sohbeti
 
-**Tarih:** 6–30 Aralık 2026
+**Tarih:** 6–31 Aralık 2026
 
 **Araç:** Claude Code
 
-Kaynak: bilgisayardaki Claude Code konuşma kaydı. İletiler gönderildikleri sırayla ve yazım hataları dahil olduğu gibi verilmiştir. Yalnız onay bildiren, bağlantı açtıran ya da parola soran kısa iletiler çıkarıldı; sayıları [Kitapçığa alınmayanlar](#alinmayan) bölümündedir. Buradaki her istek bugünkü üründe yer almaz: 27 Aralık “CRM 3.0” birinci aşaması ile 28 Aralık CRM yenilemesi geri alındı, sesli arama önce eklenip sonra kaldırıldı.
+Kaynak: bilgisayardaki Claude Code konuşma kaydı. İletiler gönderildikleri sırayla ve yazım hataları dahil olduğu gibi verilmiştir. Yalnız onay bildiren, bağlantı açtıran ya da parola soran kısa iletiler çıkarıldı; sayıları [Kitapçığa alınmayanlar](#alinmayan) bölümündedir. Buradaki her istek bugünkü üründe yer almaz: 27 Aralık “CRM 3.0” birinci aşaması ile 28 Aralık CRM yenilemesi geri alındı, sesli arama önce eklenip sonra kaldırıldı. Teslim aşamasında önce “videomuz olmayacak” denildi, ertesi gün tanıtım videosu eklendi.
 
 <a id="i11-01"></a>
 
@@ -17178,6 +17185,298 @@ Henüz GitHub'a veya herhangi bir platforma yükleme yapma. ZIP oluşturma ve ya
 İşlemler tamamlandığında oluşturduğun klasör yapısını, eksik kalan dosyaları ve hocanın gereksinimlerine göre güncel durum raporunu bana sun.
 ````
 
+<a id="i11-146"></a>
+
+### 11.146 README’ye geçiş
+
+Tarih: 30 Aralık 2026 23:26 · Tür: Kısa
+
+````text
+videomuz olmayacak. readme yi oluşturacağız.
+````
+
+<a id="i11-147"></a>
+
+### 11.147 GitHub’a yükleme sürecini planlama
+
+Tarih: 30 Aralık 2026 23:40 · Tür: Yapılandırılmış · Ek: 1 görsel
+
+````text
+yaptığımız bendevar projesini son derece profesyonel şekilde ekipçe githuba yükleyeceğiz. detaylar profesyonel olmalı. en güzel ve en profesyoenl şekilde yüklenicek. github kullanmayı çok bilmiyoruz. bizi bilgilendirerek hareket edeceksin. tüm her şeyi ekte belirttiğim hocamın direktiflerine göre yapacaksın. not almam bunu sistememe yüklememe bağlı. hocamın direktiflerini iyice incele. daha sonra yapacağımız işlerin bir listesini çıkar. adım adım nasıl yapacağımızı bize açıkça anlat. dediğim gibi sürece çok hakim değiliz. açıklayarak git
+````
+
+<a id="i11-148"></a>
+
+### 11.148 Teslim kriterlerine uygunluk analizi
+
+Tarih: 31 Aralık 2026 00:43 · Tür: Yapılandırılmış
+
+````text
+BENDEVAR projemizi hocamızın YBS3159 final proje teslim kriterlerine eksiksiz uygun hâle getirmeni istiyorum.
+ÖNEMLİ: Öncelikle mevcut proje dosyalarını, klasörlerini ve çalışan sistemleri incele. Hiçbir mevcut özelliği silme, bozma veya yeniden yazma. Önce analiz yap, ardından eksikleri tamamla.
+1. PROJENİN KAPSAMI
+BENDEVAR projesi üç ana sistemden oluşuyor:
+
+* Web sitesi
+* CRM sistemi
+* Yapay zekâ uygulaması
+
+Bu üç sistemin birbirleriyle bütünleşik ve çalışır durumda olması gerekiyor.
+Mevcut verileri, tasarımları, API bağlantılarını, Gemini entegrasyonunu, kullanıcı kayıtlarını, kiralama ve destek süreçlerini koru.
+2. GITHUB REPOSITORY
+GitHub'a yüklenecek proje için düzenli bir repository hazırla.
+Repository adı:
+bendevar-ybs3159-final
+Dosyaları aşağıdaki mantıkla düzenle:
+
+* website/
+* backend/
+* database/
+* crm/
+* ai-app/
+* docs/
+* screenshots/
+
+Her sistemin kaynak kodları, gerekli yapılandırma dosyaları ve dokümantasyonu doğru klasörlerde bulunmalı.
+Mevcut projedeki gerçek klasör yapısını incele. Gereksiz yere dosya taşıma veya çalışan yolları bozma.
+3. README.md DOSYASI
+Profesyonel ve anlaşılır bir README oluştur.
+Şunlar mutlaka yer almalı:
+
+* BENDEVAR proje tanıtımı
+* Projenin amacı ve çözmeye çalıştığı problem
+* Hedef kitle
+* Projenin çalışma mantığı
+* Kullanılan teknolojiler
+* Ekip üyeleri ve görev dağılımı
+* Web sitesinin kurulumu ve çalıştırılması
+* CRM sisteminin kurulumu ve çalıştırılması
+* Yapay zekâ uygulamasının kurulumu ve çalıştırılması
+* Web sitesi, CRM ve AI entegrasyonu
+* Canlı bağlantılar varsa bunlar
+* Ekran görüntüleri
+* Sentetik ve güvenli demo erişimi
+* 2-3 dakikalık proje tanıtım videosu bağlantısı için alan
+
+4. GÜVENLİK KONTROLÜ
+GitHub repository PUBLIC olacak.
+Bu nedenle:
+
+* API anahtarlarını kesinlikle yükleme.
+* Gemini API anahtarını gizle.
+* Şifreleri ve kişisel kullanıcı verilerini kaldır.
+* .env dosyalarını GitHub'a gönderme.
+* .env.example dosyası oluştur.
+* GitHub commit geçmişinde gerçek e-posta adreslerinin açığa çıkmadığını kontrol et.
+* Gerçek kullanıcı verileri yerine sentetik demo verileri kullan.
+
+5. CO-STAR İSTEM KİTAPÇIĞI
+docs klasörüne iki dosya hazırla:
+
+* istem-kitapcigi.md
+* istem-kitapcigi.pdf
+
+Kitapçıkta BENDEVAR projesinde kullanılan yapay zekâ istemlerini CO-STAR metodolojisine göre açıkla.
+Context, Objective, Style, Tone, Audience ve Response bölümlerini ayrı ayrı göster.
+Kullanılan istemleri gerçek proje işlevleriyle ilişkilendir. Uydurma entegrasyon veya kullanılmayan özellik yazma.
+6. FINAL ZIP DOSYASI
+Projenin son hâlini içeren şu dosyayı oluştur:
+BendeVar_YBS3159_FinalProjesi.zip
+ZIP dosyası GitHub'a yüklenecek son sürümle aynı olmalı.
+Gereksiz dosyaları, node_modules klasörlerini, geçici dosyaları ve gizli bilgileri ZIP'e dahil etme.
+Kurulum için gerekli bağımlılık ve yapılandırma dosyalarını koru.
+7. SON KONTROL
+Teslimden önce:
+
+* Web sitesinin çalıştığını kontrol et.
+* CRM sisteminin çalıştığını kontrol et.
+* AI uygulamasının çalıştığını kontrol et.
+* Sistemler arası veri akışını kontrol et.
+* Eksik bağlantıları ve dokümantasyonu tespit et.
+* Güvenlik kontrolü yap.
+* README ve CO-STAR kitapçığını kontrol et.
+* ZIP dosyasını doğrula.
+
+ÇALIŞMA KURALLARI
+
+1. Önce mevcut projeyi analiz et.
+2. Eksikleri listele.
+3. Sonra aşama aşama tamamla.
+4. Mevcut çalışan özellikleri bozma.
+5. Emin olmadığın hiçbir bilgiyi uydurma.
+6. API anahtarlarını ve gerçek kullanıcı verilerini paylaşma.
+7. Benim onayım olmadan mevcut GitHub repository'sine push yapma.
+8. Her aşamanın sonunda yapılan işlemleri ve kalan eksikleri raporla.
+
+Öncelikle yalnızca analiz yap ve bana mevcut durum raporunu sun. Henüz dosyaları değiştirme veya GitHub'a yükleme yapma.
+````
+
+<a id="i11-149"></a>
+
+### 11.149 1. aşama: klasör düzeni, testler ve görev dağılımı
+
+Tarih: 31 Aralık 2026 02:33 · Tür: Yapılandırılmış
+
+````text
+Evet, 1. aşamaya başlayabilirsin. Ancak aşağıdaki kurallara kesinlikle uy:
+1. Klasör düzeni
+
+* İşlemleri yalnızca teslim klasörünün bir kopyasında gerçekleştir.
+* Orijinal BENDEVAR projesindeki hiçbir dosyayı taşıma, silme veya değiştirme.
+* İstenen website, backend, database, crm, ai-app, docs ve screenshots düzenini oluştur.
+* Dosya yollarını değiştirdiğinde bütün bağlantıları, importları, API yollarını ve göreli dosya referanslarını kontrol et.
+* Mevcut web sitesi adreslerini ve çalışan özellikleri bozma.
+
+2. Testler
+
+* Düzenleme öncesinde mevcut test sonuçlarını referans olarak sakla.
+* Düzenleme sonrasında 741 testin tamamını yeniden çalıştır.
+* Önceki testlerle karşılaştır.
+* Herhangi bir test başarısız olursa sorunun kaynağını belirle ve orijinal projeye dokunma.
+* Web sitesi, CRM ve AI uygulamasını ayrıca çalıştırarak kontrol et.
+
+3. Diğer dosyalar
+
+* README'deki eksik bölümleri tamamla.
+* CO-STAR kitapçığındaki 247 özgün istemi silme veya değiştirme.
+* Yalnızca gerçek proje işlevlerine dayanan açıklayıcı CO-STAR analizleri ekle.
+* PDF ve Markdown içeriklerini tutarlı tut.
+* Tanıtım videosunu incelemeden değiştirme veya YouTube'a yükleme.
+
+4. Güvenlik
+
+* API anahtarlarını, şifreleri ve kişisel verileri koru.
+* Google gizli anahtarını benim açık onayım olmadan değiştirme veya yenileme.
+* .env dosyalarını teslim klasörüne dahil etme.
+* GitHub'a hiçbir dosya yükleme veya push işlemi yapma.
+
+5. Aşama sonunda
+Bana şunları raporla:
+
+* Oluşturulan klasör yapısı.
+* Taşınan ve değiştirilen dosyalar.
+* Başarılı ve başarısız test sayıları.
+* Çalışan sistemlerin durumu.
+* Kalan eksikler.
+
+Bu aşama tamamlandığında dur ve benden onay almadan 2. aşamaya geçme.                           BendeVar ekip görev dağılımı
+Görev alanı	Sorumluluklar
+Proje Yöneticisi	Proje planlama, görev takibi, ekip koordinasyonu ve karar alma
+Frontend Geliştirici	Web sitesi tasarımı, kullanıcı arayüzü, ürün listeleme ve kiralama ekranları
+Backend Geliştirici	API, veritabanı, kullanıcı kayıt/giriş, kiralama ve destek süreçleri
+CRM ve Veri Analisti	CRM ekranları, müşteri yönetimi, sipariş takibi, raporlama ve analiz grafikleri
+UI/UX ve Test Sorumlusu	Kullanıcı deneyimi, tasarım tutarlılığı, kullanılabilirlik testleri ve hata takibi
+GitHub üzerinde görev dağılımı
+BendeVar – Ekip yönetimi
+
+01
+Proje yönetimi
+
+Project Manager
+
+02
+Web sitesi geliştirme
+
+Frontend
+
+03
+Sunucu ve veritabanı
+
+Backend
+
+04
+CRM ve raporlama
+
+CRM / Analytics
+
+05
+Test ve kullanıcı deneyimi
+
+QA / UI-UX   görev dagılımını yap isimler [ekip üyesi] [ekip üyesi] [ekip üyesi] [ekip üyesi]  address  [e-posta] film 30 mb yüksek oldugu için yükleyemiyorum  [gizli değer çıkarıldı] gemini api bu da
+````
+
+<a id="i11-150"></a>
+
+### 11.150 2. aşama: Bandırma, güvenlik taraması, yerel Git ve ZIP
+
+Tarih: 31 Aralık 2026 03:12 · Tür: Yapılandırılmış
+
+````text
+1. aşama raporunu inceledim. 2. aşamaya geçmeden önce aşağıdaki düzeltmeleri ve kontrolleri yapmanı istiyorum.
+2. BENDEVAR'ın pilot bölgesi Bandırma'dır. README, tanıtım belgeleri ve proje açıklamalarındaki İstanbul ifadelerini kontrol et. Projenin gerçek kapsamına uygun şekilde düzelt.                                                            Görev dağılımı:
+3. [ekip üyesi] Proje yönetimi                                                                                                                          [ekip üyesi] Sunucu ve veritabanı
+
+[ekip üyesi] Web sitesi geliştirme
+[ekip üyesi] CRM sistemi geliştirme
+Bütün ekip Test ve kullanıcı deneyimi
+Bütün ekip Yapay zekâ uygulaması                                                                                                                            Tanıtım videosu: YouTube liste dışı bağlantısı https://youtu.be/IMSLUwYl5Wo
+4. Yapay zekâ uygulamasının gerçek Gemini API bağlantısı henüz test edilmedi. Simülasyon moduyla gerçek Gemini entegrasyonunu birbirinden açıkça ayır. ve hangisini yaptıgını bana söyle
+5. CO-STAR kitapçığındaki 247 özgün istemi koru. Eklenen 14 çözümlemenin gerçekten proje işlevleriyle uyumlu olduğunu kontrol et.
+6. Güvenlik taramasını tekrar yap. API anahtarları, Google OAuth gizli anahtarı, şifreler, kişisel bilgiler ve gerçek kullanıcı verileri kesinlikle bulunmamalı.
+7. GitHub için .gitignore dosyasını kontrol et. Hassas dosyaların ve gereksiz klasörlerin commit edilmesini engelle.
+
+2. AŞAMA
+Yukarıdaki kontrollerden sonra:
+
+* Teslim klasöründe yerel Git deposunu hazırla.
+* Commit öncesinde dosyaları ve gizli bilgileri kontrol et.
+* BendeVar_YBS3159_FinalProjesi.zip dosyasını oluştur.
+* ZIP içeriğini doğrula.
+* README ve PDF dosyalarını son kez kontrol et.
+
+ÖNEMLİ:
+Henüz GitHub'a push yapma.
+Public repository oluşturma veya dosya yükleme.
+Orijinal projeye dokunma.
+Google API anahtarını veya OAuth bilgilerini değiştirme.
+Bütün işlemleri yalnızca bendevar-ybs3159-final-v2 klasöründe yap.
+İşlem sonunda bana Git deposunun durumunu, ZIP dosyasının içeriğini ve son güvenlik taramasını raporla. Sonra dur ve onayımı bekle.
+````
+
+<a id="i11-151"></a>
+
+### 11.151 Gerçek Gemini denemesi ve son kontroller
+
+Tarih: 31 Aralık 2026 03:27 · Tür: Yapılandırılmış
+
+````text
+Yerel Git deposunu ve ZIP dosyasını şimdilik koru. Henüz GitHub'a yükleme yapma.
+Son kontrolleri gerçekleştirelim:
+
+1. Gemini API anahtarını güvenli şekilde yenileyeceğim. Bana anahtarı hiçbir sohbete yazmadan, backend `.env` dosyasına nasıl ekleyeceğimi adım adım açıkla.
+2. Teslim klasöründe gerçek Gemini bağlantısını test et. Simülasyon yanıtı ile gerçek Gemini yanıtını kesinlikle birbirine karıştırma.
+3. Gerçek Gemini bağlantısı çalışmıyorsa sorunu tespit et; mevcut çalışan kodları bozma.
+4. Google OAuth gizli anahtarının nerede kullanıldığını ve nasıl güvenli biçimde yenileneceğini kontrol et. Gizli anahtarı hiçbir dosyaya veya loga yazma.
+5. Teslim klasöründeki yapay zekâ bilgi dosyasının Bandırma bilgisini içerdiğini doğrula.
+6. Test sonuçlarını, gerçek Gemini bağlantısının durumunu ve varsa kalan sorunları ayrı ayrı raporla.
+
+Bunlar tamamlanmadan GitHub'a push yapma ve mevcut ZIP'i silme veya değiştirme. Önce sonuçları bana sun ve onayımı bekle.
+````
+
+<a id="i11-152"></a>
+
+### 11.152 Yükleme öncesi son denetim
+
+Tarih: 31 Aralık 2026 04:52 · Tür: Yapılandırılmış
+
+````text
+Evet, çalışmaya devam edebilirsin. Ancak GitHub'a yüklemeden önce hocanın final teslim kriterlerine göre BendeVar projesinin tamamını kontrol etmeni istiyorum.
+Özellikle şu maddeleri atlama:
+
+1. README dosyasını güncelle. Start-up tanıtımı, dört ekip üyesinin adı ve görev dağılımı, canlı web sitesi ve CRM bağlantıları, yerel kurulum adımları ve kullanılan teknolojiler bulunmalı.
+2. Web sitesi, mobil ekranlar, CRM ve masaüstü yapay zekâ uygulamasına ait ekran görüntülerinin README'de yer aldığını kontrol et.
+3. 2-3 dakikalık tanıtım videosu bağlantısını ve yalnızca sentetik veri içeren güvenli demo erişim bilgilerini kontrol et.
+4. CO-STAR istem kitapçığının hem PDF hem de docs/istem-kitapcigi.md olarak mevcut olduğunu doğrula. Eksikse tamamla.
+5. API anahtarları, şifreler, gerçek kişisel veriler, .env dosyaları ve diğer gizli bilgileri hem GitHub'a hem ZIP'e girmeden önce tara.
+6. Veritabanı şemasını, sentetik veri üretim dosyalarını, web sitesini, backend'i, CRM'i ve yapay zekâ uygulamasını kontrol et.
+7. ZIP dosyasının GitHub'a yüklenecek son kaynak koduyla birebir aynı olmasını sağla.
+8. Mevcut projeyi ve eski ZIP dosyasını koru. Hiçbir önemli dosyayı silme veya mevcut çalışan özellikleri bozma.
+
+Claude ve diğer yapay zekâ araçlarından yararlanıldığına ilişkin mevcut açıklamayı silme. Şeffaflığı koru.
+Önce eksik ve hatalı maddeleri raporla. Tüm kontroller başarılı olduktan sonra güncel ZIP'i hazırla ve GitHub'a yükle. Son olarak GitHub ve ZIP sürümlerinin aynı olduğunu doğrula.
+GitHub yüklemesi sırasında benim hesabımla giriş yapılması gerekirse giriş işlemini ben gerçekleştireceğim. Şifremi veya doğrulama kodumu paylaşmayacağım.  githuba onayım olmadan yükleme yapma
+````
+
 <a id="b12"></a>
 
 ## 12. Ek A — Uygulamanın kullandığı sistem istemleri
@@ -17372,6 +17671,8 @@ Aşağıdakilerin kullanıldığı biliniyor ama tam metinlerine ulaşılamadı.
 
 ## Kitapçığa alınmayanlar
 
-Claude Code sohbetinde kullanıcının yazdığı 361 ileti var. Bunların 142 tanesi 11. bölümde tam metniyle yer alıyor. Kalan 219 iletinin yaklaşık 76 tanesi “onaylıyorum”, “devam et” gibi kısa onaylar. Diğerleri bağlantı açma, ZIP isteme, parola sorma, bilgisayar ve ağ sorunu çözme gibi işlem iletileri ya da kişisel bilgi içeren iletilerdir; ürünün tasarımını veya kodunu belirlemezler. Çalışma sürerken yazılan 14 kısa ara iletiden de 2 tanesi alındı.
+Claude Code sohbetinde 30 Aralık 2026 22:05’e kadar kullanıcının yazdığı 361 ileti var. Bunların 142 tanesi 11. bölümde tam metniyle yer alıyor. Kalan 219 iletinin yaklaşık 76 tanesi “onaylıyorum”, “devam et” gibi kısa onaylar. Diğerleri bağlantı açma, ZIP isteme, parola sorma, bilgisayar ve ağ sorunu çözme gibi işlem iletileri ya da kişisel bilgi içeren iletilerdir; ürünün tasarımını veya kodunu belirlemezler. Çalışma sürerken yazılan 14 kısa ara iletiden de 2 tanesi alındı.
+
+O saatten 31 Aralık 2026 04:52’ye kadar 28 ileti daha yazıldı. Bunların 7 tanesi 11.146–11.152 numaralarıyla yer alıyor. 2 tanesi aynı istemin yarıda kesilen ilk gönderimidir; son hali alındı. Kalan 19 ileti onay, dosya açma ve “nasıl yapacağım” türünden yardım iletileridir; biri öğretim elemanının teslim yönergesinin kopyasıdır.
 
 Aynı anda kaydedilen ikinci kopyalar (aynı metnin iki kez gönderilmesi) bir kez verildi. Projeyle ilgisi olmayan “BANÜ YBS’de Benimle Bir Gün” vlog istemleri alınmadı.
